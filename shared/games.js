@@ -6,5 +6,6 @@ export const GAMES = [
   { id: 35, slug: 'any-minute-now', name: 'Any Minute Now', line: 'Nine things are about to go wrong. You have a red pen.', mode: 'Solo or team', team: true, solo: true, topic: 'Staying safe', minutes: 13, better: 'high', show: s => `${s} points` },
   { id: 30, slug: 'concrete-clock', name: 'Concrete Clock', line: 'Eight trucks, one floor, and a wedding on the only road.', mode: 'Solo or team', team: true, solo: true, topic: 'Time', minutes: 13, better: 'high', show: s => `${s} points` },
   { id: 11, slug: 'bid-battle', name: 'Bid Battle', line: 'The lowest price gets the job. And the bill.', mode: 'Solo or team', team: true, solo: true, topic: 'Money', minutes: 13, better: 'high', show: s => `₹${s} lakh` },
+  { id: 27, slug: 'parade-of-trades', name: 'Parade of Trades', line: 'Roll the dice. Pass the house. Try not to wait.', mode: 'Solo or team', team: true, solo: true, topic: 'Time', minutes: 13, better: 'high', show: s => `${s} points` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

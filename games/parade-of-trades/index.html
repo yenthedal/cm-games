@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parade of Trades</title>
+<link rel="icon" href="art/done.webp">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <div class="sheet lid">
+      <h1 data-focus>Parade of Trades</h1><div class="march" aria-hidden="true"></div>
+      <p class="story">Houses go round the table from shop to shop. Every shop does its bit, rolls its dice, and passes them on.</p>
+      <ol class="rules"><li>Each day, play <b>one card</b> on one shop. Then <b>roll</b>.</li><li>A shop passes on as many houses as it rolled, but only if they are <b>already waiting</b> in its tray.</li><li>A finished house is <b>3 points</b>. A half-done one left at the end is <b>minus 1</b>.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="tile go" type="submit">Open the box</button></form>
+      <p class="small">In a team, each player looks after a shop. Same game code, same dice. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>The board</h2>
+    <header class="score"><div><b id="points">0</b> points</div><div id="day"></div><div id="time">5:00</div></header>
+    <div id="board" class="board sheet"></div>
+    <p id="say" role="status"></p>
+    <div class="hand"><div id="cards" class="cards"></div><button type="button" id="cup"><img src="art/cup.webp" alt=""><span>Roll</span></button></div>
+    <button type="button" id="chai" aria-label="A glass of tea"><img src="art/chai.webp" alt=""></button><button type="button" id="biscuit" aria-label="A biscuit"><img src="art/biscuit0.webp" alt=""></button>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="sheet"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars" role="img"></div><p class="kept"><b id="rpoints"></b> points</p><p id="rfacts"></p><p id="rline"></p><button type="button" class="tile go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <div class="sheet">
+    <h2 data-focus>Where the days went</h2><p id="byline"></p>
+    <h3>What the dice gave, and what you could use</h3><div id="lost"></div>
+    <div class="note"><h3>The dice were fair. The wobble was not.</h3><p>Ups and downs in each shop’s day are called <b>variability</b>. Houses waiting in a tray are a <b>buffer</b>. A bad day is passed down the line. A good day is wasted if the tray is empty.</p></div>
+    <h3>The same parade, four ways</h3><div id="ways"></div>
+    <h3>Your cards beside the patient builder’s</h3><div id="picks"></div>
+    <div class="pair"><div><h3>On a real site</h3><p>In a tower block, the plasterers finish a floor in three days or in seven. The painters behind them stand idle one week and are buried the next. Making every floor take five days, with one floor of space between crews, finishes sooner than asking anyone to hurry.</p></div>
+    <div><h3>Talk about it</h3><ol class="talk"><li>Which shop looked slow, and was it really that shop’s fault?</li><li>When did a full tray help, and when was it too full?</li><li>What makes one crew’s week so different from the next on your site?</li></ol></div></div>
+    <div id="code" class="codebox"></div>
+    <p class="small credit">Based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris Tommelein, David Riley and Greg Howell.</p>
+    <p class="bye"><button type="button" class="tile go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p></div>
+  </section>
+</main>
+<div id="light" aria-hidden="true"></div>
+<script type="module" src="main.js"></script>
+</body></html>

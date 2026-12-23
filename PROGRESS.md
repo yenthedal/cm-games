@@ -10,7 +10,7 @@ Read this first in every session. Work happens on the `overnight` branch.
 - [x] 35 Hazard Hunt, now "Any Minute Now"
 - [x] 30 Concrete Clock
 - [x] 11 Bid Battle
-- [ ] 27 Parade of Trades
+- [x] 27 Parade of Trades
 - [ ] 59 Five Owners, One Road
 - [ ] MORNING.md
 
@@ -18,7 +18,7 @@ Read this first in every session. Work happens on the `overnight` branch.
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-Parade of Trades: spec, rules, board and pieces.
+Five Owners, One Road: spec, rules, line map.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 
@@ -37,3 +37,4 @@ None yet.
 - "Hazard Hunt" became "Any Minute Now", because GAMES.md says to change names that give the concept away. Its accidents are comic and nobody is badly hurt.
 - Concrete Clock's "best" is a planner that knows the surprises, not a proven maximum. The notes say so.
 - Bid Battle skips markets where luck would reward careless bidding. This is said openly in its notes.
+- Parade of Trades credits Tommelein, Riley and Howell in the game, its notes and CREDITS.md. Cards, points and power cuts are new.
