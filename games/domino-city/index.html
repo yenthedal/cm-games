@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Domino City</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14q0-11 6-11t6 11z' fill='%23dda321' stroke='%23262b2b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<div class="corner"><button type="button" id="mute"></button><button type="button" id="host">Host: skip</button></div>
+<main>
+  <section data-screen="start" class="start">
+    <div class="lid">
+      <div class="label"><p class="maker">Chacha &amp; Sons, tin toys since last Tuesday</p><h1 data-focus>Domino City</h1></div>
+      <div id="deco" aria-hidden="true"></div>
+      <p class="story">The whole town runs on clockwork, and at the end the evening bell rings. A tin crow with a spanner would like it to ring late.</p>
+      <ol class="rules"><li>Each toy waits for every rod pointing at it, then runs for the ticks on its badge.</li><li>Guards cost 3 coins each. Place them, then let the crow in.</li><li>He jams the unguarded toy that hurts most. Every tick the bell is late costs 20 coins.</li></ol>
+      <form id="begin"><div class="fields"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label></div>
+      <button class="tin red" type="submit">Wind it up</button><p class="small">Same game code, same towns. Two rounds, about 13 minutes.</p></form>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <header class="strip"><div class="where"><b id="name" data-focus></b><span id="count"></span></div><div class="purse"><b id="coins">50</b><span>coins</span></div><div class="watch" id="watch"><b id="time">5:00</b><span id="tick">tick 0</span></div></header>
+    <p id="say" class="say" role="status"></p>
+    <div id="table"></div>
+    <footer class="levers"><button type="button" class="tin teal" id="test">Test run</button><button type="button" class="tin red" id="crow">Let the crow in</button><button type="button" class="tin mustard" id="next" hidden>Next town</button></footer>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div id="parade" aria-hidden="true"></div>
+    <div class="ticket"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars" role="img"></div><p class="kept"><b id="rcoins"></b> coins kept</p><p id="rline"></p><button type="button" class="tin red" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="manual" hidden>
+    <header><p>Printed inside the box</p><h2 data-focus>How the town really works</h2><p id="byline"></p></header>
+    <p class="legend"><span class="lr"></span> the chain that set the bell <span class="lf"></span> your guard</p>
+    <div id="sheets"></div>
+    <div class="name"><h3>It is called the critical path</h3><p>You were hunting for the <b>critical path</b>: the longest chain of jobs in a project. A delay on it delays the finish. Every other job has some spare time, called float, but a big enough delay uses that up too.</p></div>
+    <div class="site"><h3>On a real site</h3><p>A lift shaft is handed over a week late, so lift fitting, testing and handover all slip a week. The painting next door also slips, and nobody notices.</p></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which toy looked important but was not?</li><li>In the last town of round 1, one toy was oiled. Why did your guards have to move?</li><li>With the bigger spanner, why was guarding one chain no longer enough?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="tin red" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

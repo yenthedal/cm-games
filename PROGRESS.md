@@ -5,7 +5,7 @@ Read this first in every session. Work happens on the `overnight` branch.
 ## Order
 - [x] Setup: branch, files moved, shared code (seeded events, timer, codes, sound, celebration)
 - [x] 4 Opening Night (with hub, scoreboard, README, CREDITS)
-- [ ] 2 Domino City
+- [x] 2 Domino City
 - [ ] 51 Treasure Below
 - [ ] 35 Hazard Hunt (renamed, see choices)
 - [ ] 30 Concrete Clock
@@ -18,7 +18,7 @@ Read this first in every session. Work happens on the `overnight` branch.
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-Domino City: spec, then rules and tests.
+Treasure Below: spec, rules, clay pictures.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 
@@ -31,3 +31,4 @@ None yet.
 - A small `package.json` was added so `node --test` can read the modules. Nothing needs installing.
 - `shared/shell.js` (screens, storage, host skip) and `shared/games.js` (game list) were added to the planned files.
 - Each game shows a readable code such as `04-CHAI-1-226-K`.
+- Domino City scores coins kept against a crow who always hits the worst unguarded toy. Exact scoring, checked against every guard set.
