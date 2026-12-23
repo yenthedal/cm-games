@@ -14,11 +14,29 @@ Read this first in every session. Work happens on the `overnight` branch.
 - [x] 59 Five Owners, One Road
 - [x] MORNING.md
 
+## Second batch (15 games, asked for on 24 December)
+GAMES.md gives no order for these, so they are a mix that touches every topic. They stay on the `overnight` branch.
+- [x] 3 Lazy Genius
+- [ ] 5 Kitchen Rush
+- [ ] 10 Tile Tetris (needs a new name)
+- [ ] 12 Broke Billionaire
+- [ ] 14 Walk Away
+- [ ] 17 Hot Potato
+- [ ] 22 Long Way Home
+- [ ] 24 Storm Shield
+- [ ] 28 Tiny City Yard
+- [ ] 31 Dig and Haul
+- [ ] 39 Cube Lottery
+- [ ] 45 Scan Master
+- [ ] 49 Carbon Diet
+- [ ] 53 Ghost Lines
+- [ ] 57 Peek Hole
+
 ## Steps for each game
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-All 8 games are built as drafts. Next: play them with real people, then rebalance. Do not start a new game without being asked.
+First 8 games are built as drafts. Building the second batch, one game at a time.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 
@@ -39,3 +57,5 @@ None yet.
 - Bid Battle skips markets where luck would reward careless bidding. This is said openly in its notes.
 - Parade of Trades credits Tommelein, Riley and Howell in the game, its notes and CREDITS.md. Cards, points and power cuts are new.
 - Five Owners can be played by 1 to 5 people. The game plays the missing owners, and they copy how open the players were.
+- `shared/flow.js` runs the order of screens for the second batch. The first 8 games keep their own copy of that code, because they already work.
+- `GAME=<slug> node tools/shots.mjs idle <outdir>` checks that a game ends in time when nobody touches it, and that the host can skip.

@@ -8,5 +8,6 @@ export const GAMES = [
   { id: 11, slug: 'bid-battle', name: 'Bid Battle', line: 'The lowest price gets the job. And the bill.', mode: 'Solo or team', team: true, solo: true, topic: 'Money', minutes: 13, better: 'high', show: s => `₹${s} lakh` },
   { id: 27, slug: 'parade-of-trades', name: 'Parade of Trades', line: 'Roll the dice. Pass the house. Try not to wait.', mode: 'Solo or team', team: true, solo: true, topic: 'Time', minutes: 13, better: 'high', show: s => `${s} points` },
   { id: 59, slug: 'five-owners', name: 'Five Owners, One Road', line: 'Everyone has a map. Nobody has the whole one.', mode: 'Team, or solo', team: true, solo: true, topic: 'Under the ground', minutes: 13, better: 'high', show: s => `${s} coins` },
+  { id: 3, slug: 'lazy-genius', name: 'Lazy Genius', line: 'Do everything as late as you dare. Then nap.', mode: 'Solo or team', team: true, solo: true, topic: 'Time', minutes: 13, better: 'high', show: s => `${s} naps` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);
