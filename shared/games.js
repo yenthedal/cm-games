@@ -20,5 +20,6 @@ export const GAMES = [
   { id: 31, slug: 'dig-and-haul', name: 'Dig and Haul', line: 'Painted trucks, one digger, and an opinionated bridge.', mode: 'Solo or team', team: true, solo: true, topic: 'Lines and flow', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 39, slug: 'one-bad-mango', name: 'One Bad Mango', line: 'Taste a few, then decide about the whole crate.', mode: 'Solo or team', team: true, solo: true, topic: 'Quality', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 45, slug: 'every-last-corner', name: 'Every Last Corner', line: 'An old camera, an old fort, and too many corners.', mode: 'Solo', team: false, solo: true, topic: 'Technology', minutes: 13, better: 'high', show: s => `${s} coins` },
+  { id: 49, slug: 'less-smoke-please', name: 'Less Smoke, Please', line: 'The same house, five floors, and a sky to share.', mode: 'Solo', team: false, solo: true, topic: 'People and planet', minutes: 13, better: 'high', show: s => `${s} points` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);
