@@ -1,0 +1,69 @@
+# Art direction
+
+**Why this exists:** 60 games that look alike feel like one long quiz. Each game must look as if a different small studio made it.
+**How it works:** games share hidden code only. Each has its own world, colours, lettering, layout, movement and sound.
+
+Read the rules below and only the row for the game being built.
+
+## What is shared, and what is not
+- **Shared:** timer logic, seeded events, scoring, result codes, sound player, mute, accessibility checks
+- **Never shared:** colours, fonts, buttons, cards, backgrounds, screen layout, transitions, celebrations
+- `shared/theme.css` may hold only resets and accessibility rules
+
+## Avoid the generic AI look
+Do not use:
+- Purple, blue or pink gradients, glowing blobs, glass panels, or dark screens with neon accents
+- Rounded white cards in a grid, pill buttons everywhere, or the same soft shadow on everything
+- Emoji as artwork, or default icon sets
+- Default fonts such as Inter, Roboto or Poppins
+- A centred title, subtitle and big button on an empty background
+- Faceless smooth cartoon people
+- Cheerful filler text such as "Unlock your potential" or "Embark on a journey"
+
+Do this instead:
+- Start from a real material or place: paper, chalk, wood, tin, cloth, a street, a shop
+- Make the game world fill the screen. Controls are objects in that world, such as a price tag, lever or stamp.
+- Choose 4 or 5 colours taken from that place, with one strong accent
+- Pick lettering that belongs there, using open-licence fonts saved in the repo
+- Allow small imperfections: uneven lines, texture, slightly tilted objects
+- Add 3 small details that players discover by accident, such as a cat that wakes when tapped
+- Use Indian streets, shops, weather, names and food naturally, without caricature
+- Write short, dry, funny text in the voice of a character in the game
+
+Do not copy the look, characters or sounds of any known game, film or brand.
+
+## Where artwork comes from
+Code-drawn shapes alone often look generic. Use, in this order:
+1. **Our own material:** site photos, textures, scans and hand sketches, placed in `art-source/`
+2. **CC0 or open-licence art**, listed in `CREDITS.md` with its source and licence
+3. **Code-drawn SVG or canvas**, following the style row below
+
+Photos must not show recognisable faces, company names or confidential sites without permission.
+
+## Styles for the first batch
+| # | Game | World | Look | Movement and win moment |
+|---|---|---|---|---|
+| 4 | Opening Night | A corner café on an Indian street | Cut-paper layers, visible paper grain. Brick red, cream, leaf green, brass. Hand-painted signboard lettering | Paper pieces slide and fold. The shutter rolls up and the street fills |
+| 2 | Domino City | A tin-toy town on a wooden table | Painted metal, scratches, wind-up keys. Mustard, teal, tin grey | Mechanical clicks. The whole town runs like clockwork |
+| 11 | Bid Battle | A noisy market auction | Bold block-print posters in 3 inks, slightly misaligned. Red, black, raw paper | Stamps slam down. The winning poster is pasted on a wall |
+| 27 | Parade of Trades | A board game on a tea-stained table, from above | Real wood, card and dice, soft window light | Dice roll with weight. Pieces march around the board |
+| 30 | Concrete Clock | A site at dawn | Chunky pixel art with few colours. Orange sky, grey, safety yellow | Fast, snappy frames. The crew dances in pixels |
+| 35 | Hazard Hunt | A busy cutaway building | Detailed ink drawing on cream paper, with one red marker | Slow pan with a magnifier. Red circles turn into a finished comic page |
+| 51 | Treasure Below | A garden and the soil beneath it | Clay and soil textures, as if modelled by hand. Ochre, rust, moss | Soil crumbles in steps, like stop motion. The treasure pops out |
+| 59 | Five Owners, One Road | A meeting around one street map | Vintage transit-map lines. Five strong line colours on off-white | Lines draw themselves. The full map lights up line by line |
+
+For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
+
+## The hub
+The hub is not a grid of cards. It is an illustrated street where each game is a different shop or building in its own style. It also has a plain list view for quick access and screen readers.
+
+## Style check before coding the screens
+1. Make one still picture of the main play screen as `style-test.html`
+2. Stop and wait for approval
+3. Build the other screens only after approval
+
+## Final check
+- [ ] With the title hidden, could anyone mistake it for another game here?
+- [ ] Is anything from the "do not use" list visible?
+- [ ] Is the main object readable on a phone and from the back row?
+- [ ] Are all artwork, fonts and sounds listed in `CREDITS.md`?
