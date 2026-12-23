@@ -26,6 +26,8 @@ export function readCode(text) {
   const [game, team, seed, score, check] = parts;
   if (!/^\d{2}$/.test(game) || !/^[A-Z0-9]{1,10}$/.test(team) || !/^\d{1,6}$/.test(seed) || !/^N?\d{1,7}$/.test(score))
     return { ok: false, why: 'One part does not look right. Check it again.' };
-  if (checkChar(parts.slice(0, 4).join('-')) !== check) return { ok: false, why: 'One character is wrong. Read it out again.' };
+  // The last character may be read as O or 0, I or 1. Either is fine.
+  const same = c => c.replace('O', '0').replace('I', '1');
+  if (same(checkChar(parts.slice(0, 4).join('-'))) !== same(check)) return { ok: false, why: 'One character is wrong. Read it out again.' };
   return { ok: true, game: Number(game), team, seed: Number(seed), score: Number(score.replace('N', '-')) };
 }

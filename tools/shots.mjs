@@ -16,7 +16,7 @@ const browser = await chromium.launch();
 await Promise.all(Object.entries(sizes).filter(([k]) => !only || only.split(',').includes(k)).map(async ([size, [width, height, touch]]) => {
   const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: !!touch, isMobile: !!touch });
   const page = await ctx.newPage(), errors = [];
-  page.setDefaultTimeout(9000);
+  page.setDefaultTimeout(6000);
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text())); page.on('requestfailed', r => errors.push('failed ' + r.url()));
   const shot = n => page.screenshot({ path: join(out, `${size}-${n}.png`) });
   // Anything too wide, or a tap target under 44 px

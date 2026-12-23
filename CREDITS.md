@@ -9,3 +9,4 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Hub and scoreboard | Rozha One, Khand (Indian Type Foundry) |
 | Opening Night | Yatra One (Catherine Leigh Schmidt), Mukta (Ek Type) |
 | Domino City | Bowlby One (Vernon Adams), Cabin Condensed (Impallari Type) |
+| Treasure Below | Modak and Baloo 2 (Ek Type) |

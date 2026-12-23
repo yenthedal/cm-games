@@ -28,6 +28,9 @@ test('every single wrong character is caught', () => {
     }
   }
 });
+test('a last letter O typed as zero is accepted', () => {
+  assert.equal(readCode('51-CHAI-1-447-O').ok, true); assert.equal(readCode('51-CHAI-1-447-0').ok, true); assert.equal(readCode('51-CHAI-1-448-0').ok, false);
+});
 test('timer counts by the clock and ends once', () => {
   let t = 0, ended = 0;
   const tm = createTimer({ seconds: 5, now: () => t, onEnd: () => ended++ });
