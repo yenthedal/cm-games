@@ -36,7 +36,7 @@ GAMES.md gives no order for these, so they are a mix that touches every topic. T
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-First 8 games are built as drafts. Building the second batch, one game at a time.
+All 23 games (8 + 15) are built as drafts and pushed. Next: play them with real people, then fix what they find. Do not start more games without being asked.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 
@@ -59,3 +59,7 @@ None yet.
 - Five Owners can be played by 1 to 5 people. The game plays the missing owners, and they copy how open the players were.
 - `shared/flow.js` runs the order of screens for the second batch. The first 8 games keep their own copy of that code, because they already work.
 - `GAME=<slug> node tools/shots.mjs idle <outdir>` checks that a game ends in time when nobody touches it, and that the host can skip.
+- Renamed because the old name gave the concept away: Tile Tetris, Cube Lottery (now "One Bad Mango"), Scan Master, Carbon Diet.
+- In the second batch, stars count how good each choice was on average, not luck. The scoreboard code carries the coins or points.
+- Smoke, price, soil and strength numbers in the second batch are invented for play. The notes say so where it matters.
+- Hub: the pavement now runs under all 23 shops, and the three "underground" topics were merged into one.
