@@ -20,5 +20,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Not Enough Tiles | Limelight (Nicole Fally), Josefin Sans (Santiago Orozco) |
 | Broke Billionaire | IM Fell Great Primer (Igino Marini), Caveat (Impallari Type), digits from EB Garamond (Georg Duffner, Octavio Pardo) |
 | Walk Away | Alfa Slab One (JM Solé), Oleo Script (soytutype), Signika (Anna Giedryś) |
+| Hot Potato | Ranga (TipTopTyp), Laila (Indian Type Foundry) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

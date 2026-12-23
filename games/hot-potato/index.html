@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hot Potato</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23f3b95f' d='M0 0h20v20H0z'/><ellipse cx='10' cy='11' rx='8' ry='6' fill='%2323110c'/><ellipse cx='10' cy='11' rx='5' ry='3.500' fill='%23b5341a'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <div class="frieze"></div><div id="cast" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 data-focus>Hot Potato</h1>
+      <p class="story">You are building a palace. Every trouble arrives as a hot potato, and somebody must hold it.</p>
+      <ol class="rules"><li>Keep the potato, or <b>pay a puppet’s fee</b> to hold it.</li><li>If it bursts, the holder pays. If their purse is too small, <b>they run away</b>, and you pay the rest plus 6.</li><li>A puppet who knows that kind of trouble is burnt less often.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Light the lamp</button></form>
+      <p class="small">3 to 5 people: one is the king, the others speak for the puppets and argue. Alone works too. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <div class="frieze"></div>
+    <header class="top"><div id="stage"></div><b id="time">0:34</b></header>
+    <div class="trouble"><p id="what"></p><p id="heat"></p><div class="goldbox">Gold<b id="gold"></b></div><div id="pot"></div></div>
+    <div id="row"></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go" hidden></button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> gold kept so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Who should have held it?</h2><p id="byline"></p>
+    <p>Shaded rows cost you the most. Sometimes the one who knows the trouble is already too poor to hold it.</p><div id="table"></div>
+    <div class="slab"><h3>You were writing contracts, and sharing out risk</h3><p>A <b>contract type</b> decides who carries each <b>risk</b>. In a fixed-price contract the builder carries most of it and charges for it. In a cost-plus contract the owner does.</p><p>Good practice gives each risk to the party who can best control it. If nobody can, the party with the deepest purse should keep it.</p></div>
+    <div class="pair"><div><h3>Why the lowest fee looked like a bargain</h3><p>A poor helper asks for little, because they can only lose what they have. The rest of the danger never left you. You paid a fee, and then you paid for the burst as well.</p></div><div><h3>On a real site</h3><p>An owner makes the contractor responsible for all ground conditions, with no soil report. Every bidder adds money for the unknown, except one who needs the work badly. That one wins, hits rock, and stops. The owner pays for the rock, the delay and a new contractor.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which trouble did you pass to the wrong hands, and what made it tempting?</li><li>When was it right to keep the potato yourself?</li><li>Which risk on your project sits with somebody who cannot control it?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

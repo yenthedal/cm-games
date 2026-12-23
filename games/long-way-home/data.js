@@ -1,0 +1,9 @@
+// Numbers and words. Change these to rebalance the game.
+export const GAME_ID = 22, PURSE = 60, WEEKS = 16, YARD = 1, LATE = 4, TIMES = [22, 17]; // coins a week in the yard, coins a week when missing; seconds for each week
+export const WAYS = { cart: { spread: 0, name: 'bullock cart' }, train: { spread: 1, name: 'goods train' }, ship: { spread: 2, name: 'steamer' } };
+export const GOODS = [
+  { id: 'bricks', name: 'Bricks', from: 'Next village', way: 'cart', t: 1 }, { id: 'gate', name: 'Iron gate', from: 'Howrah', way: 'train', t: 3 }, { id: 'marble', name: 'Marble', from: 'Makrana', way: 'train', t: 3 }, { id: 'doors', name: 'Teak doors', from: 'Malabar', way: 'train', t: 2 }, { id: 'tiles', name: 'Roof tiles', from: 'Mangalore', way: 'train', t: 2 }, { id: 'tree', name: 'Mango tree', from: 'Ratnagiri', way: 'train', t: 2 },
+  { id: 'lift', name: 'The lift', from: 'Osaka', way: 'ship', t: 8 }, { id: 'dome', name: 'Glass dome', from: 'Venice', way: 'ship', t: 7 }, { id: 'clock', name: 'Tower clock', from: 'Geneva', way: 'ship', t: 6 }, { id: 'piano', name: 'Piano', from: 'Vienna', way: 'ship', t: 7 },
+];
+export const SAY = { ask: 'One letter a week. What do you order now?', post: 'Posted: {n}, from {f}.', none: 'No letter this week. The postman had tea.', here: '{n} came.', used: '{n} went straight in.', miss: 'Everyone is waiting for {n}.', storm: 'Telegram! Storms at sea. Any ship you order from now on takes 2 weeks more.', early: 'Telegram! The family wants this 2 weeks sooner: {n}.', end: 'No letters left. Now we wait.' };
+export const ENDS = { 3: ['Everything came home', 'Things arrived just before somebody asked for them.'], 2: ['Home, with some waiting', 'A few things came late, or slept in the yard for too long.'], 1: ['A lovely house, minus some parts', 'The family now uses the hole in the roof as a clock. Try again.'] };

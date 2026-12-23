@@ -7,10 +7,11 @@ export const chance = (p, w) => (p.who === w ? 1 : p.hot) / 6; // cool hands: 1 
 // A helper asks for what they expect to lose, plus a little. Nobody can lose more than they own, so a poor helper asks for less.
 export const fee = (s, p, w) => w === 0 ? 0 : Math.ceil(chance(p, w) * Math.min(p.burn, s.purse[w])) + MARGIN + s.extra[w];
 export const here = (s, w) => w === 0 || s.purse[w] !== null;
-// Hands potato p to w. pop: does it burst? Returns what you pay and the new state.
+// Hands potato p to w. The fee is spent at home, so a purse only gets smaller.
+// pop: does it burst? Returns what you pay and the new state.
 export function pass(s, p, w, pop, round) {
   const t = { i: s.i + 1, purse: [...s.purse], extra: [...s.extra] }; if (w === 0) return { state: t, pay: pop ? p.burn : 0, fled: false, rest: 0 };
-  const f = fee(s, p, w); t.purse[w] += f; if (!pop) return { state: t, pay: f, fled: false, rest: 0 };
+  const f = fee(s, p, w); if (!pop) return { state: t, pay: f, fled: false, rest: 0 };
   const have = t.purse[w]; if (have < p.burn) { t.purse[w] = null; return { state: t, pay: f + p.burn - have + FLEE, fled: true, rest: p.burn - have }; }
   t.purse[w] -= p.burn; if (round && p.who !== w) t.extra[w] += GRUDGE; return { state: t, pay: f, fled: false, rest: 0 };
 }
@@ -24,7 +25,7 @@ export function play(game, choose) { let s = begin(), paid = 0, fled = 0, slip =
 
 export function makeGame(seed) {
   const r = rng(seed * 463 + 17); return COUNT.map((n, round) => { for (;;) {
-    const t = r.shuffle(TROUBLES), pick = [...t.filter(x => x.who === null).slice(0, 1), ...[0, 1, 2, 3].flatMap(w => t.filter(x => x.who === w).slice(0, w ? 2 : 1))], potatoes = r.shuffle(pick).map(x => ({ ...x, hot: r.int(2, 4), burn: r.int(3 + round, 8) * 2, luck: r.next() })), g = { round, potatoes };
+    const t = r.shuffle(TROUBLES), pick = [...t.filter(x => x.who === null).slice(0, 1), ...[0, 1, 2, 3].flatMap(w => t.filter(x => x.who === w).slice(0, w ? 2 : 1))], potatoes = r.shuffle(pick).map(x => ({ ...x, hot: r.int(3, 5), burn: r.int(4 + round, 9) * 2, luck: r.next() })), g = { round, potatoes };
     const c = play(g, cheapest), b = play(g, best); if (c.paid < b.paid + 6 || c.slip < 9) continue; return g; } });
 }
 export const stars = slip => slip <= 4 ? 3 : slip <= 13 ? 2 : 1;
