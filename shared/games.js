@@ -14,5 +14,6 @@ export const GAMES = [
   { id: 12, slug: 'broke-billionaire', name: 'Broke Billionaire', line: 'Rich on paper. The box says otherwise.', mode: 'Solo or team', team: true, solo: true, topic: 'Money', minutes: 13, better: 'high', show: s => `${s} thousand` },
   { id: 14, slug: 'walk-away', name: 'Walk Away', line: 'An old car, a steep hill and a persuasive mechanic.', mode: 'Solo or team', team: true, solo: true, topic: 'Money', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 17, slug: 'hot-potato', name: 'Hot Potato', line: 'Somebody has to hold it. Not you, surely?', mode: 'Team or solo', team: true, solo: true, topic: 'People', minutes: 13, better: 'high', show: s => `${s} gold` },
+  { id: 22, slug: 'long-way-home', name: 'Long Way Home', line: 'A house full of things from very far away.', mode: 'Solo or team', team: true, solo: true, topic: 'Money', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

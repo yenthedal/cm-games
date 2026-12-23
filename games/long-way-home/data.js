@@ -1,5 +1,5 @@
 // Numbers and words. Change these to rebalance the game.
-export const GAME_ID = 22, PURSE = 60, WEEKS = 16, YARD = 1, LATE = 4, TIMES = [22, 17]; // coins a week in the yard, coins a week when missing; seconds for each week
+export const GAME_ID = 22, PURSE = 60, WEEKS = 16, YARD = 1, LATE = 4, TIMES = [30, 24]; // coins a week in the yard, coins a week when missing; seconds for each week
 export const WAYS = { cart: { spread: 0, name: 'bullock cart' }, train: { spread: 1, name: 'goods train' }, ship: { spread: 2, name: 'steamer' } };
 export const GOODS = [
   { id: 'bricks', name: 'Bricks', from: 'Next village', way: 'cart', t: 1 }, { id: 'gate', name: 'Iron gate', from: 'Howrah', way: 'train', t: 3 }, { id: 'marble', name: 'Marble', from: 'Makrana', way: 'train', t: 3 }, { id: 'doors', name: 'Teak doors', from: 'Malabar', way: 'train', t: 2 }, { id: 'tiles', name: 'Roof tiles', from: 'Mangalore', way: 'train', t: 2 }, { id: 'tree', name: 'Mango tree', from: 'Ratnagiri', way: 'train', t: 2 },

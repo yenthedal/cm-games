@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Long Way Home</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%231e2a4a' d='M0 0h20v20H0z'/><path fill='%23f7f0dc' d='M3 2h14v16H3z'/><path fill='%23c8372d' d='M5 4h10v12H5z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <div id="album" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 data-focus>Long Way Home</h1>
+      <p class="story">It is 1932. You are building a grand house, one letter at a time.</p>
+      <ol class="rules"><li>Post <b>one letter a week</b>. Each stamp shows how long its thing travels, and the week it is needed.</li><li>Too early: it waits in the yard, for <b>1 coin a week</b>.</li><li>Too late: everybody waits for it, for <b>4 coins a week</b>.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Open the post office</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage">Week <span id="week">1</span></div><div class="money"><span>Coins</span><b id="coins">60</b></div><b id="time">0:30</b></header>
+    <svg id="scene" aria-hidden="true"></svg>
+    <div id="cal" aria-hidden="true"></div>
+    <div id="stamps"></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" id="none">No letter this week</button></div>
+    <div id="wire" hidden><div><h3>Telegram</h3><p></p><button type="button" class="go">Read it</button></div></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins saved so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Count backwards from the day you need it</h2><p id="byline"></p>
+    <p>Each bar runs from the letter to the arrival, on 18 weeks. The red line is the week it was needed.</p><p class="key"><span><i style="background:#1e2a4a"></i>you</span><span><i style="background:#20705a"></i>the best plan</span><span><i class="over"></i>late</span></p><div id="lines"></div>
+    <div class="slab"><h3>You were buying long-lead items</h3><p>A <b>long-lead item</b> takes so long to make and deliver that it must be ordered long before the site needs it, often before the design feels finished.</p><p>Count back from the week it is needed: <b>order by = needed − travel − a little safety</b>. The smallest answer goes first.</p></div>
+    <div class="pair"><div><h3>Why the near things shouted louder</h3><p>Bricks were needed next week, and the lift in week 14. The urgent thing looked important. But the lift had less time left than the bricks, because its journey was almost as long as the wait.</p></div><div><h3>On a real site</h3><p>A hospital is ready, except for its switchgear. Nobody ordered it early, because the room for it was not built yet. Delivery takes 40 weeks. The finished building stands empty and dark for five months.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which letter did you post first, and why?</li><li>When did you accept a week in the yard on purpose?</li><li>What on your project has the longest journey, and who is watching it?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
