@@ -8,8 +8,8 @@ In the repo folder, run `python -m http.server`, then open `http://localhost:800
 ## What is ready
 | Game | Looks like | Hidden concept |
 |---|---|---|
-| 4 Opening Night | painted café poster | critical path and crashing |
-| 2 Domino City | wind-up tin toys | cascading failure |
+| 4 Opening Night | painted café poster | crashing (paying to finish sooner) |
+| 2 Domino City | wind-up tin toys | critical path |
 | 51 Treasure Below | modelled clay | looking before digging |
 | 35 Any Minute Now (was Hazard Hunt) | pen-and-ink cutaway | hazard spotting |
 | 30 Concrete Clock | pixel art at dawn | concrete pour planning |
@@ -26,7 +26,7 @@ A script played each game to the end in Chromium at phone, laptop and projector 
 - No real players, and no real phone. Fun, difficulty and the 13 minutes are my estimates.
 - I could not listen to the sounds. They may be too loud, thin or annoying.
 - In four games, "best" means a strong plan and not a proven maximum: Treasure Below, Concrete Clock, Bid Battle, Parade of Trades.
-- Bid Battle skips game codes' unlucky markets, so that care always pays. NOTES.md says so.
+- Bid Battle skips markets where luck rewards careless bids. NOTES.md says so.
 - Five Owners is harsh when players and the game's owners do not trust each other. Try it with 3 to 5 people.
 - Any Minute Now has thin sketch lettering that may be hard to read from the back row.
 
