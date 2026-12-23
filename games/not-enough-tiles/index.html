@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Not Enough Tiles</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%231f5f63' d='M0 0h20v20H0z'/><path fill='%23d8a02c' d='M10 1l9 9l-9 9l-9-9z'/><path fill='%237a2540' d='M10 6l4 4l-4 4l-4-4z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <div id="hero" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 data-focus>Not Enough Tiles</h1>
+      <p class="story">Six rooms in an old family house need new floors. The tiles are handmade, and the shop closes tonight.</p>
+      <ol class="rules"><li>Slide each row. Ends get cut, and <b>a cut piece can finish another row</b> if it fits.</li><li>Add spare tiles, because some will crack.</li><li>A tile costs 10 coins. If you run short, each extra one costs <b>30</b>.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Unroll the mat</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><b id="time">1:30</b></header>
+    <div id="sill"></div><div id="floorbox"><div id="floor"></div></div><div id="tray" aria-label="Cut tiles"></div>
+    <div class="panel"><p id="say" role="status"></p><div class="pot">Kept<b id="total">0</b></div><div id="order"><div>Needed<b id="need"></b></div><div>Spares<div class="step"><button type="button" id="less" aria-label="One spare less">−</button><b id="spare">0</b><button type="button" id="more" aria-label="One spare more">+</button></div></div><div>Coins<b id="price"></b></div></div><button type="button" class="go" id="go"></button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins kept so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Where the tiles went</h2><p id="byline"></p>
+    <div id="floors"></div><p>Teal tiles are whole. Yellow pieces are cut. Two pieces with the same letter come from one tile. A plum letter means the rest was thrown away.</p><div id="table"></div>
+    <div class="slab"><h3>You did a quantity take-off</h3><p>A <b>quantity take-off</b> measures from the drawing how much material a job needs. The order is the bare area, plus <b>wastage</b>: an allowance for cutting and for breakage.</p><p>Cutting waste depends on the layout, so you can plan it down. Breakage is chance, so you allow for it.</p></div>
+    <div class="pair"><div><h3>Why starting every row at the wall felt natural</h3><p>It is tidy and quick. But every row then ends with the same small piece, cut from a fresh tile, and the big offcut fits nowhere. The usual “add 10%” hides this, because nobody looks at where the 10% goes.</p></div><div><h3>On a real site</h3><p>An office floor needs 2,000 tiles by area. The buyer orders exactly 2,000. The room has columns, so 150 are lost in cutting and 40 break. The second lot comes from another batch, and the colour does not match.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>How did you find rows that could share a tile?</li><li>How did you choose the number of spares, and did it change with the cheap tiles?</li><li>On your site, who checks what the wastage figure is made of?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

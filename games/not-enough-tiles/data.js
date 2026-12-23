@@ -2,7 +2,7 @@
 export const GAME_ID = 10, TILE = 6, PRICE = 10, RUSH = 30, ROOM_MONEY = 60; // tile length in hand-widths, coins
 export const TIMES = [90, 75], CRACK = [0.06, 0.14]; // seconds for each room; chance that a tile cracks
 export const ROOMS = [
-  { name: 'The verandah', rows: [5, 5], pillar: 0, step: 0 }, { name: 'The kitchen', rows: [6, 6], pillar: 0, step: 1 }, { name: 'Grandfather’s study', rows: [6, 6], pillar: 0, step: 2 },
+  { name: 'The verandah', rows: [5, 5], pillar: 0, step: 0 }, { name: 'The kitchen', rows: [6, 6], pillar: 0, step: 1 }, { name: 'The old study', rows: [6, 6], pillar: 0, step: 2 },
   { name: 'The puja room', rows: [5, 5], pillar: 1, step: 0 }, { name: 'The dining hall', rows: [6, 6], pillar: 1, step: 1 }, { name: 'The great hall', rows: [6, 6], pillar: 1, step: 2 },
 ];
 export const SAY = {

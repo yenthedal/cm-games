@@ -1,0 +1,8 @@
+// Cement on stone: scrapes, clicks, cracks, and a slow harmonium at the end.
+import { tone, noise, hz } from '../../shared/sound.js';
+const clack = (at = 0, v = 0.3, f = 1250) => { noise({ ff: f, q: 3, d: 0.035, v, at }); tone(f * 0.4, { to: f * 0.3, a: 0.001, d: 0.05, v: v * 0.5, at }); }, reed = (n, at, d = 0.5, v = 0.07) => { for (const k of [1, 1.004, 2]) tone(hz(n) * k, { type: 'sawtooth', filter: 'lowpass', ff: 1500, a: 0.06, hold: d * 0.6, d: d * 0.5, v, at }); };
+export const sounds = {
+  start() { reed(60, 0, 0.5); reed(67, 0.25, 0.7); }, tap() { clack(0, 0.2); }, tick() { clack(0, 0.15, 2200); }, slide() { noise({ ff: 900, q: 1.2, a: 0.02, d: 0.09, v: 0.3 }); clack(0.08, 0.2); }, match() { clack(0, 0.2); tone(hz(76), { type: 'triangle', d: 0.18, v: 0.15, at: 0.03 }); }, lay(i) { clack(0, 0.35, 900 + (i % 4) * 160); },
+  crack() { noise({ ff: 2600, q: 0.7, d: 0.05, v: 0.6 }); noise({ ff: 1200, q: 0.7, d: 0.12, v: 0.4, at: 0.04 }); }, bus() { [0, 0.2].forEach(at => { tone(233, { type: 'square', filter: 'lowpass', ff: 1000, hold: 0.1, d: 0.06, v: 0.14, at }); tone(294, { type: 'square', filter: 'lowpass', ff: 1000, hold: 0.1, d: 0.06, v: 0.14, at }); }); },
+  gecko() { [0, 0.09, 0.18, 0.27].forEach(at => tone(1900, { to: 1300, d: 0.035, v: 0.12, at })); }, shoes() { clack(0, 0.3, 500); clack(0.16, 0.3, 560); }, marble() { [0, 0.2, 0.33, 0.42, 0.48, 0.52].forEach((at, i) => clack(at, 0.25 - i * 0.035, 3200)); }, star(i) { clack(0, 0.4); reed(72 + i * 4, 0.02, 0.4, 0.06); }, win(n) { [60, 64, 67, 69, 67, 72, 76, 79].slice(0, 2 + n * 2).forEach((k, i) => reed(k, i * 0.2, 0.32)); },
+};

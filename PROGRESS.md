@@ -18,7 +18,7 @@ Read this first in every session. Work happens on the `overnight` branch.
 GAMES.md gives no order for these, so they are a mix that touches every topic. They stay on the `overnight` branch.
 - [x] 3 Lazy Genius
 - [x] 5 Kitchen Rush
-- [ ] 10 Tile Tetris (needs a new name)
+- [x] 10 Tile Tetris, now "Not Enough Tiles"
 - [ ] 12 Broke Billionaire
 - [ ] 14 Walk Away
 - [ ] 17 Hot Potato
