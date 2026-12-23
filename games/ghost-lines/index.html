@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghost Lines</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%2313110f' d='M0 0h20v20H0z'/><path fill='none' stroke='%23f2ecdd' stroke-width='2' d='M2 17Q10 -6 18 17M5 18Q10 4 15 18'/><path fill='%23e0a02f' d='M8 13h4v4H8z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Ghost Lines</h1>
+      <p class="story">The ghost rolls his knocking cart over the garden, and the ground answers. Not every answer is a pot.</p>
+      <ol class="rules"><li>Every arch is an echo. Its top is <b>exactly above</b> the thing that answered.</li><li>Slide your yellow arch onto it, and <b>make it as wide as the echo</b>. Only then the depth is right.</li><li>You have 5 holes. A pot earns 25, a cracked pot 12. An empty hole costs 8.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Follow the ghost</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Points<b id="pts">0</b></div><div class="money">Holes<div id="spades"></div></div><b id="time">1:50</b></header>
+    <div class="view"><div id="sheet" tabindex="0" role="application" aria-label="Echo picture. Move your arch with the arrow keys."><canvas id="echo"></canvas><svg id="over"><g id="sky"></g><g id="marks"></g><g id="mine"></g><g id="cart"></g></svg></div></div>
+    <div class="panel"><p id="say" role="status"></p><div id="ctl"><div id="dial"><button type="button" id="thin">Narrow</button><span id="deep"></span><button type="button" id="wide">Wide</button></div><button type="button" id="leave">Leave garden</button><button type="button" class="go" id="go">Dig here</button></div></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> points so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The arch was a pot, seen from the side</h2><p id="byline"></p>
+    <p>This is the garden where you lost the most. Yellow arches fit real pots, and depths are in feet.</p><div id="pair"></div>
+    <div class="slab"><h3>You were reading ground penetrating radar</h3><p><b>Ground penetrating radar</b> sends pulses down and draws the echoes. A pipe is farther away before and after the cart stands over it, so it draws an arch, called a <b>hyperbola</b>.</p><p>The radar measures time, not depth. The <b>width of the arch</b> tells how fast the soil carries the pulse, and only with that speed does time become depth.</p></div>
+    <div class="pair"><div><h3>Why the same arch gave two depths</h3><p>Dry sand is fast, and wet clay is slow. After the rain, two echoes at the same height were not equally deep. Very wide arches come through air, from trees, wires or walls. A second echo under the first is the pulse bouncing twice.</p></div><div><h3>On a real site</h3><p>A crew marks a water pipe at 0.9 metres, using the soil setting from yesterday’s site. Here the clay is wet, and the pipe is at 0.6. The digger’s teeth find it first.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>How did you decide that two arches had the same width?</li><li>Which echo fooled you, and what would have warned you?</li><li>Who sets the soil speed on your site, and how do they check it?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
