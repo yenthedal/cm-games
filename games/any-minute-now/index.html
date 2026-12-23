@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Any Minute Now</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23f6eeda' stroke='%23d0271d' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<div id="desk" tabindex="0" aria-label="A large drawing of a house under repair. Drag to look around. Arrow keys move the pen, Enter draws a circle."><svg id="world" viewBox="0 0 1600 1060" aria-hidden="true"><g id="all"><g id="base"></g><g id="calm"></g><g id="spots"></g><g id="marks"></g></g></svg></div>
+<div id="lens" hidden aria-hidden="true"><svg viewBox="0 0 1600 1060"><use href="#all"/></svg></div>
+<div id="nib" hidden aria-hidden="true"></div>
+<div class="tools"><button type="button" id="mute"></button><button type="button" id="host">Host: skip</button></div>
+<main>
+  <section data-screen="start" class="cover">
+    <h1 data-focus>Any Minute Now</h1>
+    <p class="story">The house is being repaired by people who are very nearly careful. In <b>9 places</b>, something is about to go wrong.</p>
+    <ol class="rules"><li>Look around. Circle a spot before it goes wrong: <b>10 points</b>.</li><li>A wrong circle costs <b>5 points</b>, and the pen has ink for 15 circles.</li><li>Hurry. One by one, the ones you miss will happen.</li></ol>
+    <form id="begin"><label>Team name <input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code <input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="pen" type="submit">Uncap the pen</button></form>
+    <p class="small">Same game code, same trouble. Two rounds, about 13 minutes.</p>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>The drawing</h2>
+    <div class="hud"><span class="pts"><b id="points">0</b> points</span><span class="got"><b id="found">0</b> of 9</span><span id="time" class="time">5:00</span><span class="ink" id="ink" role="img"></span></div>
+    <button type="button" id="zoom" class="zoom">Step back</button>
+    <button type="button" id="cap" class="caption" role="status"></button>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <h2 id="rtitle" data-focus></h2><div class="score"><span id="stars" class="stars" role="img"></span><span><b id="rpts"></b> points</span></div>
+    <div id="comic" class="comic"></div><p id="rline"></p><button type="button" class="pen" id="on"></button>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>What you see, and what you walk past</h2><p id="byline"></p>
+    <div id="tally" class="tally"></div><p id="blind" class="blind"></p>
+    <div class="name"><h3>This is called hazard identification</h3><p>It means finding what could hurt someone <b>before</b> it does. Every accident on your comic page was already sitting in the drawing. Mess caught your eye. Danger is often quiet: a rug, a pile of soil, a door full of cement bags.</p></div>
+    <div class="site"><h3>On a real site</h3><p>Everyone saw the crane and stayed clear of it. Nobody noticed that soil was heaped at the edge of a deep trench until the side gave way. A five-minute walk with a checklist, before work starts, is there to catch the quiet ones.</p></div>
+    <h3>Everything that was wrong</h3><div id="full" class="comic full"></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which kind did your team miss most, and why?</li><li>What did you circle that was only messy?</li><li>What would you look for first on your next site walk?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="pen" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

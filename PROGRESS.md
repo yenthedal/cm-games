@@ -7,7 +7,7 @@ Read this first in every session. Work happens on the `overnight` branch.
 - [x] 4 Opening Night (with hub, scoreboard, README, CREDITS)
 - [x] 2 Domino City
 - [x] 51 Treasure Below
-- [ ] 35 Hazard Hunt (renamed, see choices)
+- [x] 35 Hazard Hunt, now "Any Minute Now"
 - [ ] 30 Concrete Clock
 - [ ] 11 Bid Battle
 - [ ] 27 Parade of Trades
@@ -18,7 +18,7 @@ Read this first in every session. Work happens on the `overnight` branch.
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-Hazard Hunt (as "Any Minute Now"): spec, rules, ink drawing.
+Concrete Clock: spec, rules, pixel art.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 
@@ -34,3 +34,4 @@ None yet.
 - Domino City scores coins kept against a crow who always hits the worst unguarded toy. Exact scoring, checked against every guard set.
 - Treasure Below has no exact best path, because players act on partial clues. Stars compare with a "careful neighbour" that plays with the same clues.
 - `tools/art/clay.py` makes the clay pictures. The finished pictures are saved, so nobody has to run it.
+- "Hazard Hunt" became "Any Minute Now", because GAMES.md says to change names that give the concept away. Its accidents are comic and nobody is badly hurt.
