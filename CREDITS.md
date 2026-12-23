@@ -16,5 +16,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Parade of Trades | Berkshire Swash (Astigmatic), Vollkorn (Friedrich Althausen) |
 | Five Owners, One Road | Jost (Owen Earl) |
 | Lazy Genius | Londrina Solid (Marcelo Magalhães) |
+| Kitchen Rush | Shrikhand (Jonny Pinhorn), Catamaran (Pria Ravichandran) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitchen Rush</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23f6bd27' d='M0 0h20v20H0z'/><circle cx='10' cy='10' r='7' fill='%23cf2a1c' stroke='%230d4f45' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Kitchen Rush</h1>
+      <p class="story">A two-day wedding. Everybody gets hungry at the same moment, and you have five cooks.</p>
+      <ol class="rules"><li>Orders slide towards the hatch. <b>Tap one to cook it.</b> Dots show how many cooks it needs.</li><li>Start before the bar touches the hatch, or the order is lost.</li><li>Hot food earns full price. Food that waits over <b>10 seconds</b> earns half.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Open the kitchen</button></form>
+      <p class="small">One device. Alone, or one player taps while the others shout. Same game code, same orders. About 12 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><b id="time">1:02</b></header>
+    <div id="rail"></div><div id="things"></div><div id="crew"></div>
+    <div class="panel"><p id="say" role="status"></p><div class="till">Coins<b id="gain">0</b></div><button type="button" class="go" id="go"></button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>There were enough cooks</h2><p id="byline"></p>
+    <p>Red means every cook was busy. The dashed line is how many cooks there were.</p><div id="sky"></div>
+    <div class="slab"><h3>You were doing resource levelling</h3><p><b>Resource levelling</b> means moving jobs in time, so that the number of people needed never goes above the number you have.</p><p>The work stays the same. Only the peaks and the quiet gaps change.</p></div>
+    <div class="pair"><div><h3>Why cooking the next order first felt right</h3><p>It looks fair and urgent. But a big dish needs four cooks at once, and it never finds four free hands in the rush. It has to go first, in a quiet minute, while the small dishes wait.</p></div><div><h3>On a real site</h3><p>A plan shows 40 masons in week six and 10 in week seven. Nobody can hire 30 masons for one week. The planner moves the boundary wall, which nothing depends on, into week seven. Now 25 masons are busy in both weeks.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which orders did you start early, and how did you choose them?</li><li>What did you do when you saw cooks would be away?</li><li>On your site, which job could move to fill a quiet week?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

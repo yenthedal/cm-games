@@ -17,7 +17,7 @@ Read this first in every session. Work happens on the `overnight` branch.
 ## Second batch (15 games, asked for on 24 December)
 GAMES.md gives no order for these, so they are a mix that touches every topic. They stay on the `overnight` branch.
 - [x] 3 Lazy Genius
-- [ ] 5 Kitchen Rush
+- [x] 5 Kitchen Rush
 - [ ] 10 Tile Tetris (needs a new name)
 - [ ] 12 Broke Billionaire
 - [ ] 14 Walk Away

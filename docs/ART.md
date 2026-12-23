@@ -51,7 +51,7 @@ Photos must not show recognisable faces, company names or confidential sites wit
 | 35 | Hazard Hunt | A busy cutaway building | Detailed ink drawing on cream paper, with one red marker | Slow pan with a magnifier. Red circles turn into a finished comic page |
 | 51 | Treasure Below | A garden and the soil beneath it | Clay and soil textures, as if modelled by hand. Ochre, rust, moss | Soil crumbles in steps, like stop motion. The treasure pops out |
 | 59 | Five Owners, One Road | A meeting around one street map | Vintage transit-map lines. Five strong line colours on off-white | Lines draw themselves. The full map lights up line by line |
-| 3 | Lazy Genius | An afternoon on an embroidered cloth | Kantha-style stitching on indigo cloth. Cream, madder red, turmeric and leaf thread | Patches slide and tug on threads. Knots burst. Stitched flowers fly up |
+| 3 | Lazy Genius | An afternoon on an embroidered cloth | Kantha-style stitching on indigo cloth. Cream, madder red, turmeric and leaf thread | Patches slide and tug on threads. Knots burst. Stitched flowers fly up || 5 | Kitchen Rush | A wedding kitchen printed on a matchbox | Matchbox-label print. Red, bottle green and yellow flat inks on card, with thick outlines | Orders slide on a rail in real time. Cooks stir and lids rattle. Dhol beats |
 For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
 
 ## The hub
