@@ -4,5 +4,6 @@ export const GAMES = [
   { id: 2, slug: 'domino-city', name: 'Domino City', line: 'Guard a clockwork town from a crow with a spanner.', mode: 'Solo or team', team: true, solo: true, topic: 'Time and money', minutes: 13, better: 'high', show: s => `${s} coins kept` },
   { id: 51, slug: 'treasure-below', name: 'Treasure Below', line: 'Granny buried her savings. So did the plumber, sort of.', mode: 'Solo or team', team: true, solo: true, topic: 'What is underground', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 35, slug: 'any-minute-now', name: 'Any Minute Now', line: 'Nine things are about to go wrong. You have a red pen.', mode: 'Solo or team', team: true, solo: true, topic: 'Staying safe', minutes: 13, better: 'high', show: s => `${s} points` },
+  { id: 30, slug: 'concrete-clock', name: 'Concrete Clock', line: 'Eight trucks, one floor, and a wedding on the only road.', mode: 'Solo or team', team: true, solo: true, topic: 'Time', minutes: 13, better: 'high', show: s => `${s} points` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

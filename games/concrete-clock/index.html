@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concrete Clock</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%23ffc400' d='M1 1h6v6H1z'/><path fill='%231d1a26' d='M3 2h1v3h2v1H3z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<canvas id="world" aria-hidden="true"></canvas>
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <h1 data-focus>Concrete<br>Clock</h1>
+    <div class="sign">
+      <p>The whole floor must be filled this morning, and the concrete will not wait.</p>
+      <ol class="rules"><li><b>Call trucks.</b> Each brings one load, and it goes hard if it waits too long: minus 10.</li><li><b>Tap squares</b> to plant flags. The crew fills them in that order, 10 points each.</li><li>Fill a square <b>beside one that has dried</b>, and a crack appears: minus 4.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="key go" type="submit">Start the pump</button></form>
+      <p class="small">Same game code, same morning. Two rounds, about 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>The floor</h2>
+    <header class="hud"><div><b id="points">0</b><span>points</span></div><div id="clockbox"><b id="time">5:00</b><span>left</span></div></header>
+    <div id="bays"></div>
+    <div class="desk"><p id="radio" role="status"></p><button type="button" class="key" id="call"><b>Call a truck</b><span id="left"></span></button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="board"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars" role="img"></div><p class="kept"><b id="rpoints"></b> points</p><p id="rfacts"></p><p id="rline"></p><button type="button" class="key go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>How the trucks ran</h2><p id="byline"></p>
+    <p class="legend"><i class="a"></i>on the road <i class="b"></i>waiting at the gate <i class="c"></i>going into the floor <i class="d"></i>gone hard</p>
+    <div id="charts"></div>
+    <div class="big"><h3>You were planning a pour</h3><p>Calling trucks so that each load arrives just as the crew is ready is called <b>concrete pour planning</b>. The crack between a dried part and a fresh part is a <b>cold joint</b>.</p></div>
+    <div class="pair"><div><h3>What the good morning does</h3><ul class="dots"><li>It works backwards: when will the crew be free, and how long is the drive now?</li><li>It fills along the short side, so the next strip meets a wet edge.</li><li>When the road slows, it calls earlier. When the crew stops, it calls later.</li></ul></div>
+    <div><h3>On a real site</h3><p>A crew orders a truck every 15 minutes for a roof slab, but each one takes 25 to empty. By noon, four trucks are queued in the sun. Two loads are rejected, and while the next ones are on the way, the edge of the slab sets. That line leaks every monsoon.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>When did you first have too many trucks, and when too few?</li><li>Which way did you fill the floor, and would you change it?</li><li>Who on a real site should decide when the next truck leaves the plant?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="key go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
