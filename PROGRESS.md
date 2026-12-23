@@ -24,7 +24,7 @@ GAMES.md gives no order for these, so they are a mix that touches every topic. T
 - [x] 17 Hot Potato
 - [x] 22 Long Way Home
 - [x] 24 Storm Shield
-- [ ] 28 Tiny City Yard
+- [x] 28 Tiny City Yard
 - [ ] 31 Dig and Haul
 - [ ] 39 Cube Lottery
 - [ ] 45 Scan Master

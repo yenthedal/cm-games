@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiny City Yard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23c99a63' stroke='%231d1b1a' stroke-width='2' d='M2 4h16v13H2z'/><path fill='%23efe3b8' d='M8 3h4v15H8z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <div id="hero" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 data-focus>Tiny City Yard</h1>
+      <p class="story">The plot is tiny. Everything must fit, and somebody must carry it all.</p>
+      <ol class="rules"><li><b>Swap the boxes</b> until people walk as few steps as possible.</li><li>A string joins two places. Its number is <b>how many trips</b> are made each day.</li><li>Keep fuel <b>3 squares</b> away from the kitchen.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Open the box</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="count">Steps<b id="steps">0</b></div><b id="time">2:15</b></header>
+    <div class="view"><div id="yard"><svg id="floor"></svg><svg id="yarn" aria-hidden="true"></svg><div id="boxes"></div><svg id="tags" aria-hidden="true"></svg></div></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Tape it down</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> points so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Short walks where the walks are many</h2><p id="byline"></p>
+    <p>This is the yard where you lost the most.</p><div class="three"><div id="pair"></div><div id="rows"></div></div>
+    <div class="slab"><h3>You were planning a site layout</h3><p><b>Site layout planning</b> puts stores, sheds and machines where the total <b>trips × distance</b> is smallest, while dangerous things stay apart.</p><p>The work changes, so the best layout changes too. Moving things has a cost, so good planners think about next month before they put anything down.</p></div>
+    <div class="pair"><div><h3>Why “everything near the gate” failed</h3><p>The gate is where things arrive, so it feels like the right place. But a load arrives once, and is then carried to the work many times. The heavy strings decide, not the first journey.</p></div><div><h3>On a real site</h3><p>On a tight city site, the steel is unloaded beside the gate because it is easy for the truck. Each bar is then carried around the building to the hoist. Forty extra metres, 60 times a day: more than two kilometres, every day, for months.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which box did you place first, and was it the right one to start with?</li><li>What did you do differently when moving had a price?</li><li>What on your site is in the wrong place only because it was put there on day one?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

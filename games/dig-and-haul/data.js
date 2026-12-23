@@ -1,0 +1,6 @@
+// Numbers and words. Change these to rebalance the game.
+export const GAME_ID = 31, DAYS = 6, SHIFT = 240, MAX = 9, PAY = 10, TRUCK = 35, TIP = 2, TIMES = [45, 36]; // minutes in a day; most trucks; coins for a load; rent of a truck; minutes to tip out; seconds to decide
+export const DIGGERS = [{ id: 'small', name: 'Chhotu', load: 6, rent: 40 }, { id: 'big', name: 'Bada Bhai', load: 3, rent: 110 }]; // minutes to fill a truck; rent for a day
+export const SAY = { ask: 'How many trucks today, and which digger?', bridge: 'New road, old bridge: only one truck at a time.', run: 'Go! Tap to skip the day.', idle: 'The digger waited {d} minutes.', queue: 'Trucks stood in line for {q} minutes in total.', all: 'All the earth is gone.' };
+export const PAINT = ['Slow is also a speed', 'My other truck is a buffalo', 'Dream big, brake early', 'Chai first, then fifth gear', 'Look, smile, overtake never', 'Papa’s earnings, mama’s rules', 'Small truck, large opinions', 'Honk if you need friends', 'Tomorrow is also a day'];
+export const ENDS = { 3: ['King of the road', 'The digger dug, the trucks drove, and nobody stood around.'], 2: ['Some honking in the line', 'A few trucks earned more tea than money.'], 1: ['A beautiful traffic jam', 'Very colourful, not very fast. Try again.'] };

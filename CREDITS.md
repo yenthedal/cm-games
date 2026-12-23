@@ -23,5 +23,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Hot Potato | Ranga (TipTopTyp), Laila (Indian Type Foundry) |
 | Long Way Home | Limelight (Nicole Fally), Averia Serif Libre (Dan Sayers) |
 | Storm Shield | Cabin Sketch (Impallari Type), Neucha (Jovanny Lemonad) |
+| Tiny City Yard | Stardos Stencil (Vernon Adams), Kalam (Indian Type Foundry) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.
