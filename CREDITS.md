@@ -26,5 +26,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Tiny City Yard | Stardos Stencil (Vernon Adams), Kalam (Indian Type Foundry) |
 | Dig and Haul | Shrikhand (Jonny Pinhorn), Mukta (Ek Type) |
 | One Bad Mango | Bowlby One (Vernon Adams), Cabin Condensed (Impallari Type) |
+| Every Last Corner | IM Fell English (Igino Marini), Fanwood Text (Barry Schwartz) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

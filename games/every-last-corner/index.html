@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every Last Corner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%2315508a' d='M0 0h20v20H0z'/><path fill='%23f3f1e6' d='M3 17V7h3v2h2V5h4v4h2V7h3v10h-5v-4h-4v4z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Every Last Corner</h1>
+      <p class="story">The year is 1887. The museum wants every wall of four old forts, on glass.</p>
+      <ol class="rules"><li>Tap footprints to place your camera. It looks <b>all around</b>, but not far, not behind walls, and not along them.</li><li>Each wall piece seen earns 3 coins. Each photo costs 9.</li><li>You see the result <b>only after the photos are developed</b>. Going back costs 15.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Load the camera</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="monies"><div class="money">Coins<b id="cash">0</b></div><div class="money">Photos<b id="plates">0</b></div></div><b id="time">1:20</b></header>
+    <div class="view"><div id="plan"><svg id="base" aria-hidden="true"></svg><div id="spots"></div><svg id="top" aria-hidden="true"></svg></div></div>
+    <div class="panel"><p id="say" role="status"></p><div class="btns"><button type="button" class="go" id="home" hidden>Go home</button><button type="button" class="go" id="go">Take the photos</button></div></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins earned so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>A corner nobody saw is a corner nobody has</h2><p id="byline"></p>
+    <p>This is the fort where you lost the most. White walls were seen, brown marks were not.</p><div id="pair"></div>
+    <div class="slab"><h3>You were planning laser scans</h3><p><b>Scan planning</b> chooses where a laser scanner stands, so that every surface is seen from close enough and not too sideways, with as few set-ups as possible.</p><p>Neighbouring scans must also <b>overlap</b>. Without enough shared surface, the computer cannot join them, and a perfect scan in the wrong place is useless.</p></div>
+    <div class="pair"><div><h3>Why the open middle was not enough</h3><p>The middle of a big room feels like the best place, because it shows so much. But the difficult pieces hide behind pillars and in side rooms. Good plans start with the hidden corners, and let the easy walls look after themselves.</p></div><div><h3>On a real site</h3><p>A team scans a plant room in one day and drives 300 kilometres home. In the office, the model has a black hole behind the largest pump, exactly where the new pipe must go. A second trip costs more than ten extra scans.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which footprint did you choose first: the one that sees most, or the one that sees something nobody else can?</li><li>Was going back worth the ticket?</li><li>What do you check before you leave a site, so that you never need to return?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

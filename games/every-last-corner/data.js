@@ -1,0 +1,6 @@
+// Numbers and words. Change these to rebalance the game.
+export const GAME_ID = 45, W = 10, H = 12, REACH = 6.6, GLANCE = 0.14, SHARE = 6; // plan size in squares; how far the camera sees; walls seen too sideways are blurred; wall pieces two photos must share
+export const PIECE = 3, PLATE = 9, RETURN = 15, TIMES = [80, 64], SECOND = [40, 32]; // coins for a wall piece, for a photo, for coming back; seconds for the first and second visit
+export const SITES = ['The river fort', 'The queen’s stables', 'The hill fort', 'The old treasury'];
+export const SAY = { ask: 'Tap the footprints to place the camera.', chain: 'Threads join photos that share enough wall.', one: '{n} photos planned.', none: 'No photo, no album.', out: 'Developed: {s} of {t} wall pieces.', gap: 'The brown marks were not seen. Go back, or go home?', full: 'Every piece is there!', loose: '{l} photos share too little and do not join. They are left out.', back: 'The train ticket cost 15. Add photos for the brown marks.', same: 'No new photo. A nice day out.' };
+export const ENDS = { 3: ['Not a stone is missing', 'Few plates, full walls, and the train home on time.'], 2: ['A fine album, with holes', 'Some corners will stay a mystery, or cost a lot of glass.'], 1: ['Many lovely photos of one wall', 'The other walls feel left out. Try again.'] };
