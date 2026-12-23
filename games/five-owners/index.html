@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Five Owners, One Road</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke-width='4' stroke='%231768ac' d='M0 5h20'/><path fill='none' stroke-width='4' stroke='%23d62839' d='M0 15h20'/><circle cx='10' cy='10' r='5' fill='%23fff' stroke='%231c1c22' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="logo" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Five Owners,<br>One Road</h1>
+      <p class="story">Water, power, gas, phone and drain all run under the same road. Each owner has a map. Nobody has the whole one.</p>
+      <ol class="rules"><li>In secret, choose which of your lines to <b>show</b>. Showing costs 1 coin. Hiding is free.</li><li>Then the group digs once in every block. Hit a line, and <b>everybody pays</b>.</li><li>If every line in a block is on the map, each owner there earns <b>2 coins</b>.</li></ol>
+      <form id="begin"><fieldset><legend>How many of you are playing?</legend><div class="people" id="people"></div></fieldset><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Call the meeting</button></form>
+      <p class="small">One device, passed around. Same game code, same road. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>The road</h2>
+    <header class="top"><div id="stage"></div><b id="time">0:25</b></header>
+    <div id="purses" class="purses"></div>
+    <div id="mapbox"><svg id="map" role="img" aria-label="Map of the road"></svg><div id="taps"></div></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="act"></button></div>
+    <div id="pass" class="pass" hidden></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars" role="img"></div><p class="kept"><b id="rsum"></b> coins between the five of you</p><div id="rank"></div><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The whole map, at last</h2><p id="byline"></p>
+    <svg id="whole" role="img" aria-label="Every line where it really runs"></svg><p class="key" id="key"></p>
+    <div class="slab"><h3>You were doing utility coordination</h3><p><b>Utility coordination</b> means that everyone with something under the road shares where it is, checks the doubtful parts, and plans the digging together.</p></div>
+    <h3>Your road beside the open one</h3><div id="table"></div>
+    <div class="pair"><div><h3>Why hiding felt clever</h3><p>When nobody shares, showing your line first costs you and helps the others. When everybody shares, hiding is what costs you. Both feel stable. Only one is cheap. A meeting is how a group moves from the first to the second.</p></div><div><h3>On a real road</h3><p>A city relays a road in March. The water board cuts it in April. The phone company cuts it in June, and hits the new water pipe. One shared map and one shared trench would have cost less than the second layer of tar.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>What made you hide a line, or show it?</li><li>What changed after the first round, and who changed first?</li><li>On your project, who has a map that nobody else has seen?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
