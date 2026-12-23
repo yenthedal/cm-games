@@ -146,3 +146,4 @@ input { background: #fff9ea; border: 0; border-bottom: 3px solid var(--ink); pad
   .foot { padding: 8px 12px 12px; } .stampbtn { font-size: clamp(20px, 1.8vw, 36px); } .rtitle { font-size: clamp(40px, 4vw, 80px); } .big { font-size: clamp(34px, 3vw, 60px); } .stars span { width: clamp(80px, 8vw, 150px); }
   .paper { padding: 24px 40px 50px; font-size: clamp(17px, 1.2vw, 24px); } .paper > * { max-width: 1100px; } .lead { font-size: clamp(21px, 1.6vw, 32px); } .cols li { font-size: clamp(13px, 1vw, 19px); height: clamp(21px, 1.6vw, 30px); line-height: clamp(21px, 1.6vw, 30px); }
 }
+[data-on=reveal] #host { display: none; }

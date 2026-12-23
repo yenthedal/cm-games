@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bid Battle</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23ecdcb6' d='M0 0h16v16H0z'/><path fill='%23cf2a1c' d='M4 4h10v10H4z'/><path fill='%231b1512' d='M2 2h10v4H9v7H5V6H2z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<div id="wall" aria-hidden="true"></div>
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <div class="bill">
+      <p class="top">Today at the market</p><h1 data-focus>Bid<br>Battle</h1><div id="crowd" aria-hidden="true"></div>
+      <p class="story">Every poster is a job. Builders shout a price, and the lowest price gets the work.</p>
+      <ol class="rules"><li>Chotu <b>guesses</b> what each job will cost. He can be too high or too low.</li><li>Stamp <b>your price</b>. If it is the lowest, you get that money and pay the <b>real cost</b>.</li><li>Finish two market days with as much money as you can.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="ink go" type="submit">Join the crowd</button></form>
+      <p class="small">Same game code, same market. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>The market</h2>
+    <header class="bar"><div><span>Purse</span><b id="purse">₹50</b></div><div id="clock"><span id="which">Poster 1 of 8</span><b id="time">0:27</b></div></header>
+    <article id="poster" class="poster"></article>
+    <div id="rivals" class="rivals" role="list"></div>
+    <div class="table">
+      <p id="note" role="status"></p>
+      <div class="price"><button type="button" class="type" data-d="-5" aria-label="5 less">−5</button><button type="button" class="type" data-d="-1" aria-label="1 less">−1</button><output id="ask"></output><button type="button" class="type" data-d="1" aria-label="1 more">+1</button><button type="button" class="type" data-d="5" aria-label="5 more">+5</button></div>
+      <div class="stamps"><button type="button" id="pass" class="stamp quiet">Let it pass</button><button type="button" id="bid" class="stamp">Stamp it</button><button type="button" id="next" class="stamp" hidden>Next poster</button></div>
+    </div>
+    <div id="past" class="past" aria-hidden="true"></div>
+    <button type="button" id="goat" aria-label="A goat"></button><button type="button" id="bell" aria-label="The auction bell"></button>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="bill"><p class="top" id="rtop"></p><h2 id="rtitle" data-focus></h2><div id="stars" class="stars" role="img"></div><p class="kept"><b id="rpurse"></b> lakh in the purse</p><p id="rline"></p><div id="haul" class="haul"></div><button type="button" class="ink go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Who won, and why</h2><p id="byline"></p>
+    <div class="slabbox"><h3>The winner is often the one who guessed too low</h3><p>This is called the <b>winner’s curse</b>. The amount you add to a guess to stay safe and earn a living is your <b>markup</b>. With more bidders and rougher guesses, it must grow.</p></div>
+    <h3>Every guess, beside the real cost</h3><p class="legend"><i class="d"></i>a rival’s guess <i class="y"></i>your guess <i class="w"></i>who got the job <i class="l"></i>the real cost</p>
+    <div id="strips"></div><p id="counted" class="counted"></p>
+    <h3>Your price beside a careful one</h3><div id="compare"></div>
+    <div class="pair"><div><h3>On a real job</h3><p>Nine contractors bid for a drain. One missed the rock in the soil report, so its price was the lowest and it won. The rock was still there. The work stopped halfway, and everyone lost: the contractor, the town and the road.</p></div>
+    <div><h3>Talk about it</h3><ol class="talk"><li>What did you add to the guess on a crowded day, and why?</li><li>Which job were you glad to lose?</li><li>What should you check when your price is far below the others?</li></ol></div></div>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="ink go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<div id="wear" aria-hidden="true"></div>
+<script type="module" src="main.js"></script>
+</body></html>

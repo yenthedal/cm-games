@@ -44,3 +44,4 @@ button, .hud, input { border: 2.5px solid var(--ink); border-radius: 255px 15px 
   .caption { left: 50%; right: auto; width: min(60vw, 1100px); transform: translateX(-50%); font-size: 1.25em; text-align: center; min-height: 0; padding: 12px 24px; } @keyframes cap { from { transform: translate(-50%, 40px) rotate(1deg); } to { transform: translate(-50%, 0); } }
   .comic { grid-template-columns: repeat(5, 1fr); gap: 14px; } .result .comic { max-width: min(1240px, 128vh); grid-template-columns: repeat(5, 1fr); } figcaption { font-size: .82em; } .score { font-size: 1.2em; } .stars svg { width: 4vw; } .result { padding-top: 24px; } .reveal h3 { font-size: 1.7em; } .tally div, .name, .blind, #byline { font-size: 1.1em; } .name h3 { font-size: 2em; }
 }
+[data-on=reveal] #host { display: none; }
