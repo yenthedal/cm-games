@@ -17,5 +17,6 @@ export const GAMES = [
   { id: 22, slug: 'long-way-home', name: 'Long Way Home', line: 'A house full of things from very far away.', mode: 'Solo or team', team: true, solo: true, topic: 'Money', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 24, slug: 'storm-shield', name: 'Storm Shield', line: 'Six planks, nine places, and a very large cloud.', mode: 'Solo', team: false, solo: true, topic: 'Surprises', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 28, slug: 'tiny-city-yard', name: 'Tiny City Yard', line: 'Seven boxes, no space, and a lot of walking.', mode: 'Solo or team', team: true, solo: true, topic: 'Space', minutes: 13, better: 'high', show: s => `${s} points` },
+  { id: 31, slug: 'dig-and-haul', name: 'Dig and Haul', line: 'Painted trucks, one digger, and an opinionated bridge.', mode: 'Solo or team', team: true, solo: true, topic: 'Lines and flow', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

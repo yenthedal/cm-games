@@ -25,8 +25,8 @@ GAMES.md gives no order for these, so they are a mix that touches every topic. T
 - [x] 22 Long Way Home
 - [x] 24 Storm Shield
 - [x] 28 Tiny City Yard
-- [ ] 31 Dig and Haul
-- [ ] 39 Cube Lottery
+- [x] 31 Dig and Haul
+- [ ] 39 One Bad Mango
 - [ ] 45 Scan Master
 - [ ] 49 Carbon Diet
 - [ ] 53 Ghost Lines

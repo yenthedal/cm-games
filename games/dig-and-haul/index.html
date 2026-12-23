@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dig and Haul</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23ffc91f' d='M0 0h20v20H0z'/><path fill='%23d92b23' stroke='%232a1420' stroke-width='1.500' d='M2 6h10v8H2zM12 8h4l2 3v3h-6z'/><circle cx='6' cy='15' r='2.500'/><circle cx='14' cy='15' r='2.500'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" viewBox="0 0 360 158" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Dig and Haul</h1>
+      <p class="story">A hill must move across town. You rent the trucks, and the trucks have opinions.</p>
+      <ol class="rules"><li>Every morning, choose <b>how many trucks</b> and <b>which digger</b> to rent.</li><li>The digger fills <b>one truck at a time</b>. Each load earns 10 coins. A truck costs 35 a day.</li><li>Watch the day, then choose better.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Horn, please</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Coins<b id="cash">0</b></div><b id="time">0:45</b></header>
+    <div class="view"><svg id="scene" aria-hidden="true"></svg><div id="live"></div><div class="sun"><div id="sun"></div></div></div>
+    <p id="painted"></p><div id="facts"></div>
+    <div class="panel"><div id="rack" role="group" aria-label="Trucks"></div><div class="line"><button type="button" id="less" aria-label="One truck less">−</button><span id="n"></span><button type="button" id="more" aria-label="One truck more">+</button><span id="rent"></span></div><div id="digs" role="group" aria-label="Digger"></div><div class="foot"><p id="say" role="status"></p><button type="button" class="go" id="go">Start the day</button></div></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins earned so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>More trucks, same pile</h2><p id="byline"></p>
+    <h3 id="which"></h3><p><span id="why"></span> Each line shows the coins left after rent.</p><p class="key"><span><i style="background:#f47a1c"></i>small digger</span><span><i style="background:#d92b23"></i>big digger</span></p><div class="two"><svg id="chart" viewBox="0 0 400 268"></svg><div id="rows"></div></div>
+    <div class="slab"><h3>You were balancing a fleet</h3><p><b>Fleet balancing</b> matches the number of trucks to the machine that fills them. Too few, and the digger waits. Too many, and the trucks stand in a <b>queue</b>.</p><p>The slowest step sets the pace of the whole chain. It is called the <b>bottleneck</b>. When the bridge became the bottleneck, a faster digger only made a longer line.</p></div>
+    <div class="pair"><div><h3>Why nine trucks felt safe</h3><p>A busy digger looks like good work, so adding trucks feels right. The cost of waiting is spread over many trucks, so nobody sees it. The best fleet lets the digger wait a little.</p></div><div><h3>On a real site</h3><p>An earthwork job hires 14 tippers for one excavator, “so it never stands still”. Four would be in the line at any time. As the dump moves further away, 14 becomes too few, and nobody counts again.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>What did you look at to choose the number of trucks?</li><li>What changed when the bridge came?</li><li>Where is the bottleneck on your site, and what is waiting in front of it?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
