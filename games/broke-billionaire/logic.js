@@ -33,4 +33,4 @@ export function best(year, width = 700) {
   }
   const top = beam.reduce((a, c) => c.b.box > a.b.box ? c : a); return { box: top.b.box, taken: top.t };
 }
-export const stars = (box, top) => box >= top * 0.6 ? 3 : box >= top * 0.3 ? 2 : 1;
+export const stars = (box, top) => box >= top * 0.45 ? 3 : box >= top * 0.2 ? 2 : 1;

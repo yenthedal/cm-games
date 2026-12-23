@@ -19,7 +19,7 @@ GAMES.md gives no order for these, so they are a mix that touches every topic. T
 - [x] 3 Lazy Genius
 - [x] 5 Kitchen Rush
 - [x] 10 Tile Tetris, now "Not Enough Tiles"
-- [ ] 12 Broke Billionaire
+- [x] 12 Broke Billionaire
 - [ ] 14 Walk Away
 - [ ] 17 Hot Potato
 - [ ] 22 Long Way Home

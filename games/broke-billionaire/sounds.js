@@ -1,0 +1,8 @@
+// A quiet office: a scratching nib, coins in an iron box, a rubber stamp and one moth.
+import { tone, noise, hz } from '../../shared/sound.js';
+const coin = (at = 0, v = 0.12, n = 98) => { tone(hz(n), { a: 0.001, d: 0.22, v, at }); tone(hz(n) * 1.52, { a: 0.001, d: 0.12, v: v * 0.6, at }); }, nib = (at = 0) => { for (let i = 0; i < 4; i++) noise({ ff: 4200 + i * 400, q: 3, a: 0.02, d: 0.06, v: 0.14, at: at + i * 0.07 }); };
+export const sounds = {
+  start() { nib(); noise({ ff: 300, q: 0.8, d: 0.16, v: 0.5, at: 0.35 }); }, tap() { nib(); }, tick() { tone(1600, { d: 0.015, v: 0.07, type: 'square' }); }, stamp() { noise({ ff: 260, q: 0.9, d: 0.1, v: 0.8 }); tone(90, { to: 50, d: 0.12, v: 0.5 }); }, untake() { noise({ ff: 1500, q: 1, a: 0.05, d: 0.2, v: 0.2 }); }, page() { noise({ ff: 1700, q: 0.6, a: 0.08, d: 0.24, v: 0.25 }); },
+  coins(n) { for (let i = 0; i < Math.min(9, n); i++) coin(i * 0.06, 0.13, 95 + (i * 5) % 7); }, empty() { noise({ ff: 420, q: 1, d: 0.2, v: 0.5 }); tone(196, { to: 98, type: 'triangle', d: 0.5, v: 0.25, at: 0.12 }); }, late() { [0, 0.22].forEach((at, i) => tone(330 - i * 50, { type: 'triangle', d: 0.2, v: 0.2, at })); },
+  moth() { for (let i = 0; i < 9; i++) noise({ ff: 900, q: 2, d: 0.02, v: 0.16, at: i * 0.05 }); }, ink() { tone(300, { to: 700, d: 0.07, v: 0.2 }); }, specs() { coin(0, 0.06, 103); coin(0.12, 0.06, 101); }, star(i) { sounds.stamp(); coin(0.05, 0.15, 91 + i * 4); }, win(n) { for (let i = 0; i < 10 + n * 8; i++) coin(i * 0.085, 0.1, [79, 83, 86, 91, 95, 98][(i * 5) % 6]); [55, 62, 67, 71, 74].slice(0, 2 + n).forEach((k, i) => tone(hz(k), { type: 'triangle', a: 0.03, d: 0.9, v: 0.12, at: i * 0.22 })); },
+};

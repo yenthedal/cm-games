@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Broke Billionaire</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%237c1a22' d='M0 0h20v20H0z'/><circle cx='10' cy='10' r='6' fill='%23e9c46a'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <div id="cover" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 data-focus>Broke Billionaire</h1>
+      <p class="story">You are a builder with a cash box, ten thousand rupees and very good manners. Everybody wants to hire you.</p>
+      <ol class="rules"><li>Each month, tap the jobs you want. You <b>pay for the work now</b>. The client pays later.</li><li>Rent is 2 every month. If the box runs dry, Lalaji lends, and adds a quarter each month.</li><li>At Diwali, <b>only the money in the box counts</b>. Promises do not.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Open the book</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><b id="time">0:36</b></header>
+    <div class="counts"><div>Rich on paper<b id="paper">0</b></div><div id="boxcard">In the box<b id="box">10</b><div id="chest"></div></div></div>
+    <div id="bookbox"><svg id="book" role="img" aria-label="Your book: money in the box each month, and what is promised"></svg></div>
+    <div id="offers"></div>
+    <div class="panel"><p id="say" role="status"></p><div id="desk"></div><button type="button" class="go" id="go"></button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> thousand rupees in the box</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Two kinds of rich</h2><p id="byline"></p>
+    <div id="graphs"></div>
+    <div class="slab"><h3>You ran out of cash flow, not profit</h3><p><b>Cash flow</b> is money moving in and out over time. <b>Profit</b> is what is left when everybody has paid. A builder pays for work first and is paid months later, so the gap must be filled with somebody’s money.</p><p>A profitable company can fail because the cash comes too late.</p></div>
+    <div class="pair"><div><h3>Why the biggest job looked best</h3><p>It had the biggest profit. It also locked up your money for three months, so you could not take the small jobs in between, and one late client sent you to Lalaji.</p></div><div><h3>On a real site</h3><p>A contractor wins three good projects in one month. Each needs workers, steel and cement before the first bill is paid 60 days later. In the second month there is no money for wages. The workers leave, and all three projects stop. Every one of them was profitable.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>When was your “paper” number highest, and what was in the box then?</li><li>Which would you choose again: a big job, or two small ones? Why?</li><li>What could a real contractor do about slow clients?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
