@@ -22,5 +22,6 @@ export const GAMES = [
   { id: 45, slug: 'every-last-corner', name: 'Every Last Corner', line: 'An old camera, an old fort, and too many corners.', mode: 'Solo', team: false, solo: true, topic: 'Technology', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 49, slug: 'less-smoke-please', name: 'Less Smoke, Please', line: 'The same house, five floors, and a sky to share.', mode: 'Solo', team: false, solo: true, topic: 'People and planet', minutes: 13, better: 'high', show: s => `${s} points` },
   { id: 53, slug: 'ghost-lines', name: 'Ghost Lines', line: 'A king hid his pots. His ghost has forgotten where.', mode: 'Solo', team: false, solo: true, topic: 'Underground', minutes: 13, better: 'high', show: s => `${s} points` },
+  { id: 57, slug: 'peek-hole', name: 'Peek Hole', line: 'Six canals, some old pipes, and everybody remembers differently.', mode: 'Solo or team', team: true, solo: true, topic: 'Underground', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

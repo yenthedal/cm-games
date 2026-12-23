@@ -30,7 +30,7 @@ GAMES.md gives no order for these, so they are a mix that touches every topic. T
 - [x] 45 Every Last Corner (was Scan Master)
 - [x] 49 Less Smoke, Please (was Carbon Diet)
 - [x] 53 Ghost Lines
-- [ ] 57 Peek Hole
+- [x] 57 Peek Hole
 
 ## Steps for each game
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot

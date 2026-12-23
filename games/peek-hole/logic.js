@@ -6,7 +6,7 @@ import { W, H, LANES, PURSE, HOLE, PAVED, MAX, PIPES } from './data.js';
 export function path(s) { const out = []; const step = s.side === 'left' ? 1 : -1; for (let x = s.side === 'left' ? 0 : W - 1; x !== s.col + step; x += step) out.push(s.row * W + x); for (let y = s.row + (s.end === 'top' ? -1 : 1); y >= 0 && y < H; y += s.end === 'top' ? -1 : 1) out.push(y * W + s.col); return out; }
 const bits = (n, f) => { let m = 0; for (let i = 0; i < n; i++) if (f(i)) m |= 1 << i; return m; };
 export function finish(yard) { // lists every world, its weight, and what each ditch would break
-  const dims = yard.stories.map(s => s.length), n = dims.reduce((a, b) => a * b, 1); yard.worlds = Array.from({ length: n }, (_, i) => dims.map(d => { const v = i % d; i = (i - v) / d; return v; })); yard.weight = yard.worlds.map(w => w.reduce((a, v, p) => a * yard.stories[p][v].votes, 1)); yard.cells = yard.stories.map(l => l.map(s => new Set(path(s)))); yard.hits = LANES.map(c => yard.stories.map(l => l.map((_, v) => { const p = l === undefined ? null : v; return [...path(l[p])].some(q => q % W === c); }))); yard.full = 2 ** n - 1;
+  const dims = yard.stories.map(s => s.length), n = dims.reduce((a, b) => a * b, 1); yard.worlds = Array.from({ length: n }, (_, i) => dims.map(d => { const v = i % d; i = (i - v) / d; return v; })); yard.weight = yard.worlds.map(w => w.reduce((a, v, p) => a * yard.stories[p][v].votes, 1)); yard.cells = yard.stories.map(l => l.map(s => new Set(path(s)))); yard.hits = LANES.map(c => yard.cells.map(l => l.map(s => [...s].some(q => q % W === c)))); yard.full = 2 ** n - 1;
   yard.harm = LANES.map((_, k) => yard.worlds.map(w => w.reduce((a, v, p) => a + (yard.hits[k][p][v] ? yard.cost[p] : 0), 0))); return yard;
 }
 export const price = (yard, cell) => yard.paved.includes(Math.floor(cell / W)) ? PAVED : HOLE;
@@ -30,11 +30,12 @@ export function makeYard(r, round) {
   for (;;) {
     const stories = PIPES.map((_, p) => Array.from({ length: p === 1 ? 3 : 2 }, () => ({ side: r.pick(['left', 'right']), row: r.int(1, H - 2), col: r.int(0, 3) * 2, end: r.pick(['top', 'bottom']), votes: round ? r.pick([1, 1, 2, 3]) : 1 }))), rows = stories.flat().map(s => s.row); if (new Set(rows).size < 5) continue;
     if (stories.flat().some((s, i, a) => a.some((q, j) => j > i && (q.col === s.col && q.end === s.end || q.row === s.row && q.side === s.side)))) continue;
-    const a = r.int(1, 5), yard = finish({ stories, cost: PIPES.map(p => r.int(...p.cost)), toll: LANES.map(() => r.int(4, 24)), paved: round ? [a, a + 1] : [] }), b = best(yard), none = lane(yard, yard.full, bestLane(yard, yard.full)); if (b.cell === undefined || b.v - none < 7) continue;
+    const a = r.int(1, 5), yard = finish({ stories, cost: PIPES.map(p => r.int(...p.cost)), toll: LANES.map(() => r.int(4, 24)), paved: round ? [a, a + 1] : [] }), none = lane(yard, yard.full, bestLane(yard, yard.full)); if (yard.worlds.reduce((q, _, i) => q + yard.weight[i] * Math.max(...LANES.map((_, k) => PURSE - yard.toll[k] - yard.harm[k][i])), 0) / mass(yard, yard.full) - none < 15) continue;
+    const b = best(yard); if (b.cell === undefined || b.v - none < 8 || !Object.values(parts(yard, yard.full, b.cell)).some(q => best(yard, q, MAX - 1).cell !== undefined)) continue;
     // the busiest crossing must not be the answer, and a guess must not be good enough
     const busy = useful(yard).reduce((q, c) => crossed(yard, c) > crossed(yard, q) ? c : q, useful(yard)[0]); if (slip(yard, yard.full, MAX, { cell: busy }) < 3) continue; const t = r.int(1, yard.weight.reduce((x, y) => x + y, 0)); let sum = 0; yard.truth = yard.weight.findIndex(w => (sum += w) >= t); return yard;
   }
 }
 export function makeGame(seed) { const r = rng(seed * 1409 + 57); return [0, 1].map(round => [0, 1, 2].map(() => makeYard(r, round))); }
 export const coins = (yard, k, holes) => PURSE - yard.toll[k] - yard.harm[k][yard.truth] - holes.reduce((a, c) => a + price(yard, c), 0);
-export const stars = lost => lost <= 14 ? 3 : lost <= 36 ? 2 : 1; // average coins lost by the choices of one round
+export const stars = lost => lost <= 12 ? 3 : lost <= 27 ? 2 : 1; // average coins lost by the choices of one round
