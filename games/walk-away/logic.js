@@ -19,16 +19,17 @@ export const endWith = (trip, leg) => PURSE - spent(trip, leg) + (leg === trip.l
 export const coolStop = trip => { let l = 0; while (l < trip.legs && weigh(trip, l).go) l++; return l; };
 
 function make(plan, r) {
-  for (;;) {
-    const legs = r.int(4, 5), deck = [r.int(2, 3), r.int(1, 3), r.int(1, 2), r.int(1, 2)], cards = r.shuffle(deck.flatMap((n, i) => Array(n).fill(i))), petrol = r.int(3, 5), s0 = r.int(12, 18), t = { ...plan, legs, deck, order: cards.slice(0, legs), petrol, gift: r.int(48, 70), sell: Array.from({ length: legs }, (_, i) => Math.max(2, s0 - i * r.int(1, 2))) };
-    delete t.call; if (plan.call) { const leg = r.int(1, legs - 2), up = r.next() < 0.35; t.call = { leg, gift: up ? t.gift + r.int(10, 18) : t.gift - r.int(18, 32) }; if (t.call.gift < 12) continue; }
-    const stop = coolStop(t), first = t.order.slice(0, 2).reduce((a, i) => a + COST[i], 0), w = Array.from({ length: Math.min(stop + 1, legs) }, (_, l) => weigh(t, l)); if (w.some(x => x.cost < 2)) continue; delete t.memo;
-    if (plan.kind === 'easy' && stop === legs && spent(t, legs) < 32) return t;
-    if (plan.kind === 'stay' && stop === legs && first >= 25) return t; // expensive start, and still right to go on
-    if (plan.kind === 'leave' && stop >= 1 && stop < legs && spent(t, stop) >= 14) return t; // right to stop after paying real money
+  for (let go = 0; ; go++) {
+    if (go > 20000) throw new Error(`no trip for ${plan.to}`);
+    const legs = r.int(4, 5), deck = [r.int(2, 3), r.int(1, 3), r.int(1, 2), r.int(1, 2)], cards = r.shuffle(deck.flatMap((n, i) => Array(n).fill(i))), petrol = r.int(3, 5), s0 = r.int(9, 14), t = { ...plan, legs, deck, order: cards.slice(0, legs), petrol, gift: r.int(66, 90), sell: Array.from({ length: legs }, (_, i) => Math.max(2, s0 - i * r.int(0, 2))) };
+    delete t.call; if (plan.call) { const leg = r.int(1, legs - 2), up = r.next() < 0.35; t.call = { leg, gift: up ? t.gift + r.int(10, 18) : t.gift - r.int(22, 44) }; if (t.call.gift < 12) continue; }
+    const stop = coolStop(t), first = t.order.slice(0, 2).reduce((a, i) => a + COST[i], 0), w = Array.from({ length: Math.min(stop + 1, legs) }, (_, l) => weigh(t, l)); const gain = endWith(t, stop) - endWith(t, 0); if (w.some(x => x.cost < 2)) continue; delete t.memo;
+    if (plan.kind === 'easy' && stop === legs && spent(t, legs) < 42 && gain >= 15) return t;
+    if (plan.kind === 'stay' && stop === legs && first >= 20 && gain >= 8) return t; // expensive start, and still right to go on
+    if (plan.kind === 'leave' && stop >= 1 && stop < legs && spent(t, stop) >= 14 && gain >= -24) return t; // right to stop after paying real money
   }
 }
 export function makeGame(seed) { const r = rng(seed * 677 + 14); return [0, 1].map(a => { const p = TRIPS.slice(a * 4, a * 4 + 4); return (a ? r.shuffle(p) : p).map(x => make(x, r)); }); }
 // Stars look at the choices, not the luck: coins lost on average by wrong choices, for each trip
 export const slip = (trip, stop) => { let s = 0; for (let l = 0; l < Math.min(stop + 1, trip.legs); l++) { const w = weigh(trip, l), went = l < stop; if (went !== w.go) s += w.cost; } return s; };
-export const stars = lost => lost <= 8 ? 3 : lost <= 30 ? 2 : 1;
+export const stars = lost => lost <= 5 ? 3 : lost <= 16 ? 2 : 1;

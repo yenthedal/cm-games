@@ -20,7 +20,7 @@ GAMES.md gives no order for these, so they are a mix that touches every topic. T
 - [x] 5 Kitchen Rush
 - [x] 10 Tile Tetris, now "Not Enough Tiles"
 - [x] 12 Broke Billionaire
-- [ ] 14 Walk Away
+- [x] 14 Walk Away
 - [ ] 17 Hot Potato
 - [ ] 22 Long Way Home
 - [ ] 24 Storm Shield

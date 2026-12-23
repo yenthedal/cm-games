@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walk Away</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%239fcbbb' d='M0 0h20v20H0z'/><path fill='%232f5d50' d='M0 20L10 5l10 15z'/><circle cx='15' cy='5' r='3' fill='%23cf4a34'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Walk Away</h1>
+      <p class="story">Eight trips up the hill, in a car that should have retired in 1987.</p>
+      <ol class="rules"><li>Each stage costs petrol, <b>plus one card</b> from the pile. You can see which cards are left.</li><li>At the top, you get the gift.</li><li>At any stop you may <b>sell the car</b> and take the bus home.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Start the engine</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><b id="time">1:15</b></header>
+    <div class="view"><svg id="scene" aria-hidden="true"></svg><div class="tags bait"><div>Spent so far<b id="spent">0</b></div></div><div class="tags"><div id="prize">At the top<b id="gift"></b></div></div><div id="flip" hidden></div></div>
+    <div class="foot"><div id="deck"></div><div class="panel"><p id="say" role="status"></p><div id="signs"><button type="button" id="on1"></button><button type="button" id="off"></button></div><button type="button" class="go" id="go" hidden></button></div></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins brought home</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The number that did not matter</h2><p id="byline"></p>
+    <p>These are the trips where the choices cost you most. “Spent” is crossed out, because it is the same whichever way you choose.</p><div id="trips"></div>
+    <div class="slab"><h3>The mechanic was selling you a sunk cost</h3><p>A <b>sunk cost</b> is money that is gone whatever you do next. A good decision compares only what lies ahead: the cost to finish, and what finishing is worth.</p><p>Sometimes that means stopping after spending a lot. Sometimes it means going on after a terrible start.</p></div>
+    <div class="pair"><div><h3>Why stopping felt like losing</h3><p>Walking away turns the spending into a visible loss. Going on hides it a little longer. The bigger “spent so far” becomes, the harder it is to look at the road ahead.</p></div><div><h3>On a real site</h3><p>A firm has spent 4 crore on formwork made for one building. The design changes, and altering the old formwork costs more than renting a new set. The team alters it anyway, “because we have already paid for it”. The 4 crore is gone in both cases.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>When did “spent so far” change what you wanted to do?</li><li>Was there a trip where going on was right, even after a disaster?</li><li>Which project have you seen continue only because of what it had already cost?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

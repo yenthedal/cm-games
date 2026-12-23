@@ -13,4 +13,4 @@ test('every game has trips to finish after bad luck, and trips to leave after pa
 });
 test('same code, same trips', () => assert.deepEqual(makeGame(8), makeGame(8)));
 test('stubborn drivers and quitters both lose to a cool head', () => { let cool = 0, all = 0, none = 0; for (let c = 1; c <= 99; c++) for (const t of makeGame(c).flat()) { cool += endWith(t, coolStop(t)); all += endWith(t, t.legs); none += endWith(t, 0); } assert.ok(cool > all && cool > none, `${cool} ${all} ${none}`); });
-test('stars', () => assert.deepEqual([stars(0), stars(20), stars(50)], [3, 2, 1]));
+test('stars', () => assert.deepEqual([stars(0), stars(12), stars(50)], [3, 2, 1]));
