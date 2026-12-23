@@ -1,0 +1,21 @@
+/* The street: morning light, dusty sky, tarmac. Each shop brings its own style. */
+@font-face { font-family: Khand; src: url(fonts/khand.woff2) format('woff2'); }
+@font-face { font-family: Khand; font-weight: 700; src: url(fonts/khand-bold.woff2) format('woff2'); }
+@font-face { font-family: Rozha; src: url(fonts/rozha.woff2) format('woff2'); }
+body { font: 500 18px/1.25 Khand, sans-serif; color: #1f2a30; background: #dfe3d3; min-height: 100dvh; display: flex; flex-direction: column; }
+header { padding: 12px 4vw 6px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; }
+h1 { font: 400 clamp(30px, 4vw, 64px)/1 Rozha, serif; }
+@media (max-width: 600px) { h1 { display: none; } }
+form { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: clamp(17px, 1.2vw, 24px); }
+select, #view, form a { background: #f7f2df; border: 2px solid #1f2a30; padding: 0 10px; color: inherit; font-weight: 700; } form a { display: inline-grid; place-items: center; } select:active, #view:active { transform: translateY(2px); }
+main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.street { flex: 1 0 auto; overflow-x: auto; overflow-y: hidden; display: flex; align-items: flex-end; scroll-snap-type: x proximity;
+  background: linear-gradient(transparent calc(100% - 200px), #a9b48c 0 calc(100% - 100px), transparent 0), linear-gradient(#dfe3d3, #f3dfb4); }
+.row { display: flex; align-items: stretch; min-width: 100%; margin: auto 0 0; padding: 30px 4vw 0; position: relative; background: linear-gradient(transparent calc(100% - 118px), #cdb891 0 calc(100% - 104px), #59564f 0); }
+.shop { flex: 1 0 236px; max-width: 330px; color: inherit; text-decoration: none; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: flex-end; }
+.shop svg { width: 100%; height: auto; transition: transform .25s cubic-bezier(.3,1.6,.5,1); transform-origin: 50% 100%; overflow: visible; }
+.shop:hover svg, .shop:focus-visible svg { transform: translateY(-6px) scale(1.02); } .shop:active svg { transform: scale(.98); }
+.step { height: 118px; padding: 20px 10px 6px; color: #f7f2df; display: flex; flex-direction: column; line-height: 1.15; } .step b { font-size: 22px; } .step small { font-size: 15px; opacity: .85; margin-top: auto; }
+.list { margin: 0; padding: 10px 4vw; list-style: none; max-width: 900px; } .list li { border-top: 2px solid #1f2a30; padding: 8px 0 12px; } .list a { font-size: 26px; font-weight: 700; color: #16455e; display: inline-flex; align-items: center; } .list p { font-size: 19px; } .list small { font-size: 16px; }
+#none { padding: 20px 4vw; font-size: 22px; } footer { padding: 8px 4vw; background: #59564f; color: #f7f2df; font-size: 16px; }
+@media (min-width: 1600px) { .step { height: 150px; } .step b { font-size: 28px; } .step span { font-size: 21px; } .step small { font-size: 19px; } .row { background: linear-gradient(transparent calc(100% - 150px), #cdb891 0 calc(100% - 134px), #59564f 0); } }

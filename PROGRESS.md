@@ -4,7 +4,7 @@ Read this first in every session. Work happens on the `overnight` branch.
 
 ## Order
 - [x] Setup: branch, files moved, shared code (seeded events, timer, codes, sound, celebration)
-- [ ] 4 Opening Night
+- [x] 4 Opening Night (with hub, scoreboard, README, CREDITS)
 - [ ] 2 Domino City
 - [ ] 51 Treasure Below
 - [ ] 35 Hazard Hunt (renamed, see choices)
@@ -18,7 +18,9 @@ Read this first in every session. Work happens on the `overnight` branch.
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-Opening Night: rules and tests done. Next: café scene and play screen.
+Domino City: spec, then rules and tests.
+
+Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 
 ## Problems
 None yet.

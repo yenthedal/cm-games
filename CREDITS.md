@@ -1,0 +1,10 @@
+# Credits
+
+All drawings, textures and sounds are made in code for this project. No photos, music or outside artwork are used.
+
+Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut down to the characters used. Each licence is saved beside its font as `OFL-*.txt`.
+
+| Where | Fonts |
+|---|---|
+| Hub and scoreboard | Rozha One, Khand (Indian Type Foundry) |
+| Opening Night | Yatra One (Catherine Leigh Schmidt), Mukta (Ek Type) |

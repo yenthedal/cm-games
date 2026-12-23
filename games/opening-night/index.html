@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opening Night</title>
+<meta name="theme-color" content="#8a2f22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 2h14v5l-2 2H3L1 7z' fill='%23b5432e'/%3E%3Cpath d='M3 9h10v6H3z' fill='%23f4e4c1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<div id="stage">
+  <div id="scene"></div>
+  <div class="corner">
+    <button type="button" id="mute"></button>
+    <button type="button" id="host" aria-label="For the host: skip to the end">Host: skip</button>
+  </div>
+  <div id="fly" aria-hidden="true"></div>
+</div>
+<main id="side">
+  <section data-screen="start" class="note start">
+    <h1 class="sr-only" data-focus>Opening Night</h1>
+    <p class="story">You are opening a café. The landlady upstairs is lovely, and she charges <b>₹6k rent every day</b> until you open. Be open <b>by day 12</b>, or pay double for each extra day.</p>
+    <ol class="rules">
+      <li>Pay to make jobs faster.</li>
+      <li>Every day costs money, and opening late costs more.</li>
+      <li>Surprises will come. Spend the least in total.</li>
+    </ol>
+    <form id="begin">
+      <label for="team">Who is opening?</label>
+      <div class="join"><input id="team" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CHAI">
+      <button class="stampbtn" type="submit">Roll up the shutter</button></div>
+      <p class="small">Up to 10 letters or numbers. Two rounds, about 13 minutes.</p>
+    </form>
+  </section>
+
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Your plan</h2>
+    <header class="top">
+      <div class="leaf" aria-live="polite"><span>opens on day</span><b id="opens">15</b><i id="late"></i></div>
+      <div class="bill" aria-live="polite"><span>total bill</span><b id="total">₹108k</b><i id="parts"></i></div>
+      <div class="clock" id="clock"><span id="round">round 1</span><b id="time">5:00</b></div>
+    </header>
+    <p id="news" class="news" role="status"></p>
+    <div class="board"><div class="ruler" id="ruler" aria-hidden="true"></div><ul class="jobs" id="jobs"></ul></div>
+    <div class="foot"><button type="button" class="stampbtn" id="go">Lock it in. Go to day 4</button></div>
+  </section>
+
+  <section data-screen="result" class="note result" hidden>
+    <p class="rtitle" id="rtitle" data-focus></p>
+    <div class="stars" id="stars" role="img"></div>
+    <p class="big"><span id="rtotal"></span></p>
+    <p id="rline" class="story"></p>
+    <button type="button" class="stampbtn" id="next"></button>
+  </section>
+
+  <section data-screen="reveal" class="paper" hidden>
+    <header class="mast"><p>Late edition. Two rupees.</p><h2 data-focus>The Corner Street Times</h2><p id="byline"></p></header>
+    <h3>What you did, and the cheapest way</h3>
+    <p class="key"><span class="k1"></span> jobs that held up opening day <span class="k2"></span> jobs with time to spare</p>
+    <div id="compare"></div>
+    <h3 class="head">So that is what it is called</h3>
+    <p class="lead">You just did what project managers call <b>crashing</b>: paying to shorten a project. It only works on the jobs that control the finish date, and those can change after every surprise.</p>
+    <div class="cutting"><h4>From a real site</h4><p>Paying overtime to painters does not help if the lift installation is what is holding up handover.</p></div>
+    <h3>Talk about it</h3>
+    <ol class="talk"><li>Which purchase was wasted, and how could you have known?</li><li>Why did the jobs that mattered change after the first surprise?</li><li>When is it better to accept a late opening?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="stampbtn" id="again">Play again</button> <a class="tap" href="../../index.html">Back to the street</a> <a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

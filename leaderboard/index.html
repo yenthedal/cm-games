@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoreboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 9h4v6H1zM6 4h4v11H6zM11 7h4v8h-4z' fill='%23a8431f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="tent" aria-hidden="true"></div>
+<header><h1>Sports day results</h1><div class="tools"><button type="button" id="mute"></button><a class="tap" href="../index.html">Street</a></div></header>
+<main>
+  <section class="board" aria-label="Results">
+    <div class="pick"><label for="game">Event</label><select id="game"></select></div>
+    <p id="empty">No scores yet. Type a team's code below.</p>
+    <ol id="rows" class="rows"></ol>
+  </section>
+  <section class="podium" id="podium" aria-label="Winners" hidden></section>
+</main>
+<form id="add"><label for="code">Team code</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="04-CHAI-1-226-7"><button type="submit">Hang it up</button><button type="button" id="drum">Drum roll, please</button><p id="say" role="status"></p></form>
+<script type="module" src="main.js"></script>
+</body></html>
