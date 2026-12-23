@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Storm Shield</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%2326382f' d='M0 0h20v20H0z'/><path fill='none' stroke='%23f3d667' stroke-width='2' d='M2 11q1 -8 8 -8t8 8zM10 11v7'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <div id="hero" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 data-focus>Storm Shield</h1>
+      <p class="story">Class 5B has drawn your town on the blackboard. The cloud is not friendly.</p>
+      <ol class="rules"><li>Blue drops show <b>how likely</b> a hit is, out of 6. The pink number is <b>what a hit costs</b>.</li><li>Cover places with your <b>6 planks</b>. Yellow marks show how many each place takes.</li><li>Then let the storm come.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Pick up the chalk</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money"><span>Coins</span><b id="coins">250</b></div><b id="time">0:42</b></header>
+    <div class="view"><svg id="board" aria-hidden="true"></svg><div id="town"></div><svg id="moon" viewBox="0 0 40 40" data-find="moon" aria-hidden="true"></svg><div id="cloud" aria-hidden="true"></div></div>
+    <div class="panel"><p id="say" role="status"></p><div class="pp">Planks <span id="planks" role="img"></span></div><button type="button" class="go" id="go">Let it come</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins kept so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Not the biggest. Not the likeliest.</h2><p id="byline"></p>
+    <h3 id="which"></h3><p>Yellow marks the best cover, and a tick marks yours. Every point on a blue curve has the same average loss.</p><div class="two"><svg id="chart" viewBox="0 0 390 308"></svg><div id="rows"></div></div><p id="sum" data-find="sum"></p>
+    <div class="slab"><h3>You were ranking risks</h3><p>The size of a <b>risk</b> is its <b>probability</b> multiplied by its <b>impact</b>. A small thing that happens every night can cost more than a disaster that almost never comes.</p><p>Then compare that with the cost of protection. Money goes first where it removes the most risk for each plank.</p></div>
+    <div class="pair"><div><h3>Why the eye went to the wrong place</h3><p>Big damage is easy to picture, so it feels likely. Frequent small damage feels normal, so it stops being noticed. Multiplying the two numbers corrects both mistakes.</p></div><div><h3>On a real site</h3><p>A site spends its safety meeting on crane collapse, and nobody mentions the pump that fails twice a week. In one season, the pump costs more days than any other cause. A risk register gives both a place in the same list.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which place did you keep covering, and did it deserve it?</li><li>When was it right to leave a big thing open?</li><li>What small problem on your site happens so often that nobody writes it down?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

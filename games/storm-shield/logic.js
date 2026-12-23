@@ -22,4 +22,4 @@ export function makeGame(seed) {
     const p = PLACES.map(q => ({ damage: Math.max(2, Math.round(q.base * (0.7 + r.next() * 0.7))), chance: q.base > 13 ? r.pick([1, 1, 2, 2, 3]) : q.base > 6 ? r.pick([1, 2, 2, 3, 4]) : r.pick([3, 4, 5, 5]), luck: r.next() })), n = { flood: round === 1, p }, b = saves(n, best(n)), high = PLACES.map((_, i) => i).filter(i => p[i].luck < p[i].chance / 6).length;
     if (b - saves(n, biggest(n)) < 2 || b - saves(n, likeliest(n)) < 2.5 || high < 2 || high > 5) continue; return n; } }));
 }
-export const stars = slip => slip <= 6 ? 3 : slip <= 16 ? 2 : 1;
+export const stars = slip => slip <= 8 ? 3 : slip <= 24 ? 2 : 1;

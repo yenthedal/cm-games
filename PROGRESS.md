@@ -23,7 +23,7 @@ GAMES.md gives no order for these, so they are a mix that touches every topic. T
 - [x] 14 Walk Away
 - [x] 17 Hot Potato
 - [x] 22 Long Way Home
-- [ ] 24 Storm Shield
+- [x] 24 Storm Shield
 - [ ] 28 Tiny City Yard
 - [ ] 31 Dig and Haul
 - [ ] 39 Cube Lottery
