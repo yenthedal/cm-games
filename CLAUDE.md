@@ -2,6 +2,9 @@
 
 A collection of about 60 short browser games that teach construction management (CM) and subsurface utility engineering (SUE). Players should feel they are only playing. The concept is named at the very end.
 
+Read PROGRESS.md at the start of every session.
+Before visual work, read docs/ART.md and only the current game's row.
+
 Read this file first. For the game being built, read only its spec in `docs/specs/`. Open `GAMES.md` only when choosing or renaming a game.
 
 ## Who plays, and where
@@ -66,9 +69,9 @@ Limits:
 ## Folder structure
 ```
 index.html              hub: game cards, filters for solo/team and topic
-shared/                 theme.css, timer.js, random.js, result-code.js, reveal.js, sound.js, celebrate.js
+shared/                 theme.css (only resets and accessibility rules; each game has its own style.css), timer.js, random.js, result-code.js, reveal.js, sound.js, celebrate.js
 engines/                puzzle, arcade, tycoon, auction, cards, detective, roles, map
-games/<game-name>/      index.html, data.js, logic.js, logic.test.js, NOTES.md
+games/<game-name>/      index.html, style.css, data.js, logic.js, logic.test.js, NOTES.md
 leaderboard/            projector page where result codes are entered
 docs/specs/             one spec per game
 ```

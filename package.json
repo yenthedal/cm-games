@@ -1,0 +1,6 @@
+{
+  "name": "cm-games",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
