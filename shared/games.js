@@ -30,5 +30,6 @@ export const GAMES = [
   { id: 16, slug: 'rescue-the-project', name: 'Rescue the Project', line: 'Three rusty boats, one mechanic, and very proud captains.', mode: 'Solo or team', team: true, solo: true, topic: 'Time and money', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 26, slug: 'butterfly', name: 'Butterfly', line: 'It only sits down for a moment. Then the window goes.', mode: 'Solo or team', team: true, solo: true, topic: 'Surprises', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 29, slug: 'crane-master', name: 'Crane Master', line: 'One paper bird, seven parcels, and it gets dizzy.', mode: 'Solo or team', team: true, solo: true, topic: 'Space', minutes: 13, better: 'high', show: s => `${s} coins` },
+  { id: 38, slug: 'pass-or-break', name: 'Pass or Break', line: 'Four potters, one pot, and somewhere a crack.', mode: 'Solo or team', team: true, solo: true, topic: 'Quality', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

@@ -72,6 +72,7 @@ Photos must not show recognisable faces, company names or confidential sites wit
 | 16 | Rescue the Project | A river steamer yard, printed in two inks | Teal and orange on rough paper, overprint nearly black, slightly off register. Crate stencil letters | Boats crawl along a river strip, bars fill, smoke puffs. Pistons, telegraph bell, horn and accordion |
 | 26 | Butterfly | A dark stone hall with a stained-glass window | Ruby, deep blue, green, amber and brown glass with thick black lead, each colour with its own grain. Round old letters | Panes shatter in waves, the evening shines through, a butterfly folds its wings. Ringing glass, a lead hammer and a small organ |
 | 29 | Crane Master | Folded paper on a brown cutting table | Facets in white, vermilion, sage, mustard and slate, printed grid of the cutting mat, heavy geometric letters | A paper bird turns with a long arm, parcels swing on its tip and snap into place. Paper folds, wood blocks and thumb piano |
+| 38 | Pass or Break | A pottery yard in Jaipur | Chalk white tiles, one cobalt brush, turquoise borders and a little yellow. Round brush letters | A pot grows from clay to blue glaze, shakes when it is broken, and joins the shelf. Knocks on pots, a kiln and a santoor |
 
 For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
 

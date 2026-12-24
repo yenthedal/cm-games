@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { seen, catcher, expected, actual, best, slip, afterWorst, NEVER, ALWAYS, ATEND, makeGame, stars } from './logic.js';
+const W = (...f) => f.map(flaws => ({ who: 0, flaws })), pot = { thick: false, workers: W(20, 0, 0, 0), flaw: [true, false, false, false] }, all = Array.from({ length: 40 }, (_, i) => makeGame(i + 1)), near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`);
+test('one flaw in clay: found at once, one, two, three steps later, or by the customer', () => assert.deepEqual([0, 1, 2, 3].map(i => actual(pot, [0, 1, 2, 3].map(j => i === j))).concat(actual(pot, NEVER)), [33, 24, 11, -3, -8]));
+test('the first look after the flaw finds it', () => assert.equal(catcher([false, true, false, true], 0, false), 1));
+test('thick glaze hides clay and paint after the glaze, not glaze and fire', () => assert.deepEqual([[0, 1], [1, 1], [0, 2], [1, 3], [2, 2], [3, 3]].map(([m, at]) => seen(m, at, true)), [true, true, false, false, true, true]));
+test('a sure flaw: expected and actual agree', () => near(expected(pot, ATEND), actual(pot, ATEND)));
+test('perfect workers need no look', () => assert.deepEqual(best({ thick: false, workers: W(0, 0, 0, 0) }), NEVER));
+test('a risky painter is checked at once', () => assert.equal(best({ thick: false, workers: W(0, 8, 0, 0) })[1], true));
+test('simple habits lose more than the 3-star line in every round', () => { for (const g of all) for (const round of g) for (const f of [() => ATEND, () => ALWAYS, () => NEVER, afterWorst]) assert.ok(round.reduce((a, p) => a + slip(p, f(p)), 0) > 18); });
+test('many different best plans in one round', () => { for (const g of all) for (const round of g) assert.ok(new Set(round.map(p => best(p).join())).size >= 5); });
+test('flaws come as often as the cards say', () => { const l = all.flat(2).flatMap(p => p.workers.map((w, i) => [w.flaws / 20, p.flaw[i]])), a = l.reduce((x, q) => x + q[0], 0), b = l.filter(q => q[1]).length; assert.ok(Math.abs(a - b) / a < 0.12, `${a} ${b}`); });
+test('same code, same pots', () => assert.deepEqual(makeGame(5), makeGame(5)));
+test('stars', () => assert.deepEqual([stars(10), stars(40), stars(90)], [3, 2, 1]));

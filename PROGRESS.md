@@ -41,7 +41,7 @@ My choice, to cover ideas the first 23 do not. Same branch, same steps.
 - [x] 16 Rescue the Project
 - [x] 26 Butterfly
 - [x] 29 Crane Master
-- [ ] 38 Pass or Break
+- [x] 38 Pass or Break
 - [ ] 52 Tool Shop
 - [ ] 56 Colour Code
 

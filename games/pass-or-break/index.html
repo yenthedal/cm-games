@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pass or Break</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23fbfaf3' d='M0 0h20v20H0z'/><path fill='%23143d8c' d='M7 2h6l-1 4q6 3 5 7q-1 5 -4 5H7q-3 0 -4 -5q-1 -4 5 -7z'/><circle cx='10' cy='12' r='2.500' fill='%23f0b429'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Pass or Break</h1>
+      <p class="story">Every pot passes four people. Most of them are careful. You sell the result.</p>
+      <ol class="rules"><li>After each worker, <b>look for 5 coins</b>, or carry on. A look finds every flaw made so far.</li><li>A flaw is cheap to repair at once, and <b>much dearer with every step</b>. Dearest of all is a customer who finds it.</li><li>The card of each worker shows how many of the last 20 pots had a flaw.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Turn the wheel</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Coins<b id="cash">0</b></div><b id="time">0:23</b></header>
+    <div id="shelf"></div>
+    <div class="yard"><svg id="pot" viewBox="-70 -54 140 114" aria-hidden="true"></svg></div>
+    <ul id="crew"></ul>
+    <div id="price"></div>
+    <div class="panel"><p id="say" role="status"></p><div id="ask"><button type="button" class="go" id="eye"></button><button type="button" class="go" id="skip">Carry on</button></div><button type="button" class="go" id="go" hidden>Next pot</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The same crack, five prices</h2><p id="byline"></p>
+    <div class="duo"><div id="ladder"></div><div><p id="case"></p><table id="list"></table></div></div>
+    <div class="slab"><h3>You were placing hold points</h3><p><b>Cost of rework</b>: a mistake costs little where it is made, and more with every layer of work on top of it.</p><p>A <b>hold point</b> is a moment where work must stop until somebody has looked. Good plans do not look everywhere. They look after risky work, and <b>before anything gets covered</b>.</p></div>
+    <div class="pair"><div><h3>Why one look at the end was not enough</h3><p>The last look found the flaw, but the repair had to go through glaze and paint. In round 2 the thick glaze hid it completely. Looking every time was safe, and ate the profit of the good pots.</p></div><div><h3>On a real site</h3><p>The steel of a slab is checked before the concrete comes, never after. A missing bar costs a phone call in the evening before. The day after the pour it costs a week, a structural engineer, and a hole.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>When did you carry on although a worker had a bad record?</li><li>What did the thick glaze change?</li><li>Which work on your site is covered soonest, and who looks at it before?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
