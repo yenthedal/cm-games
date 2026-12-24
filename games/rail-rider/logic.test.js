@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { run, cost, starts, best, fuel, makeGame, stars } from './logic.js';
+const day = { pace: [[13, 10, 7], [13, 10, 7], [9, 6, 3], [9, 6, 3]], fuel: Array(4).fill([5, 10, 25]), cows: [] }, P = (...a) => a.map(([start, speed]) => ({ start, speed }));
+const all = Array.from({ length: 20 }, (_, i) => makeGame(i + 1)).flat(2);
+test('one train: 6 stations of 10 minutes', () => assert.equal(run(day, P([0, 1], [500, 1], [600, 1], [700, 1])).times[0][6], 60));
+test('equal trains need only the gap', () => { const r = starts(day, [1, 1, 1, 1]); assert.equal(r[1].start, 6); assert.equal(run(day, r).reds.length, 0); });
+test('a train that is too close meets red lights and loses time', () => { const r = run(day, P([0, 1], [0, 1], [500, 1], [600, 1])); assert.ok(r.reds.length > 0); assert.ok(r.times[1][6] > 66); assert.equal(cost(day, P([0, 1], [0, 1], [500, 1], [600, 1])), Math.round(r.end) + r.reds.length * 5 + fuel(day, P([0, 1], [0, 1], [0, 1], [0, 1]))); });
+test('a fast train behind a slow one starts much later', () => { const r = starts(day, [1, 1, 1, 1]); assert.equal(r[2].start - r[1].start, 30); });
+test('a cow makes its train wait', () => assert.equal(run({ ...day, cows: [{ train: 0, stop: 2, wait: 9 }] }, P([0, 1], [500, 1], [600, 1], [700, 1])).times[0][6], 69));
+test('no safe plan is cheaper, and one minute earlier is never better', () => { for (const d of all) { assert.equal(run(d, d.top.plan).reds.length, 0); assert.equal(cost(d, d.top.plan), d.top.cost); for (let i = 1; i < 4; i++) { const p = d.top.plan.map(q => ({ ...q })); if (p[i].start) { p[i].start--; assert.ok(cost(d, p) >= d.top.cost - 1); } } } });
+test('one speed for everybody is clearly worse', () => { for (const d of all) for (const s of [0, 1, 2]) assert.ok(cost(d, starts(d, [s, s, s, s])) - d.top.cost >= 6); });
+test('forgetting the cows costs something, on average', () => { const c = all.filter(d => d.cows.length), v = c.reduce((a, d) => a + cost(d, best(d, []).plan) - d.top.cost, 0) / c.length; assert.ok(v > 8, `${v}`); });
+test('same code, same mornings', () => assert.deepEqual(makeGame(5), makeGame(5)));
+test('stars', () => assert.deepEqual([stars(12), stars(33), stars(80)], [3, 2, 1]));

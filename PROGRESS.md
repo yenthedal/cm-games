@@ -35,7 +35,7 @@ GAMES.md gives no order for these, so they are a mix that touches every topic. T
 ## Third batch (10 games, asked for on 24 December)
 My choice, to cover ideas the first 23 do not. Same branch, same steps.
 - [x] 1 Wedding in 10 Days
-- [ ] 6 Rail Rider
+- [x] 6 Rail Rider
 - [ ] 7 Lucky Dates
 - [ ] 15 Time Machine Money
 - [ ] 16 Rescue the Project

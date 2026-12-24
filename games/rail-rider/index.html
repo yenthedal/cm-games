@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rail Rider</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%2317181a' d='M0 0h20v20H0z'/><path fill='%23f7c614' d='M2 2h16v16H2z'/><path stroke='%23d3202a' stroke-width='3' d='M4 5l7 11'/><path stroke='%231f4e9e' stroke-width='3' d='M9 5l7 11'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Rail Rider</h1>
+      <p class="story">Four trains, one track. Nobody can overtake.</p>
+      <ol class="rules"><li>Every line is a train. <b>Slide it sideways</b> to leave earlier or later, and choose its speed.</li><li>A train that comes too close to the one in front meets a <b>red light</b>: 5 coins, and time lost.</li><li>Each minute until the last train is home costs a coin. <b>Faster trains burn more coal.</b></li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Ring the bell</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Coins<b id="cash">0</b></div><div class="money">Coal<b id="fuel">0</b></div><b id="time">1:45</b></header>
+    <svg id="track" viewBox="0 0 720 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div class="view"><svg id="chart" aria-hidden="true"></svg></div>
+    <div id="ctl"><div id="tabs" role="group" aria-label="Trains"></div><div class="dial"><span id="who"></span><button type="button" class="step" id="less" aria-label="One minute earlier">−</button><b id="at">0</b><button type="button" class="step" id="more" aria-label="One minute later">+</button><div id="speeds" role="group" aria-label="Speed"></div></div></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Send the trains</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins kept so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The slowest line decides the day</h2><p id="byline"></p>
+    <p>This is the morning where you lost the most. Steep lines are fast trains. In the best plan:</p><ul id="who2"></ul><div id="pair" style="margin-top:10px"></div>
+    <div class="slab"><h3>You were drawing a line of balance</h3><p><b>Line of balance</b> is planning for work that repeats: floors, houses, or kilometres of road. Each crew is one sloping line, moving from unit to unit.</p><p>If a fast crew follows a slow one, the lines meet and the fast crew stands idle. Money for speed belongs with the <b>slowest</b> crew. The fast ones start a little later, and slow down if that is cheaper.</p></div>
+    <div class="pair"><div><h3>Why full speed was a waste</h3><p>A fast train behind a slow one only reaches the red light sooner. Its coal is burnt for nothing. When the lines are almost parallel, nobody waits, and the last train is home early.</p></div><div><h3>On a real site</h3><p>In a tower, the plaster crew finishes a floor in three days, and the tile crew in one. The tilers start right behind them, wait on every floor, and leave for another job. Starting them two weeks later would have kept them busy, and kept them.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which train did you make faster, and what did it change?</li><li>When was it right to pay less for a slower train?</li><li>Which crew on your site is the steepest line, and which one is the flattest?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
