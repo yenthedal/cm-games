@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ROOMS, WISH, RULES } from './data.js';
+import { near, check, answer, run, perfect, room, here, yes, no, makeGame, stars, TOP } from './logic.js';
+const D = (level, fixed = {}) => ({ level, fixed: ROOMS.map((_, i) => fixed[i] ?? null) }), V = (kind, r, gear = false) => ({ kind, room: r, gear }), all = Array.from({ length: 40 }, (_, i) => makeGame(i + 1)), mean = (l, f) => all.reduce((a, g) => a + run(g.flat()[l], f).points, 0) / all.length;
+test('doors: rooms beside, above and below', () => assert.deepEqual([near(0), near(1), near(5)], [[1, 3], [0, 2, 4], [2, 4]]));
+test('pairs that hate each other work in both directions', () => { assert.equal(check(D(0, { 2: 'straw' }), [], V('fire', 2)).ok, false); assert.equal(check(D(0, { 2: 'fire' }), [], V('straw', 2)).ok, false); assert.equal(check(D(0, { 2: 'water' }), [], V('fire', 2)).ok, true); });
+test('from day 2 fire needs a bucket and climbing a rope', () => { assert.equal(check(D(0), [], V('climb', 1)).ok, true); assert.equal(check(D(1), [], V('climb', 1)).why, 'rope'); assert.equal(check(D(1), [], V('fire', 1, true)).ok, true); });
+test('from day 3 guests count, from day 4 rooms next door too', () => { const g = [{ kind: 'sleep', room: 0, left: 2 }]; assert.deepEqual([check(D(1), g, V('noise', 0)).ok, check(D(2), g, V('noise', 0)).ok, check(D(2), g, V('noise', 1)).ok, check(D(3), g, V('noise', 1)).ok, check(D(3), g, V('noise', 5)).ok], [true, false, true, false, true]); });
+test('points: right 10, bad yes −20, wrong no and no answer 0', () => { const d = D(0, { 0: 'sleep' }), v = V('noise', 0); assert.deepEqual([answer(d, [], v, false).points, answer(d, [], v, true).points, answer(d, [], V('noise', 1), false).points, answer(d, [], v, null).points], [10, -20, 0, 0]); });
+test('a guest stays for four visitors, and never after a bad yes', () => { const d = D(2, { 0: 'sleep' }); let g = answer(d, [], V('water', 1), true).guests; assert.equal(g.length, 1); for (let i = 0; i < 4; i++) g = answer(d, g, V('noise', 0), i % 2 === 0).guests; assert.equal(g.length, 0); });
+test('half of the answers are yes, 12 visitors a day', () => { for (const d of all.flat(2)) { let g = [], n = 0; for (const v of d.visitors) { const c = check(d, g, v).ok; n += c; g = answer(d, g, v, c).guests; } assert.ok(n >= 5 && n <= 8 && d.visitors.length === 12); assert.equal(run(d, perfect).points, 120); } });
+test('looking at the room is enough on days 1 and 2 only', () => { assert.equal(mean(0, room), 120); assert.equal(mean(1, room), 120); assert.ok(mean(2, room) < 30 && mean(3, room) < 0); assert.equal(mean(2, here), 120); assert.ok(mean(3, here) < 30); });
+test('always yes and always no stay under two stars', () => { for (const l of [0, 1, 2, 3]) { assert.ok(mean(l, yes) < 0); assert.ok(mean(l, no) * 2 / TOP < 0.5); } });
+test('words fit, same code same visitors, stars', () => { assert.ok(Object.values(WISH).flat().every(t => t.length <= 21)); assert.equal(RULES.length, 4); assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(200), stars(120), stars(60)], [3, 2, 1]); });

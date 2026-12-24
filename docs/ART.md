@@ -80,6 +80,7 @@ Photos must not show recognisable faces, company names or confidential sites wit
 | 19 | Three Wishes | A page from a book of miniatures | Lapis, rose, sage and gold with brown outlines, a frame of flowers, curled clouds. Round calligraphy lettering | The genie sways in his smoke, crossed lines turn red and shake, flowers fall. Plucked strings, a reed pen and a gong |
 | 33 | Promise Keeper | A family fridge | Mint enamel, chrome and a rubber seal, plastic toy letters, fruit magnets, torn notes in many papers | Magnets snap on, notes slip when a promise breaks, toy letters jump. Clicks, an old telephone, a pressure cooker |
 | 36 | Stop the Fall | A silent film | Black, white and warm greys only, painted sets, scratches and film holes, title cards with thin double frames. Lettering from 1909 | The hero walks, falls and gets up take after take, marks fill below the film, hats fly at the end. An upright piano, a slide whistle and the projector |
+| 40 | Grandma Says No | Everything is knitted | Small V stitches on every shape, dashed yarn edges, wooden buttons. Oatmeal, mustard, moss, brick and teal. Soft round capitals | Visitors shuffle in, hop into the house or shuffle away, wool balls bounce at the end. Needles, slippers, a door bell and an accordion |
 
 For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
 

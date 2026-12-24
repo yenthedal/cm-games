@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grandma Says No</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%232f7f82' d='M0 0h20v20H0z'/><circle cx='10' cy='10' r='7' fill='%23dfa52c' stroke='%235a3b28'/><path stroke='%235a3b28' stroke-width='2' stroke-linecap='round' stroke-dasharray='0 4' d='M8 8h5M8 12h5'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Grandma Says No</h1>
+      <p class="story">Grandma rents out her rooms. Today she wants to finish a sock, so you open the door.</p>
+      <ol class="rules"><li>Visitors ask for a room. Some things <b>never go together</b>: fire and straw, noise and sleep, water and open wires.</li><li>Answer <b>Yes</b> or <b>No</b> before they lose patience. Right: +10. A yes that ends badly: −20.</li><li>Each day Grandma adds a new rule.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Open the door</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><b id="stage">Day 1</b><div class="money">Points<b id="cash">0</b></div><div class="money">Waiting<b id="left">12</b></div><b id="time"></b></header>
+    <svg id="house" viewBox="0 0 360 198" role="img" aria-label="Six rooms"></svg>
+    <div id="rules" aria-label="Rules"></div>
+    <div class="door"><svg id="who" viewBox="0 0 122 122" aria-hidden="true"></svg><p id="ask" aria-live="polite"></p><p id="say" role="status"></p></div>
+    <div class="wait"><i id="bar"></i></div>
+    <div class="panel"><button type="button" class="go" id="no" hidden>No</button><button type="button" class="go" id="yes" hidden>Yes</button><button type="button" class="go" id="go">Next, please</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> points so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Each visitor was fine. Together they were not</h2><p id="byline"></p>
+    <div class="duo"><div><table id="list"></table><p id="case"></p></div><svg id="map" viewBox="0 0 360 198" role="img" aria-label="The house at that moment"></svg></div>
+    <div class="slab"><h3>You were issuing work permits</h3><p>A <b>permit to work</b> is a written yes for a dangerous job: hot work, work at height, digging, electrical work. It names <b>one place, one time, and the conditions</b>, such as a fire extinguisher or a harness. When the conditions change, the yes is over.</p><p>The hard part is work that happens <b>at the same time</b>. Welding is safe. Painting is safe. Welding next to painting is a fire. Such pairs are called <b>simultaneous operations</b> (SIMOPS), and somebody must see all permits on one board.</p></div>
+    <div class="pair"><div><h3>Why looking at the room was not enough</h3><p>On days 1 and 2 each question could be answered alone. From day 3 your own old yes was part of the question. The room was safe at nine, and dangerous at ten, because of a guest you had let in and already forgotten.</p></div><div><h3>On a real site</h3><p>On a refinery shutdown, one engineer signs a permit for welding on level 2. Another engineer signs one for opening a drain on level 1. Both permits are correct. Both are in different folders. The two crews find out about each other through the floor grating.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>When did you forget a guest you had let in yourself?</li><li>What helped you more: remembering, or looking at the map?</li><li>On your site: where can one person see every dangerous job that is open right now?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
