@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { angle, turn, reach, fresh, why, lift, coins, bestFrom, best, nearest, inOrder, makeGame, stars } from './logic.js';
+const P = (from, to, o = {}) => ({ from, to, weight: 0, kite: false, under: -1, ...o }), job = { spots: [[50, 50]], wind: 10, parcels: [P([80, 50], [50, 80]), P([50, 90], [20, 50], { weight: 2 }), P([20, 50], [50, 80], { under: 0 }), P([50, 20], [50, 25], { kite: true })] }, all = Array.from({ length: 40 }, (_, i) => makeGame(i + 1)).flat(2), near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ${b}`);
+test('angles: up is 0, right 90, down 180', () => assert.deepEqual([[50, 10], [90, 50], [50, 90], [10, 50]].map(p => angle([50, 50], p)), [0, 90, 180, 270]));
+test('the bird turns the short way', () => assert.deepEqual([turn(350, 10), turn(10, 350), turn(0, 90)], [20, -20, 90]));
+test('a lift: 90 degrees empty, 90 with the parcel, one minute to hook', () => { const s = lift(job, 0, fresh(), 0); near(s.time, 13); assert.equal(s.at, 180); assert.equal(coins(s), 7); });
+test('heavy parcels only near, upper parcels only after lower ones, kites only before the wind', () => { assert.equal(reach(job, 0, 1), false); assert.equal(why(job, 0, fresh(), 1), 'far'); assert.equal(why(job, 0, fresh(), 2), 'below'); assert.equal(why(job, 0, fresh(), 3), ''); assert.equal(why(job, 0, lift(job, 0, fresh(), 0), 3), 'wind'); });
+test('no lift, no coins', () => assert.equal(coins(fresh()), 0));
+test('the best order is as good as trying every order', () => { for (const j of all.slice(0, 3)) { let top = 0; const go = s => { top = Math.max(top, s.done.length * 20 - s.time); for (let i = 0; i < 7; i++) if (!why(j, j.top.spot, s, i)) go(lift(j, j.top.spot, s, i)); }; go(fresh()); near(top, bestFrom(j, j.top.spot).value); } });
+test('the best plan places everything, simple habits are clearly worse', () => { for (const j of all) { assert.equal(j.top.st.done.length, 7); near(best(j).value, j.top.value); assert.ok(coins(nearest(j, j.top.spot)) <= j.top.value - 7); assert.ok(coins(inOrder(j, j.top.spot)) <= j.top.value - 13); } });
+test('another place is always worse, and one cannot reach everything', () => { for (const j of all) { j.spots.forEach((_, s) => { if (s !== j.top.spot) assert.ok(bestFrom(j, s).value <= j.top.value - 8); }); assert.ok(j.spots.some((_, s) => j.parcels.some((_, i) => !reach(j, s, i)))); } });
+test('same code, same tables', () => assert.deepEqual(makeGame(5), makeGame(5)));
+test('stars', () => assert.deepEqual([stars(10), stars(40), stars(120)], [3, 2, 1]));

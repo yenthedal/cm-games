@@ -40,7 +40,7 @@ My choice, to cover ideas the first 23 do not. Same branch, same steps.
 - [x] 15 Time Machine Money
 - [x] 16 Rescue the Project
 - [x] 26 Butterfly
-- [ ] 29 Crane Master
+- [x] 29 Crane Master
 - [ ] 38 Pass or Break
 - [ ] 52 Tool Shop
 - [ ] 56 Colour Code
