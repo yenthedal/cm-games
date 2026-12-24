@@ -73,7 +73,7 @@ Choices in this batch:
 - [x] 21 Just One More Thing (wax crayon on sugar paper)
 - [x] 23 Risk Auction, as "Here Be Monsters" (old sea chart)
 - [x] 25 Rainy Day Jar (watercolour, pickle jars)
-- [ ] 32 Pull or Push, as "Ant Traffic" (ant nest in terracotta soil)
+- [x] 32 Pull or Push, as "Ant Traffic" (ant nest in terracotta soil)
 - [ ] 34 Lego Tower, as "Some Assembly Required" (flat-pack manual; "Lego" is a trade mark)
 - [ ] 37 Near Miss, as "Nearly" (pulp mystery cover)
 - [ ] 42 Build It Backwards (video tape)

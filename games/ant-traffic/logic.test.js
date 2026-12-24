@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { TURNS, LONG } from './data.js';
+import { stoneAt, nextStone, rate, turn, solve, values, best, loss, start, run, HABITS, makeGame, stars } from './logic.js';
+const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ${b}`), G = Array.from({ length: 12 }, (_, i) => makeGame(i + 1)), avg = (r, f) => G.reduce((a, g) => a + run(g[r], f).lost, 0) / G.length, no = [false, false, false];
+test('a leaf moves one chamber in a turn', () => { const r = turn([5, 4, 3], [2, 2, 2], 3, no, 0); assert.deepEqual([r.q, r.out, r.wait], [[3, 2, 2], 2, 0]); assert.equal(r.coins, 8); });
+test('the slowest chamber makes leaves wait, each costs 1', () => { const r = turn([5, 4, 3], [0, 4, 5], 0, no, 0); assert.deepEqual([r.q, r.out, r.wait, r.coins], [[0, 0, 6], 3, 2, 10]); });
+test('more than 5 waiting: one less moves', () => { assert.equal(rate(4, 5, false, 0, 0), 4); assert.equal(rate(4, 6, false, 0, 0), 3); assert.equal(rate(4, 6, true, 0, 0), 2); });
+test('a full chamber throws leaves out', () => { const r = turn([5, 4, 3], [9, 0, 0], 7, no, 0); assert.equal(r.q[0], 9); assert.equal(r.lost, 3); });
+test('sand first, then three turns with a stone, then nothing', () => { let s = nextStone(0, 0.1, 1); assert.deepEqual(stoneAt(s), { room: 1, left: 0 }); assert.equal(rate(5, 2, false, 1, s), 5); const l = []; for (let i = 0; i < 4; i++) { s = nextStone(s, 0.1, 2); l.push(stoneAt(s)?.left ?? 'none'); } assert.deepEqual(l, [LONG, 2, 1, 'none']); assert.equal(rate(5, 2, false, 1, 1 + 4 + 2), 1); assert.equal(rate(5, 2, false, 0, 1 + 4 + 2), 5); assert.equal(nextStone(0, 0.9, 1), 0); });
+test('last turn by hand: nothing new can arrive', () => { const g = G[0][0], t = TURNS - 1, v = values(g, t, [0, 0, 2], 0); near(v[0], 8); near(v[7], 8); near(solve(g)[t][0][2], 8); });
+test('the last three calls are zero, a crowded nest gets nothing new', () => { const g = G[0][0]; for (let t = TURNS - 3; t < TURNS; t++) assert.equal(best(g, t, [2, 2, 2], 0), 0); assert.equal(best(g, 3, [8, 8, 8], 0), 0); assert.ok(best(g, 0, [0, 0, 0], 0) >= 3); });
+test('pushing loses a lot, a steady number loses some, pull loses least', () => { for (const r of [0, 1]) { near(avg(r, best), 0); assert.ok(avg(r, HABITS.push) > 80); assert.ok(avg(r, HABITS.steady) > 15); assert.ok(avg(r, HABITS.pull) < avg(r, HABITS.steady)); } });
+test('no call is better than the best', () => { for (const g of G[0]) for (let n = 0; n < 8; n++) assert.ok(loss(g, 2, [3, 2, 4], 0, n) >= -1e-9); });
+test('one slowest chamber, not the first, same code same nest, stars', () => { for (const g of G.flat()) { const m = Math.min(...g.base); assert.equal(g.base.filter(b => b === m).length, 1); assert.ok(g.base[0] > m); } assert.deepEqual(makeGame(5), makeGame(5)); assert.equal(start().out, 0); assert.deepEqual([stars(5), stars(25), stars(60)], [3, 2, 1]); });
