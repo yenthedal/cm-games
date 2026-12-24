@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rainy Day Jar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23f6f1e4' d='M0 0h20v20H0z'/><path fill='%23edbd49' d='M4 10h12v7H4z'/><path fill='none' stroke='%2337424a' stroke-width='1.500' d='M6 3h8v3l2 2v9H4V8l2-2z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Rainy Day Jar</h1>
+      <p class="story">You own a small pickle shop, a jar of coins, and a roof with holes. It is a lovely roof otherwise.</p>
+      <ol class="rules"><li>Fill pots with pickles: <b>10 coins</b> each. The older they are at the end of the 8 weeks, the more they are worth.</li><li>Rain costs what is written on the cloud, and only the <b>coins in the jar</b> can pay for it.</li><li>If the jar is too empty, Aunt Sharada lends you the rest. She wants <b>three coins back for each</b>.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Open the shop</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="stage"></span><div class="money">Coins<b id="cash">0</b></div><b id="time">0:28</b></header>
+    <ol id="sky" aria-label="The clouds of all weeks"></ol>
+    <div class="view"><svg id="scene" viewBox="0 0 370 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
+    <div class="facts"><span>In the jar: <b id="jar"></b></span><span>A pot now is worth <b id="worth"></b></span></div>
+    <div class="buy"><button type="button" id="less" aria-label="One pot less">−</button><p><span id="n" role="status">0</span><br>pots this week</p><button type="button" id="more" aria-label="One pot more">+</button></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Close the lid</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The jar may get lighter</h2><p id="byline"></p>
+    <div class="duo" id="jars"></div>
+    <p class="keys"><i></i> yours <i class="b"></i> better at that moment</p>
+    <div class="slab"><h3>You were managing contingency</h3><p><b>Contingency</b> is money kept for risks that are known but not certain. Too little, and the first bad week is paid with expensive money. Too much, and it sleeps in the jar while the work needs it.</p><p>The right amount is not a fixed percentage for the whole job. It follows the <b>risks that are still ahead</b>. When a danger is over, its share can be <b>released</b>. If the worst risks come last, it must stay until the end.</p></div>
+    <div class="pair"><div><h3>Why the second year needed a fuller jar</h3><p>In the first year the big clouds came early. Each week less could go wrong, so the jar could slowly empty into pots. In the second year the big clouds waited at the end, and one wet week made the next one likely. The calm start was not a sign that the money was free.</p></div><div><h3>On a real site</h3><p>A tunnel job has 10% contingency. The first year goes well, and the money is spent on a nicer site office and some extra finishing. In the second year the machine meets the bad rock that was in the report from the beginning. The contingency has very comfortable chairs now, but it cannot be spent again.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>When did your jar hold more than it needed? When less?</li><li>Who may take money out of the contingency on your project, and who notices?</li><li>Which risk on your job is over, and what happened to its money?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

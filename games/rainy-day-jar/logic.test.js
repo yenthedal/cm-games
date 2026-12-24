@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { WEEKS, OPEN, INCOME } from './data.js';
+import { worth, chance, week, value, after, best, loss, start, run, HABITS, makeGame, stars } from './logic.js';
+const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ${b}`), G = Array.from({ length: 40 }, (_, i) => makeGame(i + 1)), avg = (r, f) => G.reduce((a, g) => a + run(g[r], f).lost, 0) / G.length, sky = (...l) => Array.from({ length: WEEKS }, (_, t) => ({ p: 0, cost: 10, roll: 0.5, ...l[t] })), last = (p, cost) => ({ round: 0, sky: Array.from({ length: WEEKS }, (_, t) => t === WEEKS - 1 ? { p, cost, roll: 0 } : { p: 0, cost: 10, roll: 1 }) });
+test('early pots are worth more: 18 in the first week, 11 in the last', () => { assert.equal(worth(0), 18); assert.equal(worth(WEEKS - 1), 11); });
+test('rain is paid from the jar, a missing coin costs three', () => { const g = { round: 0, sky: sky({ p: 5, cost: 25 }) }; assert.deepEqual(week(g, 0, 40, 1, true), { jar: 5, owe: 0, bill: 25, coins: 18 }); assert.deepEqual(week(g, 0, 40, 2, true), { jar: 0, owe: 5, bill: 25, coins: 36 - 15 }); assert.equal(week(g, 0, 40, 2, false).jar, 20); });
+test('without clouds everything goes into pots', () => { const g = { round: 0, sky: sky() }; assert.equal(best(g, 0, 40, false), 4); near(after(g, 0, 40, false, 4) - after(g, 0, 40, false, 3), 1); });
+test('last week by hand: a pot earns 1, a missing coin costs 2 extra', () => { const g = last(1, 40); near(after(g, WEEKS - 1, 40, false, 0), 0.9 * 40); near(after(g, WEEKS - 1, 40, false, 1), 11 + 0.9 * 30 - 0.1 * 30); assert.equal(best(g, WEEKS - 1, 40, false), 0); assert.equal(best(g, WEEKS - 1, 60, false), 2); });
+test('coins above the biggest possible bill go into pots', () => assert.equal(best(last(5, 40), WEEKS - 1, 70, false), 3));
+test('round 2: a wet week adds 4 in 10, never above 9', () => { const g = { round: 1, sky: sky({}, { p: 3 }, { p: 7 }) }; near(chance(g, 1, true), 0.7); near(chance(g, 1, false), 0.3); near(chance(g, 2, true), 0.9); near(chance({ ...g, round: 0 }, 1, true), 0.3); });
+test('the best plan loses nothing, habits do, more in round 2', () => { for (const r of [0, 1]) { near(avg(r, best), 0); assert.ok(avg(r, HABITS.all) > 60); assert.ok(avg(r, HABITS.none) > 20); assert.ok(avg(r, HABITS.flat) > 8); } assert.ok(avg(1, HABITS.now) > 2 * avg(0, HABITS.now)); assert.ok(avg(1, HABITS.old) > 10); });
+test('no choice is better than the best', () => { for (const g of G[0]) for (let n = 0; n < 10; n++) assert.ok(loss(g, 0, OPEN + INCOME, false, n) >= -1e-9); });
+test('the big clouds are early in round 1, late in round 2', () => { const half = (g, a) => g.sky.slice(a, a + 4).reduce((s, q) => s + q.cost, 0); assert.ok(G.reduce((s, g) => s + half(g[0], 0) - half(g[0], 4), 0) / 40 > 25); assert.ok(G.reduce((s, g) => s + half(g[1], 4) - half(g[1], 0), 0) / 40 > 25); });
+test('start, same code same sky, stars', () => { assert.equal(start().jar, OPEN + INCOME); assert.ok(value(G[0][0], 0, OPEN + INCOME, false) > 60); assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(3), stars(15), stars(40)], [3, 2, 1]); });

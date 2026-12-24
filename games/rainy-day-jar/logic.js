@@ -21,9 +21,9 @@ const max = jar => Math.floor(jar / POT), keep = (jar, k) => Math.max(0, max(jar
 export const HABITS = { all: (g, t, jar) => max(jar), none: () => 0, flat: (g, t, jar) => keep(jar, 30), now: (g, t, jar) => keep(jar, g.sky[t].cost), big: (g, t, jar) => keep(jar, Math.max(...g.sky.slice(t).map(s => s.cost))), old: (g, t, jar) => best({ ...g, round: 0 }, t, jar, false) };
 export function makeRound(r, round) {
   for (;;) {
-    const sky = Array.from({ length: WEEKS }, (_, t) => { const late = t / (WEEKS - 1), heavy = round ? late : 1 - late; return { p: r.int(2, 5), cost: 5 * Math.max(2, Math.round(2 + heavy * 6 + r.int(-1, 2))), roll: r.next() }; }), g = { round, sky };
-    const v = value(g, 0, OPEN + INCOME, false), wet = sky.filter((s, t) => s.roll < s.p / 10).length; if (wet < 2 || wet > 4) continue; const h = Object.fromEntries(Object.entries(HABITS).map(([k, f]) => [k, run(g, f).lost])); if (h.all < 12 || h.none < 12 || h.flat < 6 || (round && h.now < 5)) continue; return g;
+    const sky = Array.from({ length: WEEKS }, (_, t) => { const late = t / (WEEKS - 1), heavy = round ? late : 1 - late; return { p: r.int(2, 5), cost: 5 * Math.max(2, Math.round(2 + heavy * 4 + r.int(-1, 2))), roll: r.next() }; }), g = { round, sky };
+    const v = value(g, 0, OPEN + INCOME, false), wet = sky.filter((s, t) => s.roll < s.p / 10).length; if (wet < 2 || wet > 4) continue; const h = Object.fromEntries(Object.entries(HABITS).map(([k, f]) => [k, run(g, f).lost])); if (h.all < 15 || h.none < 12 || h.flat < 5 || h.now < 3 || h.big < (round ? 6 : 2)) continue; return g;
   }
 }
 export const makeGame = seed => { const r = rng(seed * 5077 + 25); return [0, 1].map(k => makeRound(r, k)); };
-export const stars = lost => lost <= 6 ? 3 : lost <= 18 ? 2 : 1;
+export const stars = lost => lost <= 5 ? 3 : lost <= 20 ? 2 : 1;
