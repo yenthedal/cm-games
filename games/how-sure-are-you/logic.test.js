@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { WHO, BETS } from './data.js';
+import { chances, worth, bestBet, free, plan, askLoss, betLoss, spent, coins, best, never, votes, swear, corner, loss, makeGame, stars } from './logic.js';
+const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), all = Array.from({ length: 25 }, (_, i) => makeGame(i + 1)), mean = (r, f) => all.reduce((a, g) => a + g[r].reduce((b, h) => b + loss(h, f(h)), 0), 0) / all.length;
+const P = (who, says, o = {}) => ({ who, says, free: true, price: 5, ...o }), H = (people, o = {}) => ({ suit: 1, big: false, people, ...o });
+test('one voice: right as often as its dots say', () => { const c = chances(H([P('maid', 1)]), [0]); near(c[1], 0.7); near(c[0], 0.1); });
+test('two who agree are stronger, two who disagree cancel out', () => { const a = chances(H([P('maid', 1), P('maid', 1)]), [0, 1]); near(a[1], 0.49 / (0.49 + 3 * 0.01)); const b = chances(H([P('maid', 1), P('maid', 2)]), [0, 1]); near(b[1], b[2]); });
+test('an echo changes nothing', () => { const h = H([P('barber', 1), P('maid', 1, { echo: 0 })]); near(chances(h, [0, 1])[1], WHO.barber.p); });
+test('nobody heard: every suit 1 in 4, looking under the corner: sure', () => { near(chances(H([]), [])[2], 0.25); near(chances(H([P('corner', 1)]), [0])[1], 1); });
+test('which word is worth it: from 4, 6.25 and 8.4 in 10', () => { const h = H([]); assert.deepEqual([0.3, 0.45, 0.6, 0.65, 0.83, 0.85].map(p => bestBet(h, p)), [0, 1, 1, 2, 2, 3]); near(worth(h, 0.5, 1), 6); near(worth({ big: true }, 1, 3), 126); });
+test('coins: big cards count three times, asking does not', () => { const h = H([P('maid', 1), P('mirror', 1, { free: false, price: 12 })], { big: true }); assert.equal(spent(h, [0, 1]), 12); assert.equal(coins(h, [0, 1], 1, 2), 84); assert.equal(coins(h, [0], 0, 3), -240); });
+test('the best play loses nothing, every other play loses something or nothing', () => { for (const h of all.slice(0, 8).flat(2)) { near(loss(h, best(h)), 0, 1e-6); for (const f of [never, votes, swear, corner]) assert.ok(loss(h, f(h)) > -1e-6); } });
+test('asking an echo costs exactly its price', () => { const h = H([P('barber', 1), P('maid', 1, { echo: 0, free: false, price: 6 })]); near(askLoss(h, [0], 1), 6); assert.ok(betLoss(h, [0], 2, 3) > 20); assert.equal(plan(h, [0]).ask, null); });
+test('believing every voice: small loss in round 1, dear in round 2', () => { assert.ok(mean(0, votes) < 60); assert.ok(mean(1, votes) > 200); });
+test('swearing and never asking are bad, always looking is not best', () => { assert.ok(mean(0, swear) > 80 && mean(1, swear) > 200); assert.ok(mean(1, never) > 100); assert.ok(mean(0, corner) > 40 && mean(1, corner) > 20); });
+test('table two has four cards with echoes and three big ones; same code same cards; stars', () => { for (const g of all) { assert.equal(g[1].filter(h => h.people.some(t => t.echo !== undefined)).length, 4); assert.equal(g[1].filter(h => h.big).length, 3); assert.ok(g[0].every(h => free(h).length === 2)); } assert.deepEqual(makeGame(5), makeGame(5)); assert.equal(BETS.length, 4); assert.deepEqual([stars(10), stars(50), stars(200)], [3, 2, 1]); });

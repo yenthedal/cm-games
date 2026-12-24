@@ -55,7 +55,7 @@ My choice again. Game 60 waits, because it needs the owner's own framework (8 ev
 - [x] 40 Permit Please (knitted visitors)
 - [x] 41 Clash Hunt, to be renamed (neon tubes)
 - [x] 50 Build to Last, to be renamed (1950s house brochure)
-- [ ] 54 How Sure Are You? (playing cards on green cloth)
+- [x] 54 How Sure Are You? (playing cards on green cloth)
 - [ ] 58 Thread the Pipe (old phone screen)
 
 ## Steps for each game
