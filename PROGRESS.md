@@ -32,11 +32,24 @@ GAMES.md gives no order for these, so they are a mix that touches every topic. T
 - [x] 53 Ghost Lines
 - [x] 57 Peek Hole
 
+## Third batch (10 games, asked for on 24 December)
+My choice, to cover ideas the first 23 do not. Same branch, same steps.
+- [x] 1 Wedding in 10 Days
+- [ ] 6 Rail Rider
+- [ ] 7 Lucky Dates
+- [ ] 15 Time Machine Money
+- [ ] 16 Rescue the Project
+- [ ] 26 Butterfly
+- [ ] 29 Crane Master
+- [ ] 38 Pass or Break
+- [ ] 52 Tool Shop
+- [ ] 56 Colour Code
+
 ## Steps for each game
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-All 23 games (8 + 15) are built as drafts and pushed. Next: play them with real people, then fix what they find. Do not start more games without being asked.
+23 games (8 + 15) are built as drafts. Building the third batch, one game at a time.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { broken, best, cost, price, accidents, makeGame, stars } from './logic.js';
+import { ACCIDENT } from './data.js';
+const all = Array.from({ length: 12 }, (_, i) => makeGame(i + 1)).flat(2);
+test('before means an earlier day, and a drying day is one free day more', () => { const l = { a: 0, b: 1 }; assert.equal(broken(l, [2, 3]), false); assert.equal(broken(l, [3, 2]), true); assert.equal(broken({ ...l, gap: 1 }, [2, 3]), true); assert.equal(broken({ ...l, gap: 1 }, [2, 4]), false); });
+test('only a real reason makes an accident', () => { const w = { price: Array.from({ length: 8 }, () => Array(8).fill(5)), links: [{ a: 0, b: 1, real: true }, { a: 2, b: 3, real: false }] }; assert.equal(cost(w, [1, 0, 3, 2, 4, 5, 6, 7]), 40 + ACCIDENT); assert.equal(best(w).cost, 40); });
+test('no order is cheaper than the best plan', () => { for (const w of all.slice(0, 6)) { let least = Infinity; const p = [0, 1, 2, 3, 4, 5, 6, 7], go = i => { if (i === 8) { least = Math.min(least, cost(w, p)); return; } for (let j = i; j < 8; j++) { [p[i], p[j]] = [p[j], p[i]]; go(i + 1); [p[i], p[j]] = [p[j], p[i]]; } }; go(0); assert.equal(least, w.top.cost); assert.equal(cost(w, w.top.plan), w.top.cost); } });
+test('obeying everybody and ignoring everybody both lose at least 14', () => { for (const w of all) { assert.ok(price(w, best(w, () => true).plan) - w.top.cost >= 14); assert.ok(cost(w, best(w, () => false).plan) - w.top.cost >= 14); assert.equal(accidents(w, w.top.plan).length, 0); } });
+test('nobody gives two pieces of advice, and round 2 has a drying day', () => { for (const [a, b] of [makeGame(3), makeGame(9)]) { for (const w of [...a, ...b]) assert.equal(new Set(w.links.map(l => l.who)).size, w.links.length); assert.ok(b.every(w => w.links.some(l => l.gap && l.real))); } });
+test('same code, same weddings', () => assert.deepEqual(makeGame(4), makeGame(4)));
+test('stars', () => assert.deepEqual([stars(10), stars(30), stars(60)], [3, 2, 1]));
