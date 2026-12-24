@@ -56,7 +56,7 @@ My choice again. Game 60 waits, because it needs the owner's own framework (8 ev
 - [x] 41 Clash Hunt, to be renamed (neon tubes)
 - [x] 50 Build to Last, to be renamed (1950s house brochure)
 - [x] 54 How Sure Are You? (playing cards on green cloth)
-- [ ] 58 Thread the Pipe (old phone screen)
+- [x] 58 Thread the Pipe (old phone screen)
 
 ## Steps for each game
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot

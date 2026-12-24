@@ -13,8 +13,11 @@ export const finished = (s, line) => { const [x, y] = line[line.length - 1]; ret
 export const coins = (s, line) => finished(s, line) ? Math.max(0, PAY - cost(s, line)) : 0;
 // Cheapest line from a square to the goal test, bends included
 export function search(s, from, dir, goal) {
-  const D = new Map(), key = (x, y, d) => (x * H + y) * 5 + d, open = [[0, from[0], from[1], dir ?? 4, null]], first = open[0]; D.set(key(...from, dir ?? 4), 0);
-  while (open.length) { let m = 0; for (let i = 1; i < open.length; i++) if (open[i][0] < open[m][0]) m = i; const n = open.splice(m, 1)[0], [c, x, y, d] = n; if (c > D.get(key(x, y, d))) continue; if (n !== first && goal(x, y)) { const line = []; for (let q = n; q; q = q[4]) line.unshift([q[1], q[2]]); return { cost: c, line, dir: d }; } for (let e = 0; e < 4; e++) { if (d !== 4 && d + e === 3) continue; if (!allowed(s, x, y, e)) continue; const nx = x + DIR[e][0], ny = y + DIR[e][1], v = c + square(s, nx, ny) + (d !== 4 && d !== e ? BEND : 0), k = key(nx, ny, e); if (v < (D.get(k) ?? Infinity)) { D.set(k, v); open.push([v, nx, ny, e, n]); } } } return null;
+  const D = new Map(), key = (x, y, d) => (x * H + y) * 5 + d, first = [0, from[0], from[1], dir ?? 4, null], piles = [[first]]; D.set(key(...from, dir ?? 4), 0); // piles: one for each cost
+  for (let c = 0; c < piles.length; c++) for (const n of piles[c] ?? []) {
+    const [, x, y, d] = n; if (c > D.get(key(x, y, d))) continue; if (n !== first && goal(x, y)) { const line = []; for (let q = n; q; q = q[4]) line.unshift([q[1], q[2]]); return { cost: c, line, dir: d }; }
+    for (let e = 0; e < 4; e++) { if ((d !== 4 && d + e === 3) || !allowed(s, x, y, e)) continue; const nx = x + DIR[e][0], ny = y + DIR[e][1], v = c + square(s, nx, ny) + (d !== 4 && d !== e ? BEND : 0), k = key(nx, ny, e); if (v < (D.get(k) ?? Infinity)) { D.set(k, v); (piles[v] ??= []).push([v, nx, ny, e, n]); } }
+  } return null;
 }
 export const best = s => { const q = search(s, [0, s.from], null, (x, y) => x === W - 1 && y === s.to); return q && { ...q, cost: q.cost + square(s, 0, s.from) }; };
 // Habit: looks only a few squares ahead, again and again.

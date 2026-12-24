@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thread the Pipe</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23a9bd6a' d='M0 0h20v20H0z'/><path fill='%2322300f' d='M0 5h8v7h6V8h6v3h-3v4H5V8H0z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Thread the Pipe</h1>
+      <p class="story">Under this street live tubes, cables, a cellar and one old bone. Bring water to the tap.</p>
+      <ol class="rules"><li>Pull the snake from the left edge to the <b>tap on the right</b>. Hold a key to go on. C takes one square back.</li><li>Each square costs the <b>number at the left</b>. Deeper is dearer. A bend costs 4.</li><li>Dotted squares are <b>too close</b> to something and cost 10 more. A street pays 150 coins, minus the cost.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Press start</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="stage"></span><div class="money"><b id="cash">0</b> coins</div><b id="time">1:05</b></header>
+    <div class="glass"><svg id="lcd" viewBox="0 0 84 52" role="img" aria-label="A cut through the street"></svg><div id="bands" aria-hidden="true"><span style="top:4%">2</span><span style="top:30.800%">3</span><span style="top:54%">4</span><span style="top:77%">5</span></div><p id="best" hidden>The best line</p><div class="foot"><p id="say" role="status"></p><div class="money">cost <b id="paid">0</b></div></div></div>
+    <div class="panel"><div id="pad"><button type="button" data-d="2" aria-label="Up">2 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L9 8H1Z" fill="currentColor"/></svg></button><button type="button" data-d="3" aria-label="Left">4 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5L8 1V9Z" fill="currentColor"/></svg></button><button type="button" data-d="c" aria-label="Take one square back">C</button><button type="button" data-d="0" aria-label="Right">6 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M9 5L2 1V9Z" fill="currentColor"/></svg></button><button type="button" data-d="1" aria-label="Down">8 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 9L1 2H9Z" fill="currentColor"/></svg></button></div><button type="button" class="go" id="go" hidden>Next street</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The street was already full</h2><p id="byline"></p>
+    <div class="duo"><figure><svg id="mine" viewBox="0 0 84 52" role="img" aria-label="Your line"></svg><figcaption id="m1"></figcaption></figure><figure><svg id="top" viewBox="0 0 84 52" role="img" aria-label="The best line"></svg><figcaption id="m2"></figcaption></figure></div>
+    <table id="list"></table>
+    <div class="slab"><h3>You were routing a pipe around utility conflicts</h3><p>A <b>utility conflict</b> is a place where a new line and an old one want the same ground. It is not only a crash. Lines also need <b>clearance</b>: space so that a leak does not wash away a cable, heat does not dry a pipe, and a repair crew can reach one without breaking the other.</p><p>In design a conflict costs a few minutes with an eraser. In an open trench it costs a standing crew. So designers list all conflicts in a <b>conflict matrix</b> and solve each one: go around, go under, move the old line, or <b>accept it with protection</b>.</p></div>
+    <div class="pair"><div><h3>Why looking at the next obstacle was not enough</h3><p>On level one the snake could come up again, so each dodge was a small matter. On level two water ran only downhill. Each dive was for ever, and the rest of the street was paid at the deeper price. The line had to be planned from the tap backwards.</p></div><div><h3>On a real site</h3><p>A new sewer crosses six streets by gravity. At street two it dives under a cable duct, because that was easy. At street six it arrives 70 centimetres lower than the main it should flow into. Now there is a pumping station, with a fence, an electricity bill and a night phone number. The duct could have been moved in three days.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>When was it right to go too close and pay for it?</li><li>Where did you go deep too early, and what did it cost later?</li><li>On your project, who has all the lines on one drawing, and how old is it?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

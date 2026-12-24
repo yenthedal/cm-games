@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { W, H, BAND } from './data.js';
+import { hit, close, allowed, cost, finished, coins, search, best, near, lost, makeGame, stars } from './logic.js';
+const all = Array.from({ length: 12 }, (_, i) => makeGame(i + 1)), mean = r => all.reduce((a, g) => a + g[r].reduce((b, s) => b + lost(s, near(s)), 0), 0) / all.length;
+const E = { from: 2, to: 2, down: false, things: [] }, flat = Array.from({ length: W }, (_, x) => [x, 2]);
+test('an empty street: straight on, 2 coins a square', () => { assert.equal(cost(E, flat), 42); assert.deepEqual(best(E).line, flat); assert.equal(coins(E, flat), 108); });
+test('a bend costs 4, deeper is dearer', () => { assert.equal(cost(E, [[0, 3], [1, 3], [1, 4], [2, 4]]), BAND[3] * 2 + BAND[4] * 2 + 8); assert.ok(BAND.every((b, i) => !i || b >= BAND[i - 1])); assert.equal(BAND.length, H); });
+test('a thing cannot be crossed, and the squares around it cost 10 more', () => { const s = { ...E, things: [{ id: 'cable', x: 5, y: 2 }] }; assert.equal(hit(s, 5, 2).id, 'cable'); assert.equal(close(s, 5, 2), null); assert.ok(close(s, 4, 1) && close(s, 6, 3) && !close(s, 7, 2)); assert.equal(allowed(s, 4, 2, 0), false); assert.equal(cost(s, [[3, 2], [4, 2]]), 14); });
+test('never into the road, never out of the street, never up on level two', () => { assert.equal(allowed(E, 3, 1, 2), false); assert.equal(allowed(E, 0, 3, 3), false); assert.equal(allowed(E, 3, H - 1, 1), false); assert.equal(allowed(E, 3, 3, 2), true); assert.equal(allowed({ ...E, down: true }, 3, 3, 2), false); });
+test('the best line agrees with a slow second method', () => { for (const s of all.slice(0, 3).flat(2)) { const D = {}; let more = true; D[`0,${s.from},9`] = cost(s, [[0, s.from]]); while (more) { more = false; for (const k of Object.keys(D)) { const [x, y, d] = k.split(',').map(Number); [[1, 0], [0, 1], [0, -1], [-1, 0]].forEach(([a, b], e) => { if (d + e === 3 && d < 9 || !allowed(s, x, y, e)) return; const v = D[k] + cost(s, [[x + a, y + b]]) + (d < 9 && d !== e ? 4 : 0), n = `${x + a},${y + b},${e}`; if (v < (D[n] ?? 1e9)) { D[n] = v; more = true; } }); } } assert.equal(s.top.cost, Math.min(...[0, 1, 2, 3].map(d => D[`${W - 1},${s.to},${d}`] ?? 1e9))); } });
+test('the cost of the best line is the cost of its squares, and it ends at the tap', () => { for (const s of all.flat(2)) { assert.equal(cost(s, s.top.line), s.top.cost); assert.ok(finished(s, s.top.line)); assert.equal(new Set(s.top.line.map(String)).size, s.top.line.length); assert.ok(coins(s, s.top.line) >= 45); } });
+test('level two never goes up', () => { for (const g of all) for (const s of g[1]) assert.ok(s.top.line.every(([, y], i, l) => !i || y >= l[i - 1][1])); });
+test('looking five squares ahead: fine on level one, dear on level two', () => { assert.ok(mean(0) < 25); assert.ok(mean(1) > 60); });
+test('a line that is not finished earns nothing and counts as 60', () => { assert.equal(coins(E, flat.slice(0, 9)), 0); assert.equal(lost({ ...E, top: best(E) }, flat.slice(0, 9)), 60); assert.equal(search({ ...E, things: [{ id: 'well', x: 3, y: 0 }], down: true }, [0, 6], null, x => x === 2).line.length, 3); });
+test('same code same streets, stars', () => { assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(10), stars(50), stars(120)], [3, 2, 1]); });
