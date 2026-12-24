@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { pick, pick2, mean, first, second, cost, loss, coins, peak, never, always, makeGame, stars, TOP } from './logic.js';
+const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ${b}`), all = Array.from({ length: 50 }, (_, i) => makeGame(i + 1)), avg = (r, f) => all.reduce((a, g) => a + g[r].reduce((b, s) => b + mean(s, f(s)) - mean(s, pick(s)), 0), 0) / all.length;
+const K = need => ({ id: 'camel', name: 'Camel', price: 30, food: 2, rent: 10, need }), S = (need, o = {}) => ({ kinds: [K(need)], p: 1, comes: true, pay: 200, ...o });
+test('owning costs price and food for ten weeks, busy or not', () => near(cost(S(Array(10).fill(0)), [1], [1]), 50));
+test('renting costs only the busy weeks', () => near(cost(S([1, 1, 0, 0, 2, 0, 0, 0, 0, 1]), [0], [0]), 50));
+test('break-even: 50 / 10 = 5 weeks', () => { assert.deepEqual(pick(S([1, 1, 1, 1, 1, 0, 0, 0, 0, 0])), [0]); assert.deepEqual(pick(S([1, 1, 1, 1, 1, 1, 0, 0, 0, 0])), [1]); });
+test('the second one is counted on its own', () => assert.deepEqual(pick(S([2, 2, 2, 1, 1, 1, 1, 1, 1, 1])), [1]));
+test('unsure weeks count less', () => { const need = Array(10).fill(1); assert.deepEqual(pick(S(need)), [1]); assert.deepEqual(pick(S([1, 0, 1, 1, 0, 1, 1, 1, 1, 1], { p: 0.3 })), [0]); });
+test('the second look: buying pays if 30 + 10 is less than the rent', () => { const s = S([0, 0, 0, 0, 0, 1, 1, 1, 1, 1], { p: 0.4 }); assert.deepEqual(pick(s), [0]); assert.deepEqual(pick2(s, [0]), [1]); near(second(s, [0], [1]), 40); near(second(s, [0], [0]), 50); near(loss(s, [0], [0]), 10); near(loss(s, [0], [1]), 0); });
+test('the best plan is best of all 256 plans', () => { for (const s of all.slice(0, 15).flat(2)) { const v = mean(s, pick(s)); for (let m = 0; m < 256; m++) assert.ok(mean(s, [0, 2, 4, 6].map(b => m >> b & 3)) >= v - 1e-6); } });
+test('a cancelled season costs only the first half', () => { const s = S(Array(10).fill(1), { p: 0.4, comes: false }); near(cost(s, [1], [1]), 40); near(first(s, [1]), 40); assert.equal(coins(s, [1], [1]), 160); });
+test('simple habits lose clearly', () => { for (const r of [0, 1]) { assert.ok(avg(r, never) > 90); assert.ok(avg(r, peak) > 90); } near(avg(0, always), 0); assert.ok(avg(1, always) > 50); });
+test('good play always earns something, never more than three needed, same code same year, stars', () => { for (const g of all) for (const s of g[0]) { const a = pick(s); assert.ok(coins(s, a, a) >= 99); assert.ok(s.kinds.every(k => Math.max(...k.need) <= TOP)); } assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(10), stars(60), stars(200)], [3, 2, 1]); });

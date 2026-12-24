@@ -65,11 +65,30 @@ Choices in this batch:
 - How Sure Are You? gives stars for good decisions, not for lucky cards.
 - Cheap Today leaves out discounting. The reveal says so.
 
+## Fifth batch (the last 16, asked for on 24 December)
+"Build the rest." The owner tests in parallel, so each game is pushed when it is finished. Game 60 still waits for the owner's framework.
+- [x] 13 Rent or Own, as "Rent an Elephant" (block print on cloth)
+- [ ] 18 Claim Court, as "Not My Fault" (newspaper front page)
+- [ ] 20 Pick Your Partner (trapeze, constructivist circus poster)
+- [ ] 21 Just One More Thing (wax crayon on sugar paper)
+- [ ] 23 Risk Auction, as "Here Be Monsters" (old sea chart)
+- [ ] 25 Rainy Day Jar (watercolour, pickle jars)
+- [ ] 32 Pull or Push, as "Ant Traffic" (ant nest in terracotta soil)
+- [ ] 34 Lego Tower, as "Some Assembly Required" (flat-pack manual; "Lego" is a trade mark)
+- [ ] 37 Near Miss, as "Nearly" (pulp mystery cover)
+- [ ] 42 Build It Backwards (video tape)
+- [ ] 43 Wrong Version (sheet music)
+- [ ] 44 Whisper Model, as "Pass It On" (telegram forms)
+- [ ] 46 Spot the Lag, as "Almost Ready" (rangoli in a courtyard)
+- [ ] 47 Secret Agendas (1960s spy film titles)
+- [ ] 48 Crew Chemistry (school science chart)
+- [ ] 55 Old Map, New City (tracing paper and coloured pencil)
+
 ## Steps for each game
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-43 games (8 + 15 + 10 + 10) are built as drafts. Nothing is half done. Next: people play them, or the owner chooses more games.
+43 games (8 + 15 + 10 + 10) are built as drafts. Building the fifth batch, one game at a time.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 

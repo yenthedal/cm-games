@@ -50,5 +50,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Cheap Today | Yesteryear (Astigmatic), Gudea (Agustina Mingote) |
 | How Sure Are You? | Goudy Bookletter 1911 (Barry Schwartz), Almendra (Ana Sanfelippo) |
 | Thread the Pipe | Handjet (Rosetta, David Brezina), Dosis (Impallari Type) |
+| Rent an Elephant | Rakkas (Zeynep Akay), Halant (Indian Type Foundry) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

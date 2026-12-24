@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rent an Elephant</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23f3e7cf' d='M0 0h20v20H0z'/><path fill='%23a83a26' d='M3 7q1-4 6-4q6 0 7 4q3 0 2 5l-1 3l-1-4l-2-1v6h-3v-4H8v4H5v-5Q2 10 3 7z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Rent an Elephant</h1>
+      <p class="story">You send processions to weddings. The bride wants three elephants. For one week.</p>
+      <ol class="rules"><li>The squares show how many are <b>needed each week</b>. Choose how many you own. The rest is rented.</li><li>One you own costs its price, and <b>food every week</b>, also without work. One you rent costs only for the weeks when it works.</li><li>Keep the total low. What is left of the pay is yours.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Ring the bell</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="name"></span><div class="money">Coins<b id="cash">0</b></div><b id="time">1:25</b></header>
+    <div class="facts"><span id="odds"></span><span>pay <b id="pay"></b>, cost <b id="paid">0</b></span><i id="walk" hidden></i></div>
+    <div id="key"></div>
+    <ul id="kinds" aria-label="Animals and band"></ul>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Open the gate</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>An idle elephant is never cheap</h2><p id="byline"></p>
+    <div class="duo"><table id="list"></table><div><p id="even"></p><div id="wk"></div></div></div>
+    <div class="slab"><h3>You were deciding to buy or to rent</h3><p><b>Buy or rent</b> is a question of <b>utilisation</b>: in how many weeks does the machine really work? Owning has fixed costs that run on idle days too. Renting costs more for each day, but nothing on the others. Where both lines meet is the <b>break-even point</b>.</p><p>A fleet is not one decision. The first excavator may work all year and should be yours. The third works in two weeks and should be rented. And when the next job is <b>not certain</b>, renting is also paying for the freedom to stop.</p></div>
+    <div class="pair"><div><h3>Why the certain plan was too brave</h3><p>In the first year all weeks were booked, so you could simply count the squares. In the second year half of them were a hope. An animal that pays for itself in eight weeks is a loss if the season ends after five. Waiting had a price, and it was often worth it.</p></div><div><h3>On a real site</h3><p>A contractor wins two years of road work and buys a second paver. The first road is finished, the second is postponed after an election. The paver now stands in the yard with its loan, its insurance and its watchman. Every month somebody says it is lucky that at least they own it.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which animal did you own, although it stood still for many weeks?</li><li>What changed when the last weeks were not certain?</li><li>Which machine in your yard worked fewer than half of the days last year?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
