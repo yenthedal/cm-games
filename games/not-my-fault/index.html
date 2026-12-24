@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Not My Fault</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23e4dfd2' d='M0 0h20v20H0z'/><path fill='%231b1a19' d='M3 3h14v4H3zM3 9h6v8H3zM11 9h6v1.500h-6zM11 12h6v1.500h-6zM11 15h6v1.500h-6z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Not My Fault</h1>
+      <p class="story">You build things. They are late. It was the client, the flood, or perhaps you.</p>
+      <ol class="rules"><li>Tap the days the judge should <b>give</b> you: +5 each. Not your own mistakes, and only troubles with a <b>letter sent</b>.</li><li>A main job is late at once. A <b>side job</b> first uses up its spare days, from the first day on. Those days do not count.</li><li>A day you should not ask for costs 8. The judge does not like greed.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Extra! Extra!</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="stage"></span><div class="money">Coins<b id="cash">0</b></div><b id="time">0:50</b></header>
+    <div class="front"><h2 id="head"></h2><div id="judge"></div><div class="law"><p>Side jobs have <b id="spare"></b>.</p><p id="notice" hidden>All side jobs <b>share</b> the spare days. And if your own trouble falls on the same day, you <b>still get the day</b>.</p></div></div>
+    <ul id="news" aria-label="Troubles"></ul>
+    <div class="panel"><div id="days" role="group" aria-label="Days to ask for"></div><div class="foot"><p id="say" role="status"></p><button type="button" class="go" id="go">Go to court</button></div></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>A good reason is not yet a day</h2><p id="byline"></p>
+    <table id="list"></table>
+    <div class="slab"><h3>You were claiming an extension of time</h3><p>An <b>extension of time</b> (EOT) moves the finish date when the delay was not the contractor’s risk. Three questions decide it. <b>Whose risk</b> was it? Did it really move the end, or only use up <b>float</b>? And was the <b>notice</b> sent in time?</p><p>When two delays meet, they are <b>concurrent</b>. Each day counts only once. Many contracts give the contractor the time, but no money, for a day on which both sides were late. This game uses that rule. <b>Contracts and courts differ</b>, so read yours.</p></div>
+    <div class="pair"><div><h3>Why adding up the troubles did not work</h3><p>In the morning edition each trouble stood alone, so you could judge them one by one. In the evening edition they met. The first side job had already eaten the spare days, so the next one hurt at once. And days under two troubles were still only one day.</p></div><div><h3>On a real site</h3><p>A client gives the drawings 30 days late. The contractor complains on the phone, loudly, and asks for 30 days a year later. The programme shows 12 days of float in that area, and the contract wants a letter within 28 days. In the file there is no letter. The contractor pays the damages for all 30 days.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which day did you ask for although you knew better?</li><li>Who should own the spare days: the client, the builder, or whoever comes first?</li><li>How long after a delay does your contract want the notice, and who writes it?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

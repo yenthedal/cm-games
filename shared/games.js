@@ -44,5 +44,6 @@ export const GAMES = [
   { id: 54, slug: 'how-sure-are-you', name: 'How Sure Are You?', line: 'One card, five voices, and one of them is an echo.', mode: 'Solo or team', team: true, solo: true, topic: 'Underground', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 58, slug: 'thread-the-pipe', name: 'Thread the Pipe', line: 'A snake, a street, and somebody else’s cellar.', mode: 'Solo', team: false, solo: true, topic: 'Underground', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 13, slug: 'rent-an-elephant', name: 'Rent an Elephant', line: 'He eats every day. He works on Sundays.', mode: 'Solo or team', team: true, solo: true, topic: 'Money', minutes: 13, better: 'high', show: s => `${s} coins` },
+  { id: 18, slug: 'not-my-fault', name: 'Not My Fault', line: 'The house is late. Everybody has a good reason.', mode: 'Team, or solo', team: true, solo: true, topic: 'Time and money', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

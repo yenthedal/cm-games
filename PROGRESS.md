@@ -68,7 +68,7 @@ Choices in this batch:
 ## Fifth batch (the last 16, asked for on 24 December)
 "Build the rest." The owner tests in parallel, so each game is pushed when it is finished. Game 60 still waits for the owner's framework.
 - [x] 13 Rent or Own, as "Rent an Elephant" (block print on cloth)
-- [ ] 18 Claim Court, as "Not My Fault" (newspaper front page)
+- [x] 18 Claim Court, as "Not My Fault" (newspaper front page)
 - [ ] 20 Pick Your Partner (trapeze, constructivist circus poster)
 - [ ] 21 Just One More Thing (wax crayon on sugar paper)
 - [ ] 23 Risk Auction, as "Here Be Monsters" (old sea chart)

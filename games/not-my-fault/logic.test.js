@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { NEWS, HEADS, DAYS } from './data.js';
+import { span, counts, given, score, loss, blame, alone, all, makeGame, stars } from './logic.js';
+const T = (who, from, long, o = {}) => ({ who, from, long, letter: true, side: false, ...o }), G = Array.from({ length: 60 }, (_, i) => makeGame(i + 1)), mean = (r, f) => G.reduce((a, g) => a + g[r].reduce((b, c) => b + loss(c, f(c)), 0), 0) / G.length;
+test('main job, letter sent: every day counts', () => assert.deepEqual(given({ spare: 2, troubles: [T('client', 3, 3)] }), [3, 4, 5]));
+test('own mistakes and troubles without a letter never count', () => assert.deepEqual(given({ spare: 2, troubles: [T('us', 1, 2), T('sky', 5, 2, { letter: false })] }), []));
+test('a side job uses its spare days first', () => assert.deepEqual(given({ spare: 2, troubles: [T('sky', 2, 4, { side: true })] }), [4, 5]));
+test('side jobs share the spare days, also with your own side trouble', () => { assert.deepEqual(given({ spare: 2, troubles: [T('sky', 1, 2, { side: true }), T('client', 5, 2, { side: true })] }), [5, 6]); assert.deepEqual(given({ spare: 1, troubles: [T('us', 1, 3, { side: true }), T('client', 3, 2, { side: true })] }), [3, 4]); });
+test('two troubles on one day are one day, and your own trouble does not take it away', () => assert.deepEqual(given({ spare: 1, troubles: [T('client', 2, 3), T('us', 3, 3), T('sky', 4, 2)] }), [2, 3, 4, 5]));
+test('one spare day is used only once when two side troubles share a day', () => assert.deepEqual(counts({ spare: 1, troubles: [T('sky', 2, 2, { side: true }), T('client', 2, 3, { side: true })] }), [[3], [3, 4]]));
+test('+5 and −8', () => { const c = { spare: 1, troubles: [T('client', 1, 2)] }; assert.equal(score(c, [1, 2]), 10); assert.equal(score(c, [1, 3]), -3); assert.equal(loss(c, [1, 3]), 13); assert.equal(loss(c, []), 10); });
+test('habits lose', () => { for (const r of [0, 1]) { assert.ok(mean(r, blame) > 60); assert.ok(mean(r, all) > 80); assert.ok(mean(r, () => []) > 50); } assert.equal(mean(0, alone), 0); assert.ok(mean(1, alone) > 30); });
+test('cases: something to win, inside the calendar, troubles meet only in round 2', () => { for (const g of G) g.forEach((q, r) => q.forEach(c => { assert.ok(given(c).length >= 1); assert.ok(c.troubles.every(t => t.from + t.long - 1 <= DAYS)); const meet = c.troubles.some((t, i) => c.troubles.some((u, j) => j > i && span(t).some(d => span(u).includes(d)))); assert.equal(meet, r === 1); })); });
+test('words fit, ten different heads, no repeats inside a case, same code same paper, stars', () => { assert.ok(Object.values(NEWS).flat().every(t => t.length <= 46)); assert.ok(HEADS.every(t => t.length <= 40)); for (const g of G) { assert.equal(new Set(g.flat().map(c => c.head)).size, 10); for (const c of g.flat()) assert.equal(new Set(c.troubles.map(t => t.text)).size, c.troubles.length); } assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(10), stars(40), stars(90)], [3, 2, 1]); });

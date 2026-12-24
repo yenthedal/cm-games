@@ -1,0 +1,7 @@
+// Numbers and words. Change these to rebalance the game.
+export const GAME_ID = 20, SHOWS = 5, TIME = [45, 50], FALL = 100, CALL = 4, BOAST = 2; // shows in a round, seconds, cost of a fall, price of a call, marks added by a boast
+export const SKILLS = [['grip', 'Grip'], ['time', 'Timing'], ['calm', 'Calm']], MARKS = 5;
+export const NAMES = ['Gravity Gopal', 'Sticky Stella', 'Madame Maybe', 'Big Bhim', 'Aunt Glue', 'Slippery Sam', 'Nervous Nandini', 'The Flying Pinto', 'Uncle Oops', 'Iron Irani', 'Captain Nearly', 'Butter Baba', 'Lady Magnet', 'Perhaps Paul', 'The Great Yawn', 'Twin Without Twin', 'Doctor Hook', 'Sleepy Seema', 'Rubber Rosie', 'Mister Monday'];
+export const ACTS = ['Tuesday, half empty', 'The mayor is watching', 'Without the lights', 'The mother-in-law in row one', 'Double somersault', 'With soup', 'Television night', 'Backwards', 'Matinee for grandmothers', 'The last show'];
+export const SAY = { ask: 'Who should catch you?', ask2: 'New: they wrote these posters themselves. A call to an old partner shows the truth.', sel: 'Hold on to {n}?', call0: '“{n}? Every word is true.”', call1: '“{n}? Hm. Not all of it.”', ok: 'Caught! {n} waves. +{c}', fall: 'The net says hello. {c}', idle: 'Nobody was picked. You swing alone.' };
+export const ENDS = { 3: ['The tent stands up', 'Even the elephant claps.'], 2: ['A good catch', 'One shoe is still up there.'], 1: ['The net knows your name', 'It keeps a place warm for you.'] };

@@ -36,7 +36,7 @@ First batch, one game per engine: **4, 2, 11, 27, 30, 35, 51, 59**. Test these i
 | 10 | Tile Tetris | Cover the floor and waste little | Quantity take-off, wastage | Puzzle | S |
 | 11 | Bid Battle | Win work without losing money | Markup, winner's curse | Auction | T |
 | 12 | Broke Billionaire | Stay alive when profit is not cash | Cash flow | Tycoon | S |
-| 13 | Rent or Own | Run a machine yard | Buy vs rent | Tycoon | S/T |
+| 13 | Rent an Elephant | Run a machine yard | Buy vs rent | Tycoon | S/T |
 | 14 | Walk Away | Decide when to quit | Sunk cost | Cards | S |
 | 15 | Time Machine Money | Choose cash now or later | NPV, time value | Cards | S |
 | 16 | Rescue the Project | Read the gauges and save it | Earned value | Tycoon | S/T |
@@ -45,7 +45,7 @@ First batch, one game per engine: **4, 2, 11, 27, 30, 35, 51, 59**. Test these i
 | # | Game | What players do | Hidden concept | Engine | Mode |
 |---|---|---|---|---|---|
 | 17 | Hot Potato | Pass the risk on | Contract types | Cards | T |
-| 18 | Claim Court | Argue with evidence | EOT, delay claims | Roles | T |
+| 18 | Not My Fault | Argue with evidence | EOT, delay claims | Roles | T |
 | 19 | Three Wishes | Spot the trap clause | Contract reading | Detective | S |
 | 20 | Pick Your Partner | Choose cheapest or best | Contractor selection | Cards | T |
 | 21 | Just One More Thing | Handle a client who keeps asking | Scope creep, variations | Roles | T |

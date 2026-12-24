@@ -21,4 +21,4 @@ export function makeCase(r, round, head, news) {
   }
 }
 export const makeGame = seed => { const r = rng(seed * 4787 + 18), h = r.shuffle(HEADS), news = Object.fromEntries(Object.entries(NEWS).map(([k, l]) => { const s = r.shuffle(l); let i = 0; return [k, { next: () => s[i++ % s.length] }]; })); return [0, 1].map(round => Array.from({ length: CASES }, (_, i) => makeCase(r, round, h[round * CASES + i], news))); };
-export const stars = lost => lost <= 16 ? 3 : lost <= 50 ? 2 : 1;
+export const stars = lost => lost <= 16 ? 3 : lost <= 45 ? 2 : 1;
