@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Agendas</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23141212' d='M0 0h20v20H0z'/><circle cx='10' cy='10' r='9' fill='%23f05a28'/><circle cx='10' cy='10' r='6' fill='%23f3ead6'/><circle cx='10' cy='10' r='3' fill='%23141212'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Secret Agendas</h1>
+      <p class="story">Three agents must sign one paper. Each says one wish aloud, and hides the other.</p>
+      <ol class="rules"><li>Choose one card in each row. An agent signs only if the open wish <b>and</b> the secret one come true.</li><li>A <b>secret meeting</b> costs 5: you show your cards, and each agent smiles if the secret wish is there. Two meetings for each deal.</li><li>Then <b>sign</b>. Every signature pays the number on the agent.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Accept the mission</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="stage"></span><div class="money">Coins<b id="cash">0</b></div><b id="time">1:35</b></header>
+    <h2 id="name"></h2>
+    <div id="agents"></div>
+    <div id="notes"></div>
+    <div id="rows"></div>
+    <p id="say" role="status"></p>
+    <div class="panel"><button type="button" class="go" id="meet"></button><button type="button" class="go" id="sign">Sign</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>What they said was half of it</h2><p id="byline"></p>
+    <div id="both"></div>
+    <div class="slab"><h3>You were managing stakeholders</h3><p>A <b>stakeholder</b> is anybody who can help or stop your project: the client, the neighbour, the authority, the temple committee. Each has a <b>position</b>, which is said aloud, and an <b>interest</b>, which is not. A no often comes from the second one.</p><p>You weighed how much each signature was worth, spent little money to learn before the big decision, and gave up a wish when two could not both come true. On paper this is called a <b>power and interest</b> map. In the room it is called listening.</p></div>
+    <div class="pair"><div><h3>Why the second film needed other meetings</h3><p>First, the secret was one card out of nine that had to be there, so a plan without a meeting usually failed. Then it was one card that must not be there. Now most plans were fine, and a meeting was worth its price only when the money at risk was high. It pays to know whether people hide a <b>wish</b> or a <b>red line</b>. A red line is cheaper to respect, if you know it.</p></div><div><h3>On a real site</h3><p>A road needs four metres of land from a shop. The owner says no, the money is too little. The money goes up twice. Still no. Then somebody drinks a tea there and hears about the neem tree in front, planted by the grandfather. The road bends by two metres. The owner signs, for the first price.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Whose wish did you give up, and why?</li><li>What did a frown tell you that a smile did not?</li><li>Who on your project says money and means something else?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
