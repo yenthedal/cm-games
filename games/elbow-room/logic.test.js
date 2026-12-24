@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { SIGNS } from './data.js';
+import { cross, pairs, touches, moving, cost, start, coins, best, cheaper, blind, makeGame, stars } from './logic.js';
+const all = Array.from({ length: 40 }, (_, i) => makeGame(i + 1)), mean = (r, f) => all.reduce((a, g) => a + g[r].reduce((b, w) => b + cost(w.tubes, f(w)) - w.top.cost, 0), 0) / all.length;
+const A = { up: true, at: 2, a: 0, b: 3, z: 2, price: 5 }, B = { up: false, at: 1, a: 1, b: 4, z: 2, price: 20 }, D = { up: false, at: 3, a: 2, b: 5, z: 1, price: 10 }, T = [A, B, D];
+test('only tubes that meet in the street drawing cross', () => { assert.equal(cross(A, B), true); assert.equal(cross(B, D), false); assert.equal(cross(A, { ...B, at: 4 }), false); assert.equal(cross(A, { ...B, a: 3 }), false); assert.deepEqual(pairs(T), [[0, 1], [0, 2]]); });
+test('they touch only in the same layer', () => { assert.deepEqual(touches(T, [2, 2, 1]), [[0, 1]]); assert.deepEqual(touches(T, [3, 2, 1]), []); });
+test('a hot tube needs an empty layer', () => { const H = [{ ...A, hot: true }, B, D]; assert.equal(touches(H, [2, 2, 1]).length, 2); assert.equal(touches(H, [3, 2, 1]).length, 1); assert.equal(touches(H, [4, 2, 1]).length, 0); });
+test('price by step, 40 for a touch', () => { assert.equal(moving(T, [4, 2, 2]), 20); assert.equal(cost(T, start(T)), 40); assert.equal(coins(T, [3, 2, 1]), 115); });
+test('best agrees with trying everything', () => { for (const w of all.slice(0, 6).map(g => g[0]).flat()) { let m = 1e9; const n = w.tubes.length; for (let k = 0; k < w.deep ** n; k++) m = Math.min(m, cost(w.tubes, w.tubes.map((_, i) => Math.floor(k / w.deep ** i) % w.deep + 1))); assert.equal(w.top.cost, m); assert.equal(best(w.tubes, w.deep).cost, cost(w.tubes, w.top.z)); } });
+test('the best sign never touches, and every sign has work to do', () => { for (const g of all) for (const w of g.flat()) { assert.equal(touches(w.tubes, w.top.z).length, 0); assert.ok(w.top.cost >= 12 && w.top.cost <= 75); } });
+test('the cheaper one moves: fine in round 1, bad in round 2', () => { assert.ok(mean(0, w => cheaper(w.tubes, w.deep)) < 20); assert.ok(mean(1, w => cheaper(w.tubes, w.deep)) > 150); });
+test('forgetting the hot tube or doing nothing is dear', () => { assert.ok(mean(1, w => blind(w.tubes, w.deep)) > 120); for (const r of [0, 1]) assert.ok(mean(r, w => start(w.tubes)) > 150); });
+test('eight different signs, same code same walls, stars', () => { assert.equal(new Set(all[3].flat().map(w => w.name)).size, 8); assert.ok(SIGNS.every(n => n.length < 14)); assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(10), stars(100), stars(200)], [3, 2, 1]); });
