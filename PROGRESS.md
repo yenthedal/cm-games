@@ -77,7 +77,7 @@ Choices in this batch:
 - [x] 34 Lego Tower, as "Some Assembly Required" (flat-pack manual; "Lego" is a trade mark)
 - [x] 37 Near Miss, as "Nearly" (pulp mystery cover)
 - [x] 42 Build It Backwards (video tape)
-- [ ] 43 Wrong Version (sheet music)
+- [x] 43 Wrong Version (sheet music)
 - [ ] 44 Whisper Model, as "Pass It On" (telegram forms)
 - [ ] 46 Spot the Lag, as "Almost Ready" (rangoli in a courtyard)
 - [ ] 47 Secret Agendas (1960s spy film titles)

@@ -53,5 +53,6 @@ export const GAMES = [
   { id: 34, slug: 'some-assembly-required', name: 'Some Assembly Required', line: 'Three screws are left over. They always are.', mode: 'Solo or team', team: true, solo: true, topic: 'Technology', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 37, slug: 'nearly', name: 'Nearly', line: 'Nobody was hurt. Again.', mode: 'Team, or solo', team: true, solo: true, topic: 'Staying safe', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 42, slug: 'build-it-backwards', name: 'Build It Backwards', line: 'Be kind. Rewind the building.', mode: 'Solo or team', team: true, solo: true, topic: 'Time', minutes: 13, better: 'high', show: s => `${s} coins` },
+  { id: 43, slug: 'wrong-version', name: 'Wrong Version', line: 'Everybody plays perfectly. Not the same piece.', mode: 'Team, or solo', team: true, solo: true, topic: 'Technology', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

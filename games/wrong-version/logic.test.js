@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { NIGHTS, RIDE, TICKETS } from './data.js';
+import { OLD, FULL, know, fresh, truths, chance, learn, send, morning, pay, play, look, solve, HABITS, run, old, makeGame, stars } from './logic.js';
+const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), G = Array.from({ length: 12 }, (_, i) => makeGame(i + 1)), avg = (r, h) => G.reduce((s, g) => s + run(g[r], typeof h === 'function' && h.length === 1 ? h(g[r]) : h).lost, 0) / G.length;
+test('the chances add up to 1', () => { for (const [r, k] of [[0, fresh(0)], [0, know(0, [3, 0, OLD, 2])], [1, know(1, [1, 2, 3, 4])], [1, know(1, [2, 0, OLD, 4], 1, 5)]]) near(truths(r, k).reduce((s, x) => s + x[1], 0), 1); });
+test('round 1: every page on its own, 2 in 10 each night', () => { near(chance(0, fresh(0), 0), 0.2); near(chance(0, know(0, [2, 1, 1, 1]), 0), 0.36); assert.equal(truths(0, fresh(0)).length, 16); });
+test('round 2: all or none, 4 in 10', () => { const t = truths(1, fresh(1)); assert.equal(t.length, 2); near(t.find(x => x[0] === FULL)[1], 0.4); near(chance(1, know(1, [3, 1, 1, 1]), 0), 1 - 0.6 ** 3); });
+test('round 2: one wrong note, and all pages that are not newer are old', () => { const k = learn(1, know(1, [2, 1, 2, 3]), 1, 1); assert.deepEqual(k.a, [OLD, 1, OLD, OLD]); near(chance(1, k, 1), 0.4 / 0.64); });
+test('round 2: one right note clears all newer pages', () => { const k = learn(1, know(1, [2, 1, 3, 2]), 1, 0); assert.deepEqual(k.a, [0, 0, 3, 0]); near(chance(1, k, 2), 0.4); });
+test('round 1: a wrong note says nothing about others', () => assert.deepEqual(learn(0, know(0, [2, 1, 2, 3]), 1, 1).a, [OLD, 1, 2, 3]));
+test('a new page is right tonight and one night old tomorrow', () => { for (const r of [0, 1]) { const k = send(r, know(r, [OLD, OLD, OLD, OLD]), 1); assert.deepEqual(k.a, [0, OLD, OLD, OLD]); assert.deepEqual(morning(r, k).a, [1, OLD, OLD, OLD]); } });
+test('the last evening by hand', () => { const t = { ...G[0][0], plays: Array(NIGHTS).fill([10, 5, 0, 0]) }, n = NIGHTS - 1; near(play(t, n, know(0, [OLD, 2, 1, 1]), 0), 10 + 5 * 0.36); assert.equal(solve(t, n, know(0, [OLD, 2, 1, 1])).act, 1); near(solve(t, n, know(0, [OLD, 2, 1, 1])).v, RIDE + 1.8); assert.equal(pay(t, n, 3), 15); });
+test('average of the simulation agrees with the calculation', () => { const l = Array.from({ length: 150 }, (_, i) => makeGame(i + 100)[1]); near(l.reduce((s, t) => s + run(t, HABITS.best).coins, 0) / 150, l.reduce((s, t) => s + NIGHTS * TICKETS - solve(t, 0, fresh(1)).v, 0) / 150, 4); });
+test('habits lose, waiting for wrong notes most in round 2', () => { for (const r of [0, 1]) { near(avg(r, HABITS.best), 0); for (const h of ['none', 'all', 'after', 'check']) assert.ok(avg(r, HABITS[h]) > 5, h + r); } assert.ok(avg(1, HABITS.after) > avg(0, HABITS.after)); assert.ok(avg(1, old) > 1); });
+test('looking never costs less than nothing, same code same weeks, stars', () => { const t = G[0][0]; assert.ok(look(t, 0, fresh(0)) >= solve(t, 0, fresh(0)).v - 1e-9); assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(2), stars(10), stars(40)], [3, 2, 1]); });

@@ -1,29 +1,49 @@
-// Rules only, no screen code. Five musicians, two messengers. Pages change overnight. Exact best by looking back from the last evening.
+// Rules only, no screen code. Four musicians, pages that change overnight, and you only know what you saw or heard. Exact best by looking ahead.
 import { rng } from '../../shared/random.js';
-import { NIGHTS, BOYS, RIDE as R0, TICKETS, CHANGE as C0, STAMP as S0, PLAYS as P0, BAND } from './data.js';
-export const N = BAND.length, OK = 0, OLD = 1, PENCIL = 2, HAS = 3, SIZE = 4 ** N;
-// state of a musician: OK right page. OLD needs the new one. PENCIL right page, but a pencil page is waiting. HAS plays from the pencil page, wrong until it is stamped
-export const send = s => s === OLD ? OK : s === PENCIL ? HAS : s;
-export const wrong = s => s === OLD || s === HAS;
-export const pack = a => a.reduce((n, s, i) => n + s * 4 ** i, 0), unpack = n => Array.from({ length: N }, (_, i) => Math.floor(n / 4 ** i) % 4);
-export const next = round => round ? [[[OK, 1 - CHANGE], [PENCIL, CHANGE]], [[OLD, 1]], [[OLD, STAMP], [OK, 1 - STAMP]], [[OK, STAMP], [OLD, 1 - STAMP]]] : [[[OK, 1 - CHANGE], [OLD, CHANGE]], [[OLD, 1]], [[PENCIL, 1]], [[HAS, 1]]];
-export const PICKS = (() => { const l = [[]]; for (let i = 0; i < N; i++) l.push([i]); for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) l.push([i, j]); return l; })();
-// tour: { round, plays [night][musician] = loudness or 0, start, rolls [night][musician] }
-export const false_ = (t, n, a) => a.reduce((s, x, i) => s + (wrong(x) ? t.plays[n][i] : 0), 0);
-export const after = (a, pick) => a.map((s, i) => pick.includes(i) ? send(s) : s);
-export const cost = (t, n, a, pick) => pick.length * RIDE + false_(t, n, after(a, pick));
-const memo = new WeakMap();
-function over(round, V) { const T = next(round); let W = V; for (let i = 0; i < N; i++) { const k = 4 ** i, X = new Float64Array(SIZE); for (let s = 0; s < SIZE; s++) { const d = Math.floor(s / k) % 4; let v = 0; for (const [to, p] of T[d]) v += p * W[s + (to - d) * k]; X[s] = v; } W = X; } return W; }
-const STATES = Array.from({ length: SIZE }, (_, s) => unpack(s));
-// E[n][state after the evening n was played] = average cost still to come
-export function table(t) { if (memo.has(t)) return memo.get(t); const E = Array(NIGHTS); let V = new Float64Array(SIZE); for (let n = NIGHTS - 1; n >= 0; n--) { E[n] = n === NIGHTS - 1 ? new Float64Array(SIZE) : over(t.round, V); if (!n) break; const X = new Float64Array(SIZE); for (let s = 0; s < SIZE; s++) { let b = 1e9; for (const p of PICKS) { const v = value(t, E, n, STATES[s], p); if (v < b) b = v; } X[s] = b; } V = X; } memo.set(t, E); return E; }
-const value = (t, E, n, a, pick) => { let c = pick.length * RIDE, k = 0, m = 1; for (let i = 0; i < N; i++, m *= 4) { const s = pick.includes(i) ? send(a[i]) : a[i]; if (s & 1) c += t.plays[n][i]; k += s * m; } return c + E[n][k]; };
-export const worth = (t, n, a, pick) => value(t, table(t), n, a, pick);
-export const best = (t, n, a) => { let b = 1e9, w = []; for (const p of PICKS) { const v = worth(t, n, a, p); if (v < b - 1e-9) { b = v; w = p; } } return w; };
-export const loss = (t, n, a, pick) => worth(t, n, a, pick) - worth(t, n, a, best(t, n, a));
-export const night = (t, n, a) => a.map((s, i) => { let r = t.rolls[n][i]; for (const [to, p] of next(t.round)[s]) { if (r < p) return to; r -= p; } return s; });
-const loud = (t, n, a, ok) => a.map((s, i) => i).filter(i => ok(a[i], i)).sort((x, y) => t.plays[n][y] - t.plays[n][x]).slice(0, BOYS);
-export const HABITS = { gain: (t, n, a) => loud(t, n, a, (s, i) => s === OLD && t.plays[n][i] > RIDE), none: () => [], tonight: (t, n, a) => loud(t, n, a, (s, i) => s === OLD && t.plays[n][i] > 0), newest: (t, n, a) => loud(t, n, a, s => s === OLD || s === PENCIL), stamped: (t, n, a) => loud(t, n, a, s => s === OLD) };
-export function run(t, who) { let a = t.start, lost = 0, coins = 0; for (let n = 0; n < NIGHTS; n++) { const p = who(t, n, a); lost += loss(t, n, a, p); coins += TICKETS - cost(t, n, a, p); a = night(t, n, after(a, p)); } return { lost, coins }; }
-export const makeGame = seed => { const r = rng(seed * 5503 + 43); return [0, 1].map(round => { for (;;) { const t = { round, plays: Array.from({ length: NIGHTS }, () => Array.from({ length: N }, () => r.next() < PLAYS ? r.int(2, 7) : 0)), start: Array.from({ length: N }, (_, i) => OK), rolls: Array.from({ length: NIGHTS }, () => Array.from({ length: N }, () => r.next())) }; const o = r.shuffle([0, 1, 2, 3, 4]); t.start = t.start.map((_, i) => o[i] < 3 ? OLD : round && o[i] === 3 ? PENCIL : OK); if (t.plays.every(x => x.filter(Boolean).length > 1 && x.filter(Boolean).length < 5) && t.plays[0].every((x, i) => x || o[i] !== 0)) return t; } }); };
-export const stars = lost => lost <= 5 ? 3 : lost <= 14 ? 2 : 1;
+import { NIGHTS, RIDE, CHECK, TICKETS, CHANGE, PLAYS, BAND } from './data.js';
+export const N = BAND.length, OLD = 99, FULL = (1 << N) - 1;
+// What you know: { a: [nights since the page was surely right, or OLD], free, sure }
+// Round 1: each page changes on its own. Round 2: one change for all. free = no change in the last free nights, sure = there was one in the last sure nights (OLD = unknown)
+const q = round => 1 - CHANGE[round];
+export const know = (round, a, free = 0, sure = OLD) => round ? { a: a.map(x => x === OLD || x >= sure ? OLD : x <= free ? 0 : x), free, sure } : { a, free: 0, sure: OLD };
+export const fresh = round => know(round, Array(N).fill(1));
+// All possible truths: [bits of old pages, chance]
+export function truths(round, k) {
+  const r = q(round); if (!round) { let l = [[0, 1]]; k.a.forEach((x, i) => { const p = x === OLD ? 1 : 1 - r ** x; l = l.flatMap(([m, v]) => p === 0 ? [[m, v]] : p === 1 ? [[m | 1 << i, v]] : [[m, v * (1 - p)], [m | 1 << i, v * p]]); }); return l; }
+  const must = k.a.reduce((m, x, i) => x === OLD ? m | 1 << i : m, 0), ages = [...new Set(k.a.filter(x => x && x !== OLD))].sort((x, y) => x - y), l = []; let from = k.free; const top = k.sure === OLD ? 0 : r ** (k.sure - k.free); // the last change happened from+1 .. x nights ago
+  for (const x of ages) { const p = r ** (from - k.free) - r ** (x - k.free); l.push([must | k.a.reduce((m, y, i) => y !== OLD && y >= x ? m | 1 << i : m, 0), p / (1 - top), from, x]); from = x; } l.push([must, (r ** (from - k.free) - top) / (1 - top), from, k.sure]); return l.filter(t => t[1] > 1e-12);
+}
+export const chance = (round, k, i) => truths(round, k).reduce((s, [m, p]) => s + (m >> i & 1 ? p : 0), 0);
+// You see or hear the pages in the bits see; old = what is really old
+export function learn(round, k, see, old) { if (!round) return know(0, k.a.map((x, i) => see >> i & 1 ? old >> i & 1 ? OLD : 0 : x)); let { free, sure } = k; k.a.forEach((x, i) => { if (!(see >> i & 1) || x === OLD || x === 0) return; if (old >> i & 1) sure = Math.min(sure, x); else free = Math.max(free, x); }); return know(1, k.a, free, sure); }
+export const send = (round, k, pick) => ({ ...k, a: k.a.map((x, i) => pick >> i & 1 ? 0 : x) });
+export const dawn = (round, k) => round ? { a: k.a.map(x => x === OLD ? OLD : x ? x + 1 : 1), free: 0, sure: k.sure === OLD ? OLD : k.sure + 1, was: k.free } : { a: k.a.map(x => x === OLD ? OLD : x + 1), free: 0, sure: OLD };
+export const bits = l => l.reduce((m, x, i) => x ? m | 1 << i : m, 0), pay = (t, n, old) => t.plays[n].reduce((s, x, i) => s + (old >> i & 1 ? x : 0), 0), count = m => { let c = 0; for (; m; m &= m - 1) c++; return c; };
+// group the truths by what can be seen
+const groups = (round, k, see) => { const g = new Map(); for (const [m, p] of truths(round, k)) { const s = m & see, x = g.get(s); if (x) x.p += p; else g.set(s, { p, old: m }); } return [...g.values()]; };
+const memo = new WeakMap(), key = (n, k) => n + '|' + k.a.join() + '|' + k.free + '|' + (k.a.some(x => x && x !== OLD) ? k.sure : OLD);
+export function clean(round, k) { if (!round) return k; const live = k.a.some(x => x && x !== OLD); return live ? know(1, k.a, k.free, k.sure) : { a: k.a, free: 0, sure: OLD }; }
+const later = (t, n, k) => n === NIGHTS - 1 ? 0 : solve(t, n + 1, morning(t.round, k)).v;
+// Round 2: pages that are right stay on one common clock overnight
+export function morning(round, k) { if (!round) return dawn(0, k); const c = clean(1, k); return { a: c.a.map(x => x === OLD ? OLD : x === 0 ? 1 : x - c.free + 1), free: 0, sure: c.sure === OLD ? OLD : c.sure - c.free + 1 }; }
+// average cost of sending pick now, playing, and going on well
+export function play(t, n, k, pick) { const s = send(t.round, k, pick), see = bits(t.plays[n]); let v = count(pick) * RIDE; for (const g of groups(t.round, s, see)) v += g.p * (pay(t, n, g.old & see) + later(t, n, learn(t.round, s, see, g.old))); return v; }
+export function look(t, n, k) { let v = CHECK; for (const g of groups(t.round, k, FULL)) v += g.p * solve(t, n, clean(t.round, learn(t.round, k, FULL, g.old)), true).v; return v; }
+export function solve(t, n, k, looked = false) {
+  let m = memo.get(t); if (!m) memo.set(t, m = new Map()); const id = (looked ? 'L' : '') + key(n, k), h = m.get(id); if (h) return h; let v = 1e9, act = 0; const may = bits(k.a.map(x => x !== 0));
+  for (let p = 0; p <= FULL; p++) if ((p & ~may) === 0) { const x = play(t, n, k, p); if (x < v - 1e-9) { v = x; act = p; } } if (!looked && k.a.some(x => x && x !== OLD)) { const x = look(t, n, k); if (x < v - 1e-9) { v = x; act = -1; } } const r = { v, act }; m.set(id, r); return r;
+}
+export const night = (t, n, old) => { const r = t.rolls[n]; return t.round ? (r[0] < CHANGE[1] ? FULL : old) : old | bits(r.map(x => x < CHANGE[0])); };
+const uncertain = k => k.a.some(x => x && x !== OLD), aged = (k, d) => bits(k.a.map(x => x >= d));
+export const HABITS = {
+  best: (t, n, k, l) => solve(t, n, k, l).act, none: () => 0, all: (t, n, k) => bits(t.plays[n]) & bits(k.a), after: (t, n, k) => bits(k.a.map(x => x === OLD)), check: (t, n, k, l) => !l && uncertain(k) ? -1 : bits(k.a.map((x, i) => x === OLD && t.plays[n][i] > RIDE)),
+  two: (t, n, k) => aged(k, 2) & bits(t.plays[n]), loud: (t, n, k) => bits(k.a.map((x, i) => chance(t.round, k, i) * t.plays[n][i] > RIDE)),
+};
+export function run(t, who) {
+  let k = fresh(t.round), old = t.first, lost = 0, coins = 0, looks = 0, sent = 0, own = Array(N).fill(1);
+  for (let n = 0; n < NIGHTS; n++) { let c = 0, a = who(t, n, k, false, own); if (a < 0) { looks++; lost += look(t, n, k) - solve(t, n, k).v; k = clean(t.round, learn(t.round, k, FULL, old)); own = own.map((_, i) => old >> i & 1 ? OLD : 0); c += CHECK; a = who(t, n, k, true, own); if (a < 0) a = 0; lost += play(t, n, k, a) - solve(t, n, k, true).v; } else lost += play(t, n, k, a) - solve(t, n, k).v; sent += count(a); k = send(t.round, k, a); old &= ~a; own = own.map((x, i) => a >> i & 1 ? 0 : x); c += count(a) * RIDE + pay(t, n, old); const see = bits(t.plays[n]); k = morning(t.round, learn(t.round, k, see, old)); own = own.map((x, i) => (see >> i & 1 ? old >> i & 1 ? OLD : 0 : x)).map(x => x === OLD ? OLD : x + 1); coins += TICKETS - c; old = night(t, n, old); } return { lost, coins, looks, sent };
+}
+// round 1 habit in round 2: every musician on his own
+export const old = t => { const u = { ...t, round: 0 }; return (_, n, k, l, own) => solve(u, n, { a: own, free: 0, sure: OLD }, l).act; };
+export const makeGame = seed => { const r = rng(seed * 5503 + 43); return [0, 1].map(round => { for (;;) { const t = { round, plays: Array.from({ length: NIGHTS }, () => Array.from({ length: N }, () => r.next() < PLAYS ? r.int(3, 12) : 0)), rolls: Array.from({ length: NIGHTS }, () => Array.from({ length: N }, () => r.next())), first: 0 }; t.first = night(t, 0, 0); t.rolls[0] = Array.from({ length: N }, () => r.next()); if (t.plays.every(x => x.some(Boolean) && !x.every(Boolean))) return t; } }); };
+export const stars = lost => lost <= 4 ? 3 : lost <= 12 ? 2 : 1;
