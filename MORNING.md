@@ -1,20 +1,23 @@
 # Good morning
 
-43 games are built and pushed to the `overnight` branch: 8, then 15, then 10, then 10 more. Every one is a **draft: not tested with players**.
+59 of 60 games are built and pushed to the `overnight` branch. Every one is a **draft: not tested with players**.
 
 **Run it:** in the repo folder, run `python -m http.server`, then open `http://localhost:8000`. Rule tests: `node --test`.
 
-**Newest 10** (hidden concept):
+**Newest 16** (hidden concept):
 
 | Game | Concept | Game | Concept |
 |---|---|---|---|
-| 8 Monsoon Race | seasonal planning | 40 Grandma Says No | work permits, jobs that clash |
-| 9 Guess the Price | early cost estimating | 41 Elbow Room | 3D clash coordination |
-| 19 Three Wishes | contract wording | 50 Cheap Today | life-cycle cost |
-| 33 Promise Keeper | weekly planning, promises kept | 54 How Sure Are You? | quality levels of evidence |
-| 36 Stop the Fall | hierarchy of controls | 58 Thread the Pipe | utility conflicts, clearance |
+| 13 Rent an Elephant | buy or rent machines | 37 Nearly | root cause analysis |
+| 18 Not My Fault | delay claims, evidence | 42 Build It Backwards | 4D sequencing |
+| 20 Pick Your Partner | contractor selection | 43 Wrong Version | common data environment |
+| 21 Just One More Thing | scope creep, variations | 44 Pass It On | information loss |
+| 23 Here Be Monsters | risk response | 46 Almost Ready | progress monitoring |
+| 25 Rainy Day Jar | contingency | 47 Secret Agendas | stakeholders |
+| 32 Ant Traffic | pull, work in progress | 48 Crew Chemistry | teams, productivity |
+| 34 Some Assembly Required | prefabrication | 55 Old Map, New City | reliability of records |
 
-The other 33 are ticked in PROGRESS.md, and each game's NOTES.md names its concept. I chose the last 35 myself. **Game 60 waits for you**: it needs your own framework of 8 events and 5 tiers.
+The others are ticked in PROGRESS.md, and each game's NOTES.md names its concept. **Game 60 waits for you**: it needs your own framework of 8 events and 5 tiers.
 
 ## What was checked
 A script played every game to the end in Chromium at phone, laptop and projector size, with no page errors. Rules and best paths have tests.
@@ -27,6 +30,6 @@ A script played every game to the end in Chromium at phone, laptop and projector
 - Colour Code and Grandma Says No need quick answers. A script is no proof that people can keep up.
 
 ## Check first
-1. Play Ghost Lines, Tool Shop, Colour Code and How Sure Are You? yourself: you can judge the survey details better than I can. Colour Code uses the American (APWA) colours.
+1. Play Ghost Lines, Tool Shop, Colour Code, How Sure Are You? and Old Map, New City yourself: you can judge the survey details better than I can.
 2. Check the site stories and concept sentences in the reveals. I wrote them without a source.
 3. Read "Choices" in PROGRESS.md. If you are happy, merge `overnight`. I did not open a pull request.

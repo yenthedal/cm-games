@@ -88,7 +88,7 @@ Choices in this batch:
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-43 games (8 + 15 + 10 + 10) are built as drafts. Building the fifth batch, one game at a time.
+59 games are built as drafts. Only 60 City Memory is open: it needs the owner's framework (8 events, 5 tiers). Next: fix what play-testing finds.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 
@@ -117,3 +117,6 @@ None yet.
 - Hub: the pavement now runs under all shops, and the three "underground" topics were merged into one.
 - Third batch: Tool Shop always needs its famous cart on the first page and never on the first two rainy pages, so every game code has the same twist.
 - Colour Code uses the widely used American (APWA) colours and says in the reveal that local codes can differ. Its play script moves the clock by hand.
+- Later batches, renamed because the old name gave the concept away: Clash Hunt (Elbow Room), Build to Last (Cheap Today), Rent or Own (Rent an Elephant), Claim Court (Not My Fault), Risk Auction (Here Be Monsters), Pull or Push (Ant Traffic), Lego Tower (Some Assembly Required, also a brand name), Near Miss (Nearly), Whisper Model (Pass It On), Spot the Lag (Almost Ready).
+- Games marked "T" in GAMES.md can also be played alone. The game plays the missing people.
+- Crew Chemistry and Old Map, New City judge a choice by what it earns on average, so luck does not cost stars.
