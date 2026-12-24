@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { TAPES_NAMES } from './data.js';
+import { tapeOf, free, blockers, cost, legal, rest, best, loss, HABITS, makeGame, stars } from './logic.js';
+const G = Array.from({ length: 20 }, (_, i) => makeGame(i + 1)), avg = (r, f) => G.reduce((a, g) => a + g[r].reduce((s, t) => s + loss(t, f(t)), 0), 0) / G.length, P = (x, y, crew, w = 1, hang = false) => ({ x, y, w, crew, hang });
+test('what stands on top goes first', () => { const t = tapeOf(0, 'a', [P(0, 0, 0), P(0, 1, 1), P(1, 0, 2)]); assert.ok(!free(t, 0, 0) && free(t, 0, 1) && free(t, 0, 2)); assert.deepEqual(blockers(t, 0, 0), [1]); assert.ok(free(t, 2, 0)); });
+test('a wide part stands on both', () => { const t = tapeOf(0, 'a', [P(0, 0, 0), P(1, 0, 0), P(0, 1, 1, 2)]); assert.ok(!free(t, 0, 0) && !free(t, 0, 1)); });
+test('what hangs goes before what it hangs from', () => { const t = tapeOf(0, 'a', [P(0, 0, 0), P(0, 1, 1, 2), P(1, 0, 3, 1, true)]); assert.ok(!free(t, 0, 1) && free(t, 0, 2)); assert.ok(free(t, 4, 1)); });
+test('4 for each change, also the first', () => { const t = tapeOf(0, 'a', [P(0, 0, 1), P(1, 0, 2), P(2, 0, 1)]); assert.equal(cost(t, [0, 1, 2]), 12); assert.equal(cost(t, [0, 2, 1]), 8); assert.equal(rest(t).v, 8); });
+test('round 2: rent from the first to the last crane part', () => { const l = [P(0, 0, 0), P(1, 0, 1), P(2, 0, 0)], t = tapeOf(1, 'a', l); assert.equal(cost(t, [0, 1, 2]), 12 + 6); assert.equal(cost(t, [0, 2, 1]), 8 + 4); assert.equal(cost(tapeOf(0, 'a', l), [0, 1, 2]), 12); });
+test('no legal order is cheaper than the best (random orders)', () => { let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647; for (const t of G.slice(0, 4).flat(2)) { assert.ok(legal(t, best(t))); assert.equal(cost(t, best(t)), rest(t).v); for (let n = 0; n < 60; n++) { const o = []; let g = 0; while (o.length < t.parts.length) { const f = t.parts.map((_, i) => i).filter(i => free(t, g, i)), i = f[Math.floor(rnd() * f.length)]; o.push(i); g |= 1 << i; } assert.ok(cost(t, o) >= rest(t).v); } } });
+test('habits lose', () => { for (const r of [0, 1]) for (const h of ['top', 'left', 'greedy']) assert.ok(avg(r, HABITS[h]) > 15, h); assert.equal(avg(0, HABITS.old), 0); assert.ok(avg(1, HABITS.old) > 15); });
+test('every tape can be rewound and has all four crews', () => { for (const t of G.flat(2)) { assert.ok(legal(t, HABITS.left(t))); assert.equal(new Set(t.parts.map(p => p.crew)).size, 4); assert.ok(t.parts.length >= 12 && t.parts.length <= 14); } });
+test('no two parts in one place', () => { for (const t of G.flat(2)) { const s = t.parts.flatMap(p => Array.from({ length: p.w }, (_, j) => `${p.x + j},${p.y}`)); assert.equal(new Set(s).size, s.length); } });
+test('eight different names, same code same tapes, stars', () => { assert.ok(TAPES_NAMES.every(n => n.length < 26)); for (const g of G) assert.equal(new Set(g.flat().map(t => t.name)).size, 8); assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(4), stars(20), stars(60)], [3, 2, 1]); });

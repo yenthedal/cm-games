@@ -59,5 +59,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Ant Traffic | Chelsea Market (Crystal Kluge), Andika (SIL International) |
 | Some Assembly Required | Sen (Kosal Sen), Archivo Narrow (Omnibus-Type) |
 | Nearly | Bevan (Vernon Adams), Courier Prime (Alan Dague-Greene) |
+| Build It Backwards | VT323 (Peter Hull), Covered By Your Grace (Kimberly Geswein) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

@@ -76,7 +76,7 @@ Choices in this batch:
 - [x] 32 Pull or Push, as "Ant Traffic" (ant nest in terracotta soil)
 - [x] 34 Lego Tower, as "Some Assembly Required" (flat-pack manual; "Lego" is a trade mark)
 - [x] 37 Near Miss, as "Nearly" (pulp mystery cover)
-- [ ] 42 Build It Backwards (video tape)
+- [x] 42 Build It Backwards (video tape)
 - [ ] 43 Wrong Version (sheet music)
 - [ ] 44 Whisper Model, as "Pass It On" (telegram forms)
 - [ ] 46 Spot the Lag, as "Almost Ready" (rangoli in a courtyard)

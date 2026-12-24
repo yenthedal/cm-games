@@ -1,0 +1,6 @@
+// Numbers and words. Change these to rebalance the game.
+export const GAME_ID = 42, TAPES = 4, TIME = [66, 72], CHANGE = 4, RENT = 2, COLS = 4, ROWS = 5; // tapes in a round, seconds, price of a new crew, rent of the crane for each step
+export const CREWS = [['crane', 'the crane'], ['trowel', 'the masons'], ['brush', 'the painters'], ['glass', 'the glass people']];
+export const TAPES_NAMES = ['Uncle’s House, Part 2', 'Cinema Paradise', 'The Post Office', 'Bank (Do Not Erase)', 'Wedding Hall 1987', 'Hotel Sea View', 'School. And Cricket', 'Bus Stand, Uncut', 'Lighthouse for Beginners', 'The Tea Tower'];
+export const SAY = { ask: 'The building is finished. What came last?', ask2: 'New: a rented crane. 2 for each step from its first part to its last.', held: 'Something still stands on it.', hang: 'Something still hangs from it.', change: 'New crew: {c}. −4.', auto: 'Time is up. The tape rewinds by itself, badly.', idle: 'You did not touch it. The tape shows a cricket match.', best: 'Clean tape. {p} − {c} = {v}.', more: '{p} − {c} = {v}. It could cost {b}.' };
+export const ENDS = { 3: ['Now available on tape', 'Please rewind before returning.'], 2: ['A little noise in the picture', 'Hit the machine on the side.'], 1: ['The tape is eaten', 'A pencil will help. Try again.'] };
