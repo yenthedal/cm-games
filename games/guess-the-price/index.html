@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guess the Price</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%230c2522' d='M0 0h20v20H0z'/><path fill='%23b8261c' d='M2 6h16v8H2z'/><path stroke='%23ffd766' stroke-width='2' stroke-linecap='round' stroke-dasharray='0 3.200' d='M3 5h15M3 15h15'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Guess the Price</h1>
+      <p class="story">Everybody at the fair knows the price. They only disagree about the number.</p>
+      <ol class="rules"><li>The red signs show what <b>other things of the same kind</b> cost, and how long ago.</li><li>Drag the net to today’s price. A <b>tight</b> net pays 100, a <b>wide</b> net only 50. Outside the net you get nothing.</li><li>All prices go up by <b>5 in every 100 each year</b>.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Enter the fair</button></form>
+      <p class="small">One device. In a team, everyone says a number first, then agree. Same game code, same prices. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div class="money">Stall<b id="count">1/5</b></div><div class="money">Coins<b id="cash">0</b></div><b id="time">0:48</b></header>
+    <div class="stall"><svg id="pic" viewBox="-68 -74 136 142" aria-hidden="true"></svg><div id="what"></div></div>
+    <svg id="line" viewBox="0 0 360 194" role="slider" tabindex="0" aria-label="Your price" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></svg>
+    <div id="nets" role="group" aria-label="How wide is the net?"></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="nudge" id="less" aria-label="A little less">−</button><button type="button" class="go" id="go">Throw the net</button><button type="button" class="nudge" id="more" aria-label="A little more">+</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Twice the size, not twice the price</h2><p id="byline"></p>
+    <div class="duo"><div><svg id="chart" viewBox="0 0 360 206" role="img" aria-label="Price against size"></svg><p id="cap"></p></div><table id="list"></table></div>
+    <div class="slab"><h3>You were making early estimates</h3><p><b>Conceptual estimating</b>: a price before there is a drawing. You take finished projects, <b>adjust for size</b>, <b>bring old prices to today</b>, and only then guess.</p><p>Big things cost more, but less for each metre: one gate, one crew and one engineer serve them all. A common rule of thumb is size to the power 0.6 or 0.7. And an honest early estimate is <b>a range, not a number</b>. The less you know, the wider it must be.</p></div>
+    <div class="pair"><div><h3>Why the price of one metre was wrong</h3><p>The small wheel has an expensive metre, because its motor and its ticket box are in there too. Multiply that metre by sixty and you buy sixty ticket boxes. In the second round the old signs hid something as well: eight years of rising prices.</p></div><div><h3>On a real site</h3><p>A town wants a hospital with 300 beds. Somebody finds the price of one with 60 beds, built nine years ago, and multiplies by five. The two mistakes point in different directions, so the number even looks reasonable. It goes into the newspaper without a range. Now it is a promise.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which sign did you trust most, and why?</li><li>When did you choose the wide net, and was it a good idea?</li><li>What would you tell a client who wants one exact number in the first week?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

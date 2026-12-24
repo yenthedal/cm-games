@@ -76,6 +76,7 @@ Photos must not show recognisable faces, company names or confidential sites wit
 | 52 | Tool Shop | A page from an old mail-order catalogue | Black engravings with hatched shadows on cream paper, double rules, fat display letters, one red ink | Stamps land on each job, the page turns, coins ring. A brass till, a rubber stamp and a barrel organ |
 | 56 | Colour Code | A street from above | Dark asphalt, worn road paint, five very bright spray colours with signs, stencil capitals | Paint follows the finger, a digger jumps in and bites, rain washes marks away. Rattling cans, diesel and a clay-pot beat |
 | 8 | Monsoon Race | A red mud wall, painted in white | Rice-paste white on red earth: circles, triangles and thin lines, after Warli wall painting. Quirky brush letters | Figures hop and dance in a spiral, rain falls in short strokes, open walls melt. A gourd pipe, a big drum and frogs |
+| 9 | Guess the Price | A fair at night | Red painted boards edged with warm bulbs, painted animals and rides, dark green sky. Fat signboard letters with bulbs in them | The net shakes, a star falls on the real price, balloons rise. A steam organ, a bell and a crank |
 
 For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
 

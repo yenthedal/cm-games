@@ -34,5 +34,6 @@ export const GAMES = [
   { id: 52, slug: 'tool-shop', name: 'Tool Shop', line: 'Sees EVERYTHING underground! *', mode: 'Solo or team', team: true, solo: true, topic: 'Underground', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 56, slug: 'colour-code', name: 'Colour Code', line: 'Five cans, one digger, no patience.', mode: 'Solo or team', team: true, solo: true, topic: 'Underground', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 8, slug: 'monsoon-race', name: 'Monsoon Race', line: 'Three mud houses. One big cloud.', mode: 'Solo or team', team: true, solo: true, topic: 'Time', minutes: 13, better: 'high', show: s => `${s} coins` },
+  { id: 9, slug: 'guess-the-price', name: 'Guess the Price', line: 'What does a 60 m giant wheel cost? Quick!', mode: 'Team, or solo', team: true, solo: true, topic: 'Money', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

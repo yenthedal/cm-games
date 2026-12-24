@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { KINDS } from './data.js';
+import { fair, worth, caught, best, lost, careful, metre, copy, between, makeGame, stars } from './logic.js';
+const all = Array.from({ length: 60 }, (_, i) => makeGame(i + 1)), mean = (r, f) => all.reduce((a, g) => a + g[r].reduce((b, t) => { const c = f(t); return b + lost(t, c.guess, c.net); }, 0), 0) / all.length, T = { mid: 200, mood: 1, price: 210 };
+test('twice the size costs clearly less than twice the price', () => { for (const k of KINDS) { const q = fair(k, k.a * 2) / fair(k, k.a); assert.ok(q > 1.4 && q < 1.7); } });
+test('an old price is lower than today', () => assert.ok(Math.abs(fair(KINDS[0], 20, 1) * 1.05 - fair(KINDS[0], 20)) < 1e-9));
+test('the net: inside pays, outside does not', () => { assert.equal(caught(T, 200, 0), true); assert.equal(caught(T, 190, 0), false); assert.equal(caught(T, 190, 1), true); assert.equal(caught(T, 300, 2), true); assert.equal(caught(T, 301, 2), false); });
+test('the right net depends on how wild the sellers are', () => assert.deepEqual([0, 1, 2].map(mood => best({ mid: 200, mood }).net), [0, 1, 2]));
+test('a guess far away earns nothing, the middle earns most', () => { assert.ok(worth(T, 400, 1) < 1); assert.ok(worth(T, 200, 1) > worth(T, 220, 1)); assert.equal(lost(T, 200, null), best(T).v); });
+test('a careful reader loses little in both rounds', () => { assert.ok(mean(0, careful) < 40 && mean(1, careful) < 40); });
+test('metre price and copying lose most of the coins', () => { for (const r of [0, 1]) for (const f of [metre, copy]) assert.ok(mean(r, f) > 250); });
+test('a straight line works in round 1 only', () => { assert.ok(mean(0, between) < 110); assert.ok(mean(1, between) > 180); });
+test('round 2: older sales, and a thing bigger than all of them', () => { for (const g of all) { for (const t of g[1]) { assert.ok(t.sales.every(s => s.size < t.size && s.age >= 2)); } for (const t of g[0]) assert.ok(t.sales.some(s => s.size > t.size) && t.sales.every(s => s.age <= 1)); } });
+test('ten different things, same code same prices', () => { assert.equal(new Set(all[4].flat().map(t => t.kind)).size, 10); assert.deepEqual(makeGame(5), makeGame(5)); });
+test('stars', () => assert.deepEqual([stars(100), stars(200), stars(300)], [3, 2, 1]));

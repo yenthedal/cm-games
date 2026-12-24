@@ -1,0 +1,27 @@
+// Numbers and words. Change these to rebalance the game.
+export const GAME_ID = 19, PAPERS = 3, TIME = [85, 78], WORTH = 220, INK = 10, MARKS = 3; // papers in a round, seconds, coins of a wish without trouble, price of a crossed line, how many lines can be crossed
+// One line that costs you (trap), and its harmless twin (safe). real: what builders call it
+export const TRAPS = [
+  { id: 'late', trap: 'If you pay late, you owe one goat a day, without end.', safe: 'If you pay late, you owe one goat a day, five at most.', cost: 80, event: 'You paid two days late. Goats fill the street.', real: 'a fine without a limit', heal: 'All fines together stay below one goat.' },
+  { id: 'ready', trap: 'The wish is ready when the genie feels that it is ready.', safe: 'The wish is ready when it passes the test on page two.', cost: 70, event: 'He does not feel it yet. He feels hungry.', real: 'a standard nobody can measure', heal: 'If you disagree about “ready”, the judge decides, for free.' },
+  { id: 'change', trap: 'The genie may change the wish at any time. The price stays.', safe: 'The wish may change only if both sign a new price.', cost: 60, event: 'The wish became smaller. The price did not.', real: 'changes without a new price' },
+  { id: 'ground', trap: 'Whatever sleeps under your house is yours to wake and feed.', safe: 'If something sleeps under your house, the genie moves it.', cost: 90, event: 'It was a dragon. It likes lamb.', real: 'unknown ground, all yours', heal: 'The genie takes away everything that was there before you.' },
+  { id: 'notice', trap: 'Complaints count only before sunrise on the same day.', safe: 'Complaints count for thirty days, in any handwriting.', cost: 50, event: 'You complained after breakfast. One egg too late.', real: 'a notice time that is too short' },
+  { id: 'king', trap: 'You get your coins back when the king has paid the genie.', safe: 'You get your coins back in ten days, king or no king.', cost: 50, event: 'The king pays nobody. That is why he is rich.', real: 'paid only when somebody else pays' },
+  { id: 'stop', trap: 'The genie may stop at any time and keep the coins.', safe: 'If the genie stops, he gives back the coins.', cost: 70, event: 'He stopped on Tuesday. The coins stayed with him.', real: 'one side can stop and keep the money', heal: 'Coins for unfinished magic go back to you.' },
+  { id: 'blame', trap: 'If the genie breaks something, you broke it.', safe: 'Whoever breaks something repairs it.', cost: 60, event: 'He sneezed. You broke a palace.', real: 'paying for the other side’s mistakes' },
+];
+// Lines that shout, and do nothing
+export const NOISE = ['The genie arrives with THUNDER, red smoke and bad singing!', 'Who breaks this paper will sneeze for a HUNDRED years!', 'NEVER, EVER ask the genie how old he is!', 'The genie demands ONE THOUSAND respectful nods!', 'WARNING! The lamp is hot, old and easily offended!', 'The genie swears by nine mountains and one ANGRY aunt!'];
+// Lines that help you. Crossing one costs its gift
+export const GIFTS = [
+  { text: 'If the wish comes late, the genie pays you 50 coins.', cost: 50, event: 'The wish came late, and you had crossed out your 50 coins.', real: 'your own right to damages' }, { text: 'The genie repairs the wish for one full year.', cost: 60, event: 'It broke in week two. You had crossed out the repair.', real: 'your own guarantee' }, { text: 'You may look at the wish before you pay.', cost: 40, event: 'You paid first. It was the wrong size.', real: 'your own right to inspect' },
+];
+// Two lines that are harmless alone and expensive together
+export const PAIRS = [
+  { a: '“Wish” in this paper means a picture of the wish.', b: 'The genie brings the wish, and nothing else.', cost: 100, event: 'It is a very nice picture.', real: 'a definition that changes another line' }, { a: '“You” means you, your cousins and their goats.', b: 'You all sit in the front row, one coin for each head.', cost: 70, event: 'Seventy heads. Some of them have horns.', real: 'a definition that changes another line' },
+  { a: 'The writing on the back belongs to this paper too.', b: 'On the back: a list of the genie’s old debts.', cost: 90, event: 'His debts are yours now. He has been old for a long time.', real: 'documents joined by one small sentence' }, { a: 'One blink means: you accept.', b: 'What you accept, you keep and pay twice.', cost: 80, event: 'You blinked.', real: 'silence that counts as agreement' }, { a: 'If two lines disagree, the last line wins.', b: 'Last line: all promises above are jokes.', cost: 90, event: 'Very funny, says the judge.', real: 'which document wins' },
+];
+export const WISHES = [['A flying carpet', 'carpet'], ['A palace by the lake', 'palace'], ['An endless pot of rice', 'pot'], ['A camel that tells jokes', 'camel'], ['A garden in the desert', 'tree'], ['A moon for the bedroom', 'moon']];
+export const SAY = { ask: 'Tap a line to cross it out. Up to three.', ask2: 'Read it to the end. Lines can talk to each other now.', full: 'The genie allows only three crossed lines.', left: 'Crossed: {n} of 3. Each costs 10 coins.', sign: 'You signed. Now it happens.', idle: 'You signed nothing, so you get nothing.', end: 'The wish brought you {c} coins.' };
+export const ENDS = { 3: ['The genie takes off his hat', 'Nobody has read his papers so well in 900 years.'], 2: ['The genie is polite now', 'But he kept some of your coins.'], 1: ['The genie bought a new lamp', 'With your coins. Try again.'] };
