@@ -1,6 +1,6 @@
 // Numbers and words. Change these to rebalance the game.
-export const GAME_ID = 16, BOATS = 3, WEEKS = 8, TIME = [30, 24]; // boats, weeks in each round, seconds for each week
-export const PLAN = [10, 10, 10, 10, 10, 10, 10, 10]; // stretch of river that every boat should cover each week
+export const GAME_ID = 16, BOATS = 3, WEEKS = 8, TIME = [30, 24]; // boats, repairs in each round (the boats sail one week before the first repair), seconds for each week
+export const PLAN = 10; // stretches of river that every boat should cover each week, with one sack of coal for each stretch
 export const SLOW = [2, 3, 4], LEAK = [3, 5, 7]; // three sizes of trouble: stretches lost each week, and coal burnt too much each week
 export const LATE = 5, COAL = 3; // coins for each stretch missing at the end, and for each sack of coal too much
 export const NAMES = [['Sundari', 'Old Uncle', 'Maina'], ['Lotus', 'Captain Junior', 'Bijli']];

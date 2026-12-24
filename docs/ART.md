@@ -69,6 +69,7 @@ Photos must not show recognisable faces, company names or confidential sites wit
 | 6 | Rail Rider | A railway platform with enamel boards | Glossy yellow signs with chipped corners, thick black frames, white tiles, signal red and green. Heavy Indian signboard letters | Painted lines slide sideways, small trains run along the track, red lights pop up. Horn, wheels, bell and harmonium |
 | 7 | Lucky Dates | A parrot fortune-teller on the pavement | Green printed cloth, glass marbles, a tear-off calendar with fat black numbers and red Sundays | A parrot swings, marbles hop out of rows, calendar days are crossed out. Plucked strings, glass and squawks |
 | 15 | Time Machine Money | An old space comic | Newsprint with printed dots in red, teal and yellow, thick ink panels, loud capitals | Coins slide back along the years and shrink, bursts pop with words. Wobbling saw, ray guns and a cheap organ |
+| 16 | Rescue the Project | A river steamer yard, printed in two inks | Teal and orange on rough paper, overprint nearly black, slightly off register. Crate stencil letters | Boats crawl along a river strip, bars fill, smoke puffs. Pistons, telegraph bell, horn and accordion |
 
 For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
 

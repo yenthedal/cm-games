@@ -34,5 +34,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Rail Rider | Rozha One, Hind (Indian Type Foundry) |
 | Lucky Dates | Chango (Fontstage), Karma (Indian Type Foundry) |
 | Time Machine Money | Bangers (Vernon Adams), Comic Neue (Craig Rozynski) |
+| Rescue the Project | Saira Stencil One (Omnibus-Type), Martel Sans (Dan Reynolds, Mathieu Réguer) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

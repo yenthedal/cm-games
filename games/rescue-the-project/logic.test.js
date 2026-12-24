@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { sail, cost, best, byCoal, byLate, byTotal, saved, makeGame, stars } from './logic.js';
+const wind = Array.from({ length: 9 }, () => [0, 0, 0]), river = { troubles: [{ week: 0, boat: 1, kind: 0, size: 3 }, { week: 0, boat: 1, kind: 1, size: 3 }, { week: 2, boat: 2, kind: 1, size: 7 }], wind }, none = Array(8).fill(null), all = Array.from({ length: 40 }, (_, i) => makeGame(i + 1)).flat();
+test('a healthy boat does and spends 90 in nine weeks', () => assert.deepEqual((({ plan, done, spent }) => [plan, done, spent])(sail(river, none)[8].boats[0]), [90, 90, 90]));
+test('slow and leaky: the coal looks as planned, the work does not', () => { const b = sail(river, none)[3].boats[1]; assert.deepEqual([b.plan, b.done, b.spent], [40, 28, 40]); });
+test('cost: 5 for a lost stretch, 3 for a wasted sack', () => assert.equal(cost(river, none), 9 * 3 * 5 + 9 * 3 * 3 + 7 * 7 * 3));
+test('a repair helps from the next week on', () => assert.equal(cost(river, [{ boat: 1, kind: 0 }, ...Array(7).fill(null)]), 1 * 15 + 81 + 147));
+test('a repair of something healthy changes nothing', () => assert.equal(saved(river, [{ boat: 0, kind: 1 }]), 0));
+test('dearest first is the best order: checked against all orders', () => { let low = Infinity; const go = f => { if (f.length === 3) { low = Math.min(low, cost(river, f)); return; } for (let boat = 0; boat < 3; boat++) for (const kind of [0, 1]) go([...f, { boat, kind }]); }; go([]); assert.equal(cost(river, best(river)), low); });
+test('no single other repair is better, as long as nothing breaks twice', () => { for (const q of all.slice(0, 30)) { const g = { ...q, troubles: q.troubles.filter((t, i, l) => l.findIndex(o => o.boat === t.boat && o.kind === t.kind) === i) }, b = best(g), c = cost(g, b); for (let w = 0; w < 8; w++) for (let boat = 0; boat < 3; boat++) for (const kind of [0, 1]) { const f = [...b]; f[w] = { boat, kind }; assert.ok(cost(g, f) >= c); } } });
+test('simple habits are clearly worse', () => { for (const g of all) { const c = cost(g, best(g)); assert.ok(cost(g, byCoal(g)) - c >= 90 && cost(g, byLate(g)) - c >= 90 && cost(g, byTotal(g)) - c >= 20); } });
+test('same code, same rivers', () => assert.deepEqual(makeGame(5), makeGame(5)));
+test('stars', () => assert.deepEqual([stars(12), stars(60), stars(200)], [3, 2, 1]));

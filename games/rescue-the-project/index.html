@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rescue the Project</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23f2ecdc' d='M0 0h20v20H0z'/><circle cx='10' cy='10' r='7' fill='none' stroke='%23006d74' stroke-width='3'/><path stroke='%23ff6a2b' stroke-width='2.500' d='M10 10l4 -4'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Rescue the Project</h1>
+      <p class="story">Three old boats must go up the river. You have one mechanic, and three captains who are never wrong.</p>
+      <ol class="rules"><li>The plan for each boat is <b>10 stretches of river a week, with 10 sacks of coal</b>.</li><li>A weak <b>engine</b> makes a boat slow. A leaky <b>boiler</b> burns coal for nothing. You repair one thing each week.</li><li>At the end, every missing stretch costs 5 coins, and every wasted sack costs 3.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Cast off</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div class="money">Week<b id="week">1 of 9</b></div><div class="money">Saved<b id="cash">0</b></div><b id="time">0:30</b></header>
+    <svg id="river" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div id="boats"></div>
+    <div class="panel"><svg id="cap" viewBox="-24 -24 48 60" aria-hidden="true"></svg><p id="shout"></p><p id="say" role="status"></p></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins saved so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Burning little coal is not a success</h2><p id="byline"></p>
+    <p id="case"></p><div id="pair"></div><table id="list"></table>
+    <div class="slab"><h3>You were reading earned value</h3><p><b>Earned value</b> compares three numbers, not two: the work planned, the work really <b>done</b>, and the money <b>spent</b>.</p><p>Done against plan shows whether you are late. Spent against <b>done</b> shows whether you pay too much. Spent against plan alone can look perfect while both are wrong.</p></div>
+    <div class="pair"><div><h3>Why the calm boat was in trouble</h3><p>A slow boat burns less coal. Add a leak, and its coal matches the plan exactly. The captain looked at two bars and was proud. The third bar, the work done, told the truth in the first week.</p></div><div><h3>On a real site</h3><p>A flyover has spent 48 crore after a year, and 50 were planned. The report says “on budget”. But only 35 crore of work stands on the site. It is late, and every rupee of work costs 37 percent more than planned. Nobody asked for the third number.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which boat fooled you, and what did you look at?</li><li>Why does a repaired boat still look late?</li><li>In your last project report: was the third number there?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
