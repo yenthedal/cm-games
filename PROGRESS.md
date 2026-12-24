@@ -49,7 +49,7 @@ My choice, to cover ideas the first 23 do not. Same branch, same steps.
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-23 games (8 + 15) are built as drafts. Building the third batch, one game at a time.
+33 games (8 + 15 + 10) are built as drafts. Next: play them with real people, starting with "Check first" in MORNING.md.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 
@@ -75,4 +75,6 @@ None yet.
 - Renamed because the old name gave the concept away: Tile Tetris, Cube Lottery (now "One Bad Mango"), Scan Master, Carbon Diet.
 - In the second batch, stars count how good each choice was on average, not luck. The scoreboard code carries the coins or points.
 - Smoke, price, soil and strength numbers in the second batch are invented for play. The notes say so where it matters.
-- Hub: the pavement now runs under all 23 shops, and the three "underground" topics were merged into one.
+- Hub: the pavement now runs under all shops, and the three "underground" topics were merged into one.
+- Third batch: Tool Shop always needs its famous cart on the first page and never on the first two rainy pages, so every game code has the same twist.
+- Colour Code uses the widely used American (APWA) colours and says in the reveal that local codes can differ. Its play script moves the clock by hand.
