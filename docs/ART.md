@@ -78,6 +78,7 @@ Photos must not show recognisable faces, company names or confidential sites wit
 | 8 | Monsoon Race | A red mud wall, painted in white | Rice-paste white on red earth: circles, triangles and thin lines, after Warli wall painting. Quirky brush letters | Figures hop and dance in a spiral, rain falls in short strokes, open walls melt. A gourd pipe, a big drum and frogs |
 | 9 | Guess the Price | A fair at night | Red painted boards edged with warm bulbs, painted animals and rides, dark green sky. Fat signboard letters with bulbs in them | The net shakes, a star falls on the real price, balloons rise. A steam organ, a bell and a crank |
 | 19 | Three Wishes | A page from a book of miniatures | Lapis, rose, sage and gold with brown outlines, a frame of flowers, curled clouds. Round calligraphy lettering | The genie sways in his smoke, crossed lines turn red and shake, flowers fall. Plucked strings, a reed pen and a gong |
+| 33 | Promise Keeper | A family fridge | Mint enamel, chrome and a rubber seal, plastic toy letters, fruit magnets, torn notes in many papers | Magnets snap on, notes slip when a promise breaks, toy letters jump. Clicks, an old telephone, a pressure cooker |
 
 For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
 

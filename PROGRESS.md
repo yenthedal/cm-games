@@ -50,7 +50,7 @@ My choice again. Game 60 waits, because it needs the owner's own framework (8 ev
 - [x] 8 Monsoon Race (Warli wall painting)
 - [x] 9 Guess the Price (fairground bulbs)
 - [x] 19 Fine Print, now "Three Wishes" (a genie's contract, miniature painting)
-- [ ] 33 Promise Keeper (fridge door with magnets)
+- [x] 33 Promise Keeper (fridge door with magnets)
 - [ ] 36 Stop the Fall (silent film)
 - [ ] 40 Permit Please (knitted visitors)
 - [ ] 41 Clash Hunt, to be renamed (neon tubes)

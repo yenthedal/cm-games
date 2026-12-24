@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Promise Keeper</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23cfe3d6' d='M0 0h20v20H0z'/><path fill='%23fffdf4' d='M4 5h12v13H4z'/><circle cx='10' cy='5' r='3.500' fill='%23e2412f'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Promise Keeper</h1>
+      <p class="story">The street prepares a feast. Everybody reads your fridge, and believes it.</p>
+      <ol class="rules"><li>Promise jobs for this week: <b>8 hours</b> at most. A kept promise earns 10 points an hour. A broken one loses 10.</li><li>A job works only if everything it needs is there: ✓ is ready, ? is maybe, ✗ is missing.</li><li>With <b>2 calls a week</b> you can make things ready, but only for <b>next</b> week.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Open the fridge</button></form>
+      <p class="small">One device. In a team, each person speaks for some jobs. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Points<b id="cash">0</b></div><b id="time">0:50</b></header>
+    <div class="side"><h3>This week <span id="fill" aria-hidden="true"></span></h3><ul id="now"></ul></div>
+    <div class="side"><h3>Next week <span>Calls: <b id="phone">2</b></span></h3><ul id="later"></ul></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Promise!</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> points so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>A promise needs a ladder</h2><p id="byline"></p>
+    <p id="case"></p><table id="list"></table>
+    <div class="slab"><h3>You were running a weekly work plan</h3><p>The <b>Last Planner System</b> asks the people who do the work to promise it, week by week. A task goes into the weekly plan only when its <b>constraints</b> are gone: people, materials, space, and the work before it.</p><p>Looking a few weeks ahead to remove those constraints is called <b>make-ready planning</b>. The share of promises kept is the <b>percent plan complete</b> (PPC). It does not measure how busy people are. It measures how far others can trust the plan.</p></div>
+    <div class="pair"><div><h3>Why saying yes to everything failed</h3><p>A full week looked strong. But the jobs with a question mark broke, and the jobs behind them broke too. The quiet work was on the other door: two calls, one week early, made next week’s big jobs safe. Sometimes the best promise was a small job, only because a big one was waiting for it.</p></div><div><h3>On a real site</h3><p>On Monday the plaster crew is promised to the third floor. The electrician has not closed the walls there, and everybody in the meeting half knows it. Eight people arrive, wait, and go to another site. They come back in nine days. The schedule still says “plaster: 100 percent planned”.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which promise did you make although you already doubted it?</li><li>What made you choose a call: the size of the job, or what was missing?</li><li>In your next weekly meeting: who is allowed to say “no, not ready”?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

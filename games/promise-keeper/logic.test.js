@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { state, chance, worth, hours, callable, callSets, solve, run, wise, all, busy, sure, makeGame, stars } from './logic.js';
+const N = (kind, state, from) => ({ kind, state, from }), J = (hours, ...needs) => ({ hours, needs }), games = Array.from({ length: 30 }, (_, i) => makeGame(i + 1)), mean = (r, f) => games.reduce((a, g) => a + run(g[r], f).lost, 0) / games.length;
+test('a job is as sure as everything it needs', () => { assert.equal(chance(J(3, N('who', 'yes'), N('thing', 'maybe')), 0, [], [], 0.4), 0.4); assert.ok(Math.abs(chance(J(3, N('who', 'maybe'), N('thing', 'maybe')), 0, [], [], 0.4) - 0.16) < 1e-9); assert.equal(chance(J(3, N('who', 'no')), 0, [], [], 0.4), 0); });
+test('a call makes one thing ready', () => { const j = J(3, N('who', 'no'), N('thing', 'maybe')); assert.equal(chance(j, 2, [8], [], 0.4), 0.4); assert.equal(chance(j, 2, [8, 9], [], 0.4), 1); });
+test('the job before must be done, and no call helps', () => { const n = N('after', 'no', 2); assert.equal(state(n, 0, 0, [0], []), 'no'); assert.equal(state(n, 0, 0, [], [2]), 'yes'); assert.deepEqual(callable([J(3, n, N('who', 'maybe'))]), [1]); });
+test('ten points an hour, up or down', () => assert.deepEqual([worth(J(3), 1), worth(J(3), 0), worth(J(3), 0.5)], [30, -30, 0]));
+test('two calls at most', () => assert.ok(callSets([J(2, N('who', 'no'), N('thing', 'no')), J(2, N('who', 'maybe'))]).every(c => c.length === 2)));
+test('a small job is worth it when a big one waits for it', () => { const s = solve([[J(2, N('who', 'yes')), J(8, N('who', 'maybe'))], [J(8, N('after', 'no', 0))]], 0.5); assert.deepEqual(s.choice(0, [], []).pick, [0]); assert.equal(s.value(0, [], []), 100); });
+test('the best way loses nothing and stays in 8 hours', () => { for (const g of games.flat()) { assert.ok(run(g, wise).lost < 1e-6); assert.ok(hours(g.plan[0], g.sol.choice(0, [], []).pick) <= 8); } });
+test('biggest jobs first, and never calling, lose a lot in both rounds', () => { for (const r of [0, 1]) for (const f of [all, sure]) assert.ok(mean(r, f) > 140); });
+test('“maybe is fine” works in round 1 only', () => { assert.ok(mean(0, busy) < 60); assert.ok(mean(1, busy) > 115); });
+test('40 different jobs, same code same weeks', () => { assert.equal(new Set(games[3].flatMap(g => g.plan.flat().map(q => q.name))).size, 40); assert.deepEqual(makeGame(5)[1].plan, makeGame(5)[1].plan); });
+test('stars', () => assert.deepEqual([stars(20), stars(100), stars(200)], [3, 2, 1]));
