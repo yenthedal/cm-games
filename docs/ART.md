@@ -97,6 +97,7 @@ Photos must not show recognisable faces, company names or confidential sites wit
 | 42 | Build It Backwards | A home video tape | Black plastic, a cream label with warm stripes, marker handwriting, a picture with scan lines, blocky screen text | Parts are sucked up and skewed as in rewind, then the whole building drops back in at play speed. Tape spills at the end. Motor, clunky keys, rewind squeal and a cheap keyboard tune |
 | 43 | Wrong Version | A printed music score | Cream paper, sage green cover with an ornamental frame, black engraving, Bodoni, four staves with one bar per evening, a red pencil | Notes ring softly when right and jar in red when wrong, pages rain down at the end. Flute, violin, tabla and trombone play a phrase, or the wrong key |
 | 44 | Pass It On | A telegram office | Buff form with red lines, wide slab letters, white tape with typed capitals, a green counter with nine clerks, brass | Words stick on as tape, are struck out and fall at each desk, paper tape rains at the end. Morse, typewriter, tearing paper and a counter bell |
+| 46 | Almost Ready | A courtyard floor from above | Dark red earth, powder in white, turmeric, vermilion and green, brush letters, dotted lines, helpers seen from above | Petals bloom in one by one, footprints walk in with the guests, powder flowers burst at the end. Falling powder, bangles, a brass bowl, hand drum and a goat |
 
 For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
 

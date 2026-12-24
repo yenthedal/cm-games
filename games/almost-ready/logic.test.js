@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { TURNS, HELPERS, BOASTS } from './data.js';
+import { layers, open, earn, PLANS, start, worth, best, loss, turn, HABITS, run, makeGame, stars } from './logic.js';
+const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), G = Array.from({ length: 8 }, (_, i) => makeGame(i + 1)), avg = (r, h) => G.reduce((s, g) => s + run(g[r], h).lost, 0) / G.length, S = (o = {}) => ({ inner: 5, outer: 5, coat: 1, pace: 1, due: 8, pay: 20, done: 10, ...o });
+test('open petals, one layer and two layers', () => { assert.equal(open(S(), 7), 7); const s = S({ coat: 2 }); assert.equal(layers(s), 15); assert.deepEqual([0, 1, 2, 3, 10, 11, 15].map(n => open(s, n)), [0, 1, 1, 2, 5, 6, 10]); });
+test('6 coins less for each open petal, never below 0', () => { assert.deepEqual([0, 1, 3, 9].map(n => earn(S(), n)), [20, 14, 2, 0]); });
+test('all ways to send up to 3 helpers to 4 floors', () => { assert.equal(PLANS.length, 35); assert.ok(PLANS.every(p => p.reduce((a, b) => a + b) <= HELPERS)); });
+test('last turn by hand', () => { const y = { round: 0, spots: [S({ done: 6 }), S({ pay: 10, done: 7 }), S({ due: 3 }), S({ due: 4 })], rolls: Array.from({ length: TURNS }, () => [0, 0, 0, 0]) }, l = [4, 3, 0, 0]; near(worth(y, 7, l, [3, 0, 0, 0]), (20 + 14) / 2); near(worth(y, 7, l, [0, 3, 0, 0]), 10 + (2 + 0) / 2); assert.deepEqual(best(y, 7, l), [3, 0, 0, 0]); near(loss(y, 7, l, [0, 3, 0, 0]), 6); });
+test('a turn: helpers do 1 each, the team its speed or one less, guests stop the work', () => { const y = { spots: [S({ pace: 2 }), S({ pace: 2 }), S({ due: 1 }), S()], rolls: [[0, 0, 0, 0], [0.2, 0.8, 0.8, 0.8]] }; assert.deepEqual(turn(y, 1, [9, 9, 9, 1], [1, 1, 0, 1]), [7, 6, 9, 0]); });
+test('the calculation agrees with the simulation', () => { let a = 0, b = 0; for (let s = 1; s <= 25; s++) { const y = makeGame(s)[0]; b += worth(y, 0, start(y), best(y, 0, start(y))); a += run(y, best).coins; } near(a / 25, b / 25, 4); });
+test('no plan beats the best', () => { const y = G[0][1], l = start(y), v = worth(y, 0, l, best(y, 0, l)); for (const p of PLANS) assert.ok(worth(y, 0, l, p) <= v + 1e-9); });
+test('habits lose, counting petals is worse in round 2', () => { for (const r of [0, 1]) { near(avg(r, best), 0); for (const h of ['none', 'open', 'next', 'even']) assert.ok(avg(r, HABITS[h]) > 4, h); } near(avg(0, HABITS.just), avg(0, HABITS.petals)); assert.ok(avg(1, HABITS.petals) > avg(1, HABITS.just) + 2); });
+test('guests come one after the other, two layers only in round 2', () => { for (const g of G) for (const y of g) { assert.equal(new Set(y.spots.map(s => s.due)).size, 4); assert.ok(y.spots.every(s => s.coat === y.round + 1 && s.due >= 3 && s.due <= TURNS && layers(s) - s.done >= 5)); } });
+test('words fit, same code same yard, stars', () => { assert.ok(BOASTS.every(b => b.length < 26)); assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(3), stars(12), stars(40)], [3, 2, 1]); });
