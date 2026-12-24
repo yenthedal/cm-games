@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { TRAPS, NOISE, GIFTS, PAIRS } from './data.js';
+import { troubles, coins, ways, best, nobody, loud, alone, makeGame, stars } from './logic.js';
+const all = Array.from({ length: 60 }, (_, i) => makeGame(i + 1)), mean = (r, f) => all.reduce((a, g) => a + g[r].reduce((b, p) => b + p.top.v - coins(p, f(p)), 0), 0) / all.length;
+const P = { lines: Array(7).fill({}), rules: [{ on: [0], off: [], cost: 80 }, { on: [1], off: [2], cost: 70 }, { on: [3, 4], off: [], cost: 90 }, { on: [], off: [5], cost: 50 }] };
+test('nothing crossed: the bad line and the pair hurt', () => { assert.equal(troubles(P, []).length, 2); assert.equal(coins(P, []), 220 - 170); });
+test('one line of a pair is enough', () => assert.deepEqual([coins(P, [0, 3]), coins(P, [0, 4]), coins(P, [0, 3, 4])], [200, 200, 190]));
+test('crossing the line that protects you wakes the bad one', () => assert.equal(coins(P, [0, 3, 2]), 220 - 30 - 70));
+test('crossing a gift loses it', () => assert.equal(coins(P, [0, 3, 5]), 220 - 30 - 50));
+test('64 ways to cross up to three of seven lines', () => { assert.equal(ways(7).length, 64); assert.equal(best(P).v, 200); });
+test('coins never go below zero', () => assert.equal(coins({ lines: [], rules: [{ on: [], off: [], cost: 500 }] }, []), 0));
+test('seven different lines in every paper', () => { for (const p of all.flat(2)) { assert.equal(p.lines.length, 7); assert.ok(p.lines.every(l => l.text)); assert.ok(p.rules.every(q => [...q.on, ...q.off].every(i => i >= 0 && i < 7))); assert.equal(new Set(p.lines.map(l => l.text)).size, 7); } });
+test('reading line by line is perfect in round 1, and not in round 2', () => { assert.equal(mean(0, alone), 0); assert.ok(mean(1, alone) > 200); });
+test('no reading, or fear of capitals, loses most', () => { for (const r of [0, 1]) for (const f of [nobody, loud]) assert.ok(mean(r, f) > 330); });
+test('round 2: two marks are always enough', () => { for (const g of all) for (const p of g[1]) { assert.equal(p.top.crossed.length, 2); assert.equal(p.top.v, 200); } });
+test('texts are short enough for a phone', () => { for (const t of [...TRAPS.flatMap(q => [q.trap, q.safe, q.heal ?? '']), ...NOISE, ...GIFTS.map(q => q.text), ...PAIRS.flatMap(q => [q.a, q.b])]) assert.ok(t.length <= 68, t); });
+test('same code same papers, and stars', () => { assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(40), stars(200), stars(300)], [3, 2, 1]); });

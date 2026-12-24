@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Wishes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%2323477f' d='M0 0h20v20H0z'/><path fill='%23f6e9c9' d='M3 3h14v14H3z'/><path stroke='%233a1f14' d='M5 7h10M5 10h10M5 13h7'/><path stroke='%23b8434f' stroke-width='2' d='M4 11l12 -2'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Three Wishes</h1>
+      <p class="story">The genie gives you a wish. Then he gives you a paper about the wish.</p>
+      <ol class="rules"><li>Each wish is worth 220 coins, if nothing in the paper hurts you later.</li><li>Tap a line to cross it out: <b>up to three lines, 10 coins each</b>. Some lines protect you. Leave those alone.</li><li>Then sign. What the paper says will happen.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Rub the lamp</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><b id="wish"></b><div class="money">Coins<b id="cash">0</b></div><b id="time">1:25</b></header>
+    <svg id="scene" viewBox="0 0 360 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <ol id="paper" aria-label="The paper"></ol>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Sign</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The quiet lines were the dear ones</h2><p id="byline"></p>
+    <p id="case"></p><table id="list"></table>
+    <div class="slab"><h3>You were reading a contract</h3><p><b>Contract conditions</b> decide who pays when something goes wrong. The expensive ones are calm sentences: <b>damages without a cap</b>, short <b>notice periods</b>, unknown ground at your risk, payment only when somebody else pays.</p><p>And clauses work <b>together</b>. A definition on page 2 can change the meaning of page 40. The <b>order of precedence</b> says which paper wins. So a contract is read twice: once line by line, and once for how the lines talk to each other.</p></div>
+    <div class="pair"><div><h3>Why reading each line alone failed</h3><p>In round 1 every bad line was bad by itself. In round 2 some terrible lines were already stopped by a quiet one below, and crossing them was wasted ink. Two friendly lines, far apart, did the real damage together.</p></div><div><h3>On a real site</h3><p>A contractor hits rock two metres down and stops for three weeks. The contract does give extra time and money for rock. It also says, eleven pages later, that notice must be given within seven days. The letter went out on day nine. The rock was real, the cost was real, and the claim was gone.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which line looked worst and cost nothing?</li><li>Which two lines hurt you only together?</li><li>On your last project: how many days did you have to give notice of a claim, and who knew that number?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
