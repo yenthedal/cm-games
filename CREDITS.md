@@ -44,5 +44,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Guess the Price | Bungee (David Jonathan Ross), Cambay (Pooja Saxena) |
 | Three Wishes | Aref Ruqaa (Abdullah Aref, Khaled Hosny), Markazi Text (Borna Izadpanah) |
 | Promise Keeper | Titan One (Rodrigo Fuenzalida), Delius (Natalia Raices) |
+| Stop the Fall | Federo (Olexa Volochay), Old Standard (Alexey Kryukov) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

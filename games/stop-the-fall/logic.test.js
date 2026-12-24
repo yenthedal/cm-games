@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { SCENE } from './data.js';
+import { slip, falls, cost, sets, best, real, coins, cheap, dear, everything, nothing, makeGame, stars } from './logic.js';
+const all = Array.from({ length: 50 }, (_, i) => makeGame(i + 1)), mean = (r, f) => all.reduce((a, g) => a + g[r].reduce((b, s) => b + cost(s, f(s)) - cost(s, s.top), 0), 0) / all.length, near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`);
+const S = { takes: 4, harm: 20, cards: { away: 60, rail: 30, rule: 8 }, luck: [0.1, 0.45, 0.6, 0.3] };
+test('without help half of the takes fall', () => near(falls(S, []), 2));
+test('a sign works less in every take, a wall does not', () => { near(slip(['rule'], 0), 0.2); near(slip(['rule'], 3), 0.5 * (1 - 0.6 * 0.78 ** 3)); assert.equal(slip(['rail'], 0), slip(['rail'], 9)); });
+test('no danger, no falls', () => { assert.equal(falls(S, ['away', 'rule']), 0); near(cost(S, ['away']), 60); });
+test('two kinds of help multiply', () => near(slip(['rail', 'rule'], 0), 0.5 * 0.3 * 0.4));
+test('the film: luck below the chance is a fall', () => { assert.deepEqual(real(S, []), [true, true, false, true]); assert.equal(coins(S, []), 70 + 48 - 60); assert.deepEqual(real(S, ['away']), [false, false, false, false]); });
+test('the best help is the cheapest of all combinations', () => { for (const s of all.slice(0, 15).flat(2)) assert.ok(sets(s).every(p => cost(s, p) >= cost(s, best(s)) - 1e-9)); });
+test('signs and clothes: fine for a few takes, bad for many', () => { assert.ok(mean(0, cheap) < 40); assert.ok(mean(1, cheap) > 160); });
+test('the strongest help: too dear in round 1, nearly right in round 2', () => { assert.ok(mean(0, dear) > 80); assert.ok(mean(1, dear) < 40); });
+test('nothing and everything are bad in both rounds', () => { for (const r of [0, 1]) for (const f of [nothing, everything]) assert.ok(mean(r, f) > 100); });
+test('in round 2 the best help always has something solid in it', () => { for (const g of all) for (const s of g[1]) assert.ok(s.top.some(k => ['away', 'swap', 'rail'].includes(k))); });
+test('ten different scenes, words fit, same code same film', () => { assert.equal(new Set(all[2].flat().map(s => s.id)).size, 10); for (const q of SCENE) for (const k of ['away', 'swap', 'rail', 'rule', 'wear']) assert.ok(q[k].length <= 26, q[k]); assert.deepEqual(makeGame(5), makeGame(5)); });
+test('stars', () => assert.deepEqual([stars(20), stars(100), stars(200)], [3, 2, 1]));

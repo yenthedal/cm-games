@@ -1,6 +1,6 @@
 // Numbers and words. Change these to rebalance the game.
-export const GAME_ID = 36, SCENES = 5, TIME = [45, 40], FALL = 0.5, TICKET = 12, EXTRA = 60; // scenes in a round, seconds, how often a take without help ends on the floor, coins for each take shown, coins for each scene
-export const TAKES = [[3, 6], [10, 16]], HARM = [[14, 44], [14, 26]]; // takes in a scene for each round, coins lost for each fall
+export const GAME_ID = 36, SCENES = 5, TIME = [45, 40], FALL = 0.5, TICKET = 12, EXTRA = 70; // scenes in a round, seconds, how often a take without help ends on the floor, coins for each take shown, coins for each scene
+export const TAKES = [[3, 6], [10, 16]], HARM = [[22, 52], [14, 26]]; // takes in a scene for each round, coins lost for each fall
 // stops: how many falls of 10 it stops. fade: what is left of it after each take
 export const KINDS = { away: { stops: 1, fade: 1, price: [52, 76] }, swap: { stops: 0.8, fade: 1, price: [30, 44] }, rail: { stops: 0.7, fade: 1, price: [24, 36] }, rule: { stops: 0.6, fade: 0.78, price: [6, 12] }, wear: { stops: 0.5, fade: 0.9, price: [10, 18] } };
 export const SCENE = [

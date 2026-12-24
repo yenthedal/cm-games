@@ -37,5 +37,6 @@ export const GAMES = [
   { id: 9, slug: 'guess-the-price', name: 'Guess the Price', line: 'What does a 60 m giant wheel cost? Quick!', mode: 'Team, or solo', team: true, solo: true, topic: 'Money', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 19, slug: 'three-wishes', name: 'Three Wishes', line: 'A genie, a pen, and one very polite paper.', mode: 'Solo or team', team: true, solo: true, topic: 'Money', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 33, slug: 'promise-keeper', name: 'Promise Keeper', line: '“Tomorrow, surely.” Says who?', mode: 'Team, or solo', team: true, solo: true, topic: 'People', minutes: 13, better: 'high', show: s => `${s} points` },
+  { id: 36, slug: 'stop-the-fall', name: 'Stop the Fall', line: 'A banana, a piano, and one brave hat.', mode: 'Solo or team', team: true, solo: true, topic: 'Staying safe', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);
