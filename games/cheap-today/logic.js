@@ -16,7 +16,7 @@ export const cheap = () => [0, 0, 0, 0, 0];
 export const dear = h => { const p = cheap(); for (let i = 0; i < 5; i++) for (const k of [2, 1]) { const q = [...p]; q[i] = k; if (p[i] === 0 && fits(h, q)) p[i] = k; } return p; };
 export const middle = h => fits(h, [1, 1, 1, 1, 1]) ? [1, 1, 1, 1, 1] : cheap();
 // Coins: the pay, and what was saved against the worst house that the family could have bought, as part of 100
-export const coins = (h, picks) => Math.max(0, Math.round(PAY + 100 * (life(h, h.low) - life(h, picks)) / (life(h, h.low) - life(h, h.top))) - 0);
+export const coins = (h, picks) => Math.max(0, Math.round(PAY + 100 * (life(h, h.low) - life(h, picks)) / (life(h, h.low) - life(h, h.top))));
 export const lostOn = (h, picks) => 100 * (life(h, picks) - life(h, h.top)) / (life(h, h.low) - life(h, h.top));
 export function makeHouse(r, round, name) {
   for (;;) {

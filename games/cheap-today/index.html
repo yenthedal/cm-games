@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheap Today</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%2358b5a8' d='M0 0h20v20H0z'/><path fill='%23fbf3df' d='M4 9h12v7H4z'/><path fill='%23e8603c' d='M2 9l1-4 15 2v2z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Cheap Today</h1>
+      <p class="story">You sell houses. The family pays every bill for as long as they stay. They know where you live.</p>
+      <ol class="rules"><li>Choose a roof, lamps, walls, a pump and a floor. The purse is only for <b>the first day</b>.</li><li>Each thing also costs coins <b>every year</b>, and when it is worn out they buy it <b>again</b>.</li><li>Find the house with the smallest total <b>until they move out</b>. You earn 40 coins, and up to 100 more for a good one.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Ring the bell</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="name"></span><div class="money">Coins<b id="cash">0</b></div><b id="time">1:10</b></header>
+    <div id="scene"><svg id="house" viewBox="0 0 360 176" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><p id="bill" hidden></p></div>
+    <div class="facts"><span>They stay <b id="years"></b> years</span><span>Today <b id="spent">0</b> of <b id="purse"></b></span></div>
+    <ul id="parts" aria-label="Parts of the house"></ul>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go" disabled>Build it</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The price tag shows only the first day</h2><p id="byline"></p>
+    <div class="duo"><table id="list"></table><div id="bars"></div></div>
+    <div class="slab"><h3>You were comparing life-cycle costs</h3><p><b>Life-cycle cost</b> is everything a thing costs, from buying it to getting rid of it: the price, the energy, the care, and buying it again. For a building the first price is often <b>the smaller part</b>.</p><p>The best choice depends on <b>how long</b> somebody will use it. For five years, cheap can be right. For thirty years it seldom is. Real calculations also count that a coin in the future is worth less than a coin today (<b>discounting</b>). This game leaves that out.</p></div>
+    <div class="pair"><div><h3>Why the same roof was right and then wrong</h3><p>The first families left before anything broke, so the low price won. The next families stayed long enough to buy the cheap pump five times. And because the purse was small, the question was not “good or cheap?” but “where does one extra coin today save most?”</p></div><div><h3>On a real site</h3><p>A hospital chooses the cheapest pumps and saves four lakh rupees. The contractor is praised. The pumps use a third more power, day and night, for fifteen years. The saving is gone before the second summer. By then another department is paying, and nobody connects the two bills.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>For which part was cheap still right, even for a long stay?</li><li>Where did one extra coin today save the most later?</li><li>On your project, who chooses the pump, and who pays for its electricity?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

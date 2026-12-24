@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { FOLK, PARTS } from './data.js';
+import { again, whole, today, life, fits, ways, best, cheap, dear, coins, lostOn, makeGame, stars } from './logic.js';
+const all = Array.from({ length: 60 }, (_, i) => makeGame(i + 1)), mean = (r, f) => all.reduce((a, g) => a + g[r].reduce((b, h) => b + lostOn(h, f(h)), 0), 0) / all.length, near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`);
+test('stays 10, lasts 4: bought 3 times', () => { const o = { price: 5, yearly: 2, life: 4 }; assert.equal(again(o, 10), 2); assert.equal(whole(o, 10), 35); });
+test('not bought again in the year they leave', () => { assert.equal(again({ life: 5 }, 5), 0); assert.equal(again({ life: 5 }, 6), 1); });
+test('there are 243 houses', () => assert.equal(new Set(ways.map(String)).size, 243));
+test('the best house fits the purse and nothing that fits is better', () => { for (const h of all.slice(0, 20).flat(2)) { assert.ok(fits(h, h.top)); assert.ok(ways.every(p => !fits(h, p) || life(h, p) >= life(h, h.top) - 1e-9)); assert.deepEqual(best(h), h.top); } });
+test('coins: best 140, worst 40', () => { for (const h of all[3].flat()) { assert.equal(coins(h, h.top), 140); assert.equal(coins(h, h.low), 40); near(lostOn(h, h.low), 100); } });
+test('the cheap house: nearly right in round 1, very wrong in round 2', () => { assert.ok(mean(0, cheap) < 60); assert.ok(mean(1, cheap) > 250); });
+test('spending the whole purse from the top is not right either', () => { assert.ok(mean(0, dear) > 200); assert.ok(mean(1, dear) > 70); });
+test('the purse can never buy the best of everything', () => { for (const h of all.flat(2)) { assert.ok(today(h, [2, 2, 2, 2, 2]) > h.purse); assert.ok(fits(h, cheap(h))); } });
+test('dearer today is always shown as dearer', () => { for (const h of all.flat(2)) for (const o of h.parts) assert.ok(o[0].price < o[1].price && o[1].price < o[2].price); });
+test('eight families, words fit, same code same street, stars', () => { assert.equal(new Set(all[4].flat().map(h => h.name)).size, 8); assert.ok(FOLK.every(n => n.length <= 16)); assert.ok(PARTS.every(p => p.of.length === 3)); assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(20), stars(100), stars(200)], [3, 2, 1]); });
