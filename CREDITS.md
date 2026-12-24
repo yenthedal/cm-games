@@ -33,5 +33,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Wedding in 10 Days | Tillana (Indian Type Foundry), Arima (Joana Correia, Natanael Gama, Rosalie Wagner) |
 | Rail Rider | Rozha One, Hind (Indian Type Foundry) |
 | Lucky Dates | Chango (Fontstage), Karma (Indian Type Foundry) |
+| Time Machine Money | Bangers (Vernon Adams), Comic Neue (Craig Rozynski) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

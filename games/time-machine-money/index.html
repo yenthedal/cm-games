@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Time Machine Money</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%231b1613' d='M0 0h20v20H0z'/><circle cx='10' cy='10' r='8' fill='%23f4bb2e'/><path stroke='%23d5342b' stroke-width='2.500' fill='none' d='M10 4v6l4 3'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Time Machine Money</h1>
+      <p class="story">Letters fall out of the time machine. Everybody in the future wants to give you money. Later.</p>
+      <ol class="rules"><li>Take the letter that is <b>worth most today</b>. Bigger numbers may come much later.</li><li>Coins you hold today go into the <b>jar, where they grow</b> every year.</li><li>The round arrow brings one letter back to today. It has fuel for <b>three trips a round</b>.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Pull the lever</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Coins <b id="cash">0</b></div><div class="money">Fuel <b id="fuel">3</b></div><b id="time">0:44</b></header>
+    <div id="jar"></div>
+    <div id="letters"></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Take it</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins of today</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>A coin shrinks on its way back</h2><p id="byline"></p>
+    <p id="case"></p><div id="cards"></div>
+    <div class="slab"><h3>You were using present value</h3><p><b>Time value of money</b>: a coin today is worth more than a coin next year, because today’s coin can already work. Bringing later coins back to today is called <b>discounting</b>.</p><p>Add everything that comes in, subtract everything you pay, all in today’s coins, and you have the <b>net present value</b> (NPV). If it is below zero, say no, however friendly the letter is.</p></div>
+    <div class="pair"><div><h3>Why the biggest number often lost</h3><p>Six years is a long walk for a coin. At ten percent, 160 coins in five years are only 99 today. Taking the quickest money was no better, because patience is sometimes well paid. It depends on the jar.</p></div><div><h3>On a real site</h3><p>A client offers to pay the contractor a bonus of 12 percent, two years after handover. It sounds generous. The contractor’s loan costs 11 percent every year. The bonus is a gift from the contractor to the client.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which letter looked best and was not?</li><li>What did you do differently when the jar grew by 22 percent?</li><li>Which rate should a public hospital use, and which one a small contractor?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

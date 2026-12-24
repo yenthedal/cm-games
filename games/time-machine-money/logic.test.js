@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { today, total, jar, best, biggest, soonest, slip, makeGame, stars } from './logic.js';
+const all = Array.from({ length: 40 }, (_, i) => makeGame(i + 1)), near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`);
+test('110 in one year at 10 percent is 100 today', () => near(today([0, 110], 10), 100));
+test('160 in five years at 10 percent is 99 today', () => near(today([0, 0, 0, 0, 0, 160], 10), 99.35, 0.01));
+test('the jar and the way back undo each other', () => { for (const r of [4, 10, 22]) for (let y = 0; y < 7; y++) { const o = Array(7).fill(0); o[y] = jar(r, y, 50); near(today(o, r), 50); } });
+test('paying 50 today for 20 a year in four years is worth 13 at 10 percent', () => near(today([-50, 20, 20, 20, 20], 10), 13.4, 0.01));
+test('the best letter wins by 5 to 22 coins', () => { for (const t of all.flat(2)) { const s = [...t.worth].sort((a, b) => b - a); assert.ok(s[0] - s[1] >= 5 && s[0] - s[1] <= 22); assert.equal(slip(t, best(t)), 0); t.offers.forEach((o, i) => near(today(o, t.rate), t.worth[i])); } });
+test('the biggest sum is best only twice in six, and no is best twice in round 2', () => { for (const [a, b] of all) { for (const g of [a, b]) assert.equal(g.filter(t => best(t) === biggest(t)).length, 2); assert.equal(b.filter(t => best(t) === 2).length, 2); assert.equal(total(b[0].offers[2]), 0); } });
+test('simple habits lose more than 38 coins in a round, on average', () => { for (const r of [0, 1]) for (const f of [biggest, soonest]) assert.ok(all.reduce((a, g) => a + g[r].reduce((x, t) => x + slip(t, f(t)), 0), 0) / all.length > 38); });
+test('same code, same letters', () => assert.deepEqual(makeGame(5), makeGame(5)));
+test('stars', () => assert.deepEqual([stars(8), stars(30), stars(60)], [3, 2, 1]));
