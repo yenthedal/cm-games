@@ -69,7 +69,7 @@ First batch, one game per engine: **4, 2, 11, 27, 30, 35, 51, 59**. Test these i
 | 31 | Dig and Haul | Match diggers and trucks | Fleet balancing | Tycoon | S |
 | 32 | Ant Traffic | Run a paper house factory | Pull, work in progress | Roles | T |
 | 33 | Promise Keeper | Promise only what you can do | Last Planner | Cards | T |
-| 34 | Lego Tower | Make it offsite or onsite | Prefabrication | Puzzle | S/T |
+| 34 | Some Assembly Required | Make it offsite or onsite | Prefabrication | Puzzle | S/T |
 
 Game 27 adapts a well-known lean teaching exercise. Credit the original source in its NOTES.md. Game 34 needs a new name because Lego is a trademark.
 

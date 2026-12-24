@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { THINGS } from './data.js';
+import { pieces, fits, screw, mean, bill, best, loss, HABITS, makeGame, stars } from './logic.js';
+const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ${b}`), G = Array.from({ length: 30 }, (_, i) => makeGame(i + 1)), avg = (r, f) => G.reduce((a, g) => a + g[r].reduce((s, q) => s + loss(q, f(q)), 0), 0) / G.length;
+const row = (ws, js, limit = 10) => ({ limit, cells: ws.map((w, x) => ({ x, y: 0, w })), joints: js.map((j, a) => ({ a, b: a + 1, cost: 5, wavy: false, roll: 0, ...j })) });
+test('screws at home join boxes into pieces', () => { const q = row([3, 4, 5], [{}, {}]); assert.deepEqual(pieces(q, [0, 0]).map(p => p.w), [3, 4, 5]); assert.deepEqual(pieces(q, [1, 0]).map(p => p.w).sort(), [5, 7]); assert.ok(fits(q, [1, 0])); assert.ok(!fits(q, [1, 1])); });
+test('cost: 1 at home, the number in the flat, 4 for each piece', () => { const q = row([3, 4, 5], [{ cost: 6 }, { cost: 2 }]); near(mean(q, [0, 0]), 8 + 12); near(mean(q, [1, 0]), 1 + 2 + 8); assert.deepEqual(bill(q, [1, 0]), { home: 1, stairs: 8, flat: 2, bent: 0, bad: 0, total: 11 }); });
+test('cut along the cheap screw', () => assert.deepEqual(best(row([5, 5, 5], [{ cost: 3 }, { cost: 7 }])), [0, 1]));
+test('a wavy screw: average 1 + half of number and 6', () => { near(screw({ cost: 4, wavy: true }, 1), 6); near(screw({ cost: 4, wavy: true }, 0), 4); const q = row([5, 5], [{ cost: 4, wavy: true, roll: 0.2 }]); assert.equal(bill(q, [1]).bent, 10); assert.equal(bill(row([5, 5], [{ cost: 4, wavy: true, roll: 0.7 }]), [1]).bent, 0); });
+test('a wavy screw is worth it only if it saves a trip', () => { assert.deepEqual(best(row([5, 5], [{ cost: 4, wavy: true }])), [1]); assert.deepEqual(best(row([6, 6], [{ cost: 4, wavy: true }])), [0]); });
+test('nothing beats the best plan', () => { for (const q of G[0].flat()) { const v = mean(q, best(q)), n = q.joints.length; assert.ok(fits(q, best(q))); for (let m = 0; m < 1 << n; m += 7) { const on = q.joints.map((_, k) => m >> k & 1); if (fits(q, on)) assert.ok(mean(q, on) >= v - 1e-6); } } });
+test('habits lose', () => { for (const r of [0, 1]) { assert.ok(avg(r, HABITS.none) > 100); assert.ok(avg(r, HABITS.greedy) > 15); assert.ok(avg(r, HABITS.all) > 25); } near(avg(0, HABITS.old), 0); assert.ok(avg(1, HABITS.old) > 20); assert.ok(avg(1, HABITS.careful) > 5); });
+test('every thing is in one part, all screws between neighbours', () => { for (const q of G.flat(2)) { assert.equal(pieces(q, q.joints.map(() => 1)).length, 1); for (const j of q.joints) { const a = q.cells[j.a], b = q.cells[j.b]; assert.equal(Math.abs(a.x - b.x) + Math.abs(a.y - b.y), 1); } assert.ok(q.cells.every(c => c.w <= q.limit)); } });
+test('wavy screws only on page two', () => { for (const g of G) { assert.ok(g[0].every(q => q.joints.every(j => !j.wavy))); assert.ok(g[1].every(q => q.joints.some(j => j.wavy))); } });
+test('ten different names, same code same box, stars', () => { assert.ok(THINGS.every(t => t.length < 24)); for (const g of G) assert.equal(new Set(g.flat().map(q => q.name)).size, 10); assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(5), stars(25), stars(60)], [3, 2, 1]); });
