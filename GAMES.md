@@ -78,7 +78,7 @@ Game 27 adapts a well-known lean teaching exercise. Credit the original source i
 |---|---|---|---|---|---|
 | 35 | Hazard Hunt | Spot it before it happens | Hazard identification | Detective | S/T |
 | 36 | Stop the Fall | Choose the best barrier | Hierarchy of controls | Cards | S |
-| 37 | Near Miss | Find what really caused it | Root cause analysis | Detective | T |
+| 37 | Nearly | Find what really caused it | Root cause analysis | Detective | T |
 | 38 | Pass or Break | Check, or carry on | Inspection, rework cost | Tycoon | S |
 | 39 | Cube Lottery | Judge a batch from samples | Sampling, acceptance | Cards | S/T |
 | 40 | Grandma Says No | Approve or reject | Work permits | Arcade | S |
@@ -89,9 +89,9 @@ Game 27 adapts a well-known lean teaching exercise. Credit the original source i
 | 41 | Elbow Room | Find it and decide who moves | Clash coordination | Detective, 3D | S/T |
 | 42 | Build It Backwards | Replay the building | 4D sequencing | Puzzle, 3D | S |
 | 43 | Wrong Version | Work when everyone has a different drawing | CDE, ISO 19650 | Roles | T |
-| 44 | Whisper Model | Pass information down the chain | Information loss | Roles | T |
+| 44 | Pass It On | Pass information down the chain | Information loss | Roles | T |
 | 45 | Scan Master | Cover all with the fewest scans | Scan planning | Map | S |
-| 46 | Spot the Lag | Compare plan with reality | Progress monitoring | Detective, AR later | S |
+| 46 | Almost Ready | Compare plan with reality | Progress monitoring | Detective, AR later | S |
 
 ## People and sustainability
 | # | Game | What players do | Hidden concept | Engine | Mode |
