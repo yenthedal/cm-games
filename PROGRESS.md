@@ -36,7 +36,7 @@ GAMES.md gives no order for these, so they are a mix that touches every topic. T
 My choice, to cover ideas the first 23 do not. Same branch, same steps.
 - [x] 1 Wedding in 10 Days
 - [x] 6 Rail Rider
-- [ ] 7 Lucky Dates
+- [x] 7 Lucky Dates
 - [ ] 15 Time Machine Money
 - [ ] 16 Rescue the Project
 - [ ] 26 Butterfly

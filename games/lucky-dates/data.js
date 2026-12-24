@@ -1,6 +1,6 @@
 // Numbers and words. Change these to rebalance the game.
 export const GAME_ID = 7, JOBS = 5, TIME = [48, 40], LAST = 31; // jobs in each round; seconds for each bet
-export const PRIZE = 60, STEP = 2, LATE = 45; // coins for a promise on day 0; coins less for each day later; coins paid back if the promise is broken
+export const PRIZE = 100, STEP = 4, LATE = 30; // coins for a promise on day 0; coins less for each day later; coins paid back if the promise is broken
 // three marbles for every step: a lucky day count, a usual one, and a bad one. weight: how many marbles of each kind lie in the bag of six
 export const BAG = [1, 4, 1];
 export const STORIES = [

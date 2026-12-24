@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { team, done, value, best, usual, worst, real, pay, slip, prize, makeGame, stars } from './logic.js';
+const all = Array.from({ length: 40 }, (_, i) => makeGame(i + 1)).flat(2), near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`), mean = f => all.reduce((a, j) => a + f(j), 0) / all.length;
+test('one step: 1 lucky, 4 usual and 1 bad marble', () => { const p = team([[2, 4, 9]]); near(p[2], 1 / 6); near(p[4], 4 / 6); near(p[9], 1 / 6); });
+test('the chances of three steps add up to one', () => near(team([[2, 4, 9], [1, 3, 5], [3, 5, 6]]).reduce((a, b) => a + b), 1));
+test('two equal teams: the chance is multiplied by itself', () => { const t = [[2, 4, 9], [1, 3, 5], [3, 5, 6]], one = done({ teams: [t] }), two = done({ teams: [t, t] }); for (let d = 0; d < one.length; d++) near(two[d], one[d] ** 2); });
+test('a kept promise pays 100 less 4 a day, a broken one costs 30', () => { const j = { teams: [[[2, 4, 9], [1, 3, 5], [3, 5, 6]]], draw: [[1, 1, 2]] }; assert.equal(real(j), 13); assert.equal(pay(j, 13), 48); assert.equal(pay(j, 12), -30); assert.equal(prize(20), 20); });
+test('no day is better than the best day', () => { for (const j of all) for (let d = 1; d <= 31; d++) assert.ok(slip(j, d) >= -1e-9); });
+test('the usual sum is too early, and the worst sum is too late', () => { for (const j of all) { assert.ok(best(j) > usual(j)); assert.ok(best(j) <= worst(j)); } assert.ok(mean(j => slip(j, usual(j))) > 9); assert.ok(mean(j => slip(j, worst(j))) > 12); });
+test('in many tries the average comes close to the calculated value', () => { const v = mean(j => value(j, best(j))), a = mean(j => pay(j, best(j))); assert.ok(Math.abs(v - a) < 5, `${v} ${a}`); });
+test('every job fits on the calendar', () => { for (const j of all) assert.ok(worst(j) <= 31 && j.draw.flat().every(m => m >= 0 && m <= 2)); });
+test('same code, same marbles', () => assert.deepEqual(makeGame(5), makeGame(5)));
+test('stars', () => assert.deepEqual([stars(8), stars(20), stars(50)], [3, 2, 1]));

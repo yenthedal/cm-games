@@ -6,7 +6,7 @@ export const line = step => { const o = Array(step[2] + 1).fill(0), all = BAG.re
 export const team = steps => steps.map(line).reduce(add, [1]);
 // Chance that the whole job is done by each day: with two teams, both must be ready
 export function done(job) { const by = Array.from({ length: LAST + 1 }, () => 1); for (const t of job.teams) { const p = team(t); let c = 0; for (let d = 0; d <= LAST; d++) { c += p[d] ?? 0; by[d] *= Math.min(1, c); } } return by; }
-export const prize = day => PRIZE - STEP * day;
+export const prize = day => Math.max(0, PRIZE - STEP * day);
 export const value = (job, day) => { const p = done(job)[day]; return p * prize(day) - (1 - p) * LATE; };
 export const best = job => { let b = 0; for (let d = 1; d <= LAST; d++) if (value(job, d) > value(job, b) + 1e-9) b = d; return b; };
 export const usual = job => Math.max(...job.teams.map(t => t.reduce((a, s) => a + s[1], 0))); // adding up the usual days of the longer team

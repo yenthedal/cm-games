@@ -25,5 +25,6 @@ export const GAMES = [
   { id: 57, slug: 'peek-hole', name: 'Peek Hole', line: 'Six canals, old pipes, and no agreement.', mode: 'Solo or team', team: true, solo: true, topic: 'Underground', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 1, slug: 'wedding-in-10-days', name: 'Wedding in 10 Days', line: 'Eight jobs, eight days, and a family full of advice.', mode: 'Solo or team', team: true, solo: true, topic: 'Time', minutes: 13, better: 'high', show: s => `${s} saved` },
   { id: 6, slug: 'rail-rider', name: 'Rail Rider', line: 'Four trains, one track, and not one place to overtake.', mode: 'Solo', team: false, solo: true, topic: 'Time', minutes: 13, better: 'high', show: s => `${s} coins` },
+  { id: 7, slug: 'lucky-dates', name: 'Lucky Dates', line: 'Promise a day. The parrot decides the rest.', mode: 'Solo or team', team: true, solo: true, topic: 'Surprises', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

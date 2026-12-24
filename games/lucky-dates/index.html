@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucky Dates</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%230e6b4f' d='M0 0h20v20H0z'/><path fill='%23fffaf0' d='M3 3h14v14H3z'/><path fill='%23c8202f' d='M3 3h14v4H3z'/><circle cx='10' cy='12' r='3.500' fill='%235cb531'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Lucky Dates</h1>
+      <p class="story">Customers want a date. Your parrot pulls the marbles that decide how long each step really takes.</p>
+      <ol class="rules"><li>For every step, the parrot pulls <b>one of six marbles</b>. Its number is the days that step takes.</li><li>Promise the day when everything is done. <b>Earlier days pay more</b>.</li><li>Ready in time, you get the coins. Too late, you <b>lose 30</b>.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Wake the parrot</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Coins<b id="cash">0</b></div><b id="time">0:48</b></header>
+    <div class="deal"><svg id="perch" viewBox="-40 -60 84 134" aria-hidden="true"><path d="M-26 -60V40M26 -60V40" stroke="#e9b949" stroke-width="2.500"/><path d="M-32 38H32" stroke="#8a5630" stroke-width="7" stroke-linecap="round"/><g id="bird"></g></svg><p id="who"></p><div id="table"></div></div>
+    <div id="month" role="group" aria-label="Calendar"></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Promise</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The usual days are a coin toss</h2><p id="byline"></p>
+    <p id="case"></p><div id="plot"></div>
+    <div class="slab"><h3>You were estimating with uncertainty</h3><p><b>PERT</b> describes each activity with three numbers: lucky, usual and bad. Their mix gives a range of finish dates, each with a chance, instead of one date.</p><p>Bad days are longer than lucky days are short, so the sum of the usual days is too early. When two paths must <b>both</b> finish, the chance drops again. Planners call this <b>merge bias</b>.</p></div>
+    <div class="pair"><div><h3>Why adding the usual numbers failed</h3><p>Each step was fine in most cases, and three “mostly fine” in a row are not fine. Adding the worst numbers was also a mistake: three bad marbles together almost never come, and you gave away good money for that fear.</p></div><div><h3>On a real site</h3><p>A manager adds the most likely duration of every activity and promises the opening for 1 March. Nobody made a mistake, and nobody was lazy. The hall opens in April, because two crews had to finish together, and one of them drew the bad marble.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>How did you choose your day: with a sum, a feeling, or a chance?</li><li>What changed when two teams had to finish together?</li><li>When you promise a date, do you also say how sure you are?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
