@@ -61,5 +61,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Nearly | Bevan (Vernon Adams), Courier Prime (Alan Dague-Greene) |
 | Build It Backwards | VT323 (Peter Hull), Covered By Your Grace (Kimberly Geswein) |
 | Wrong Version | Libre Bodoni (Pablo Impallari), Gelasio (Eben Sorkin) |
+| Pass It On | Stint Ultra Expanded (Astigmatic), Cutive Mono (Vernon Adams), Kreon (Julia Petretta) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

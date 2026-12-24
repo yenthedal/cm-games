@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pass It On</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23ecd6a0' d='M0 0h20v20H0z'/><path fill='none' stroke='%23a9301d' stroke-width='1.500' d='M1.500 2.500h17v15h-17z'/><path fill='%23fffdf4' stroke='%2323302c' stroke-width='.8' d='M4 6h12v3.500H4zM4 11.500h7V15H4z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Pass It On</h1>
+      <p class="story">Your telegram goes through three desks. At each one sits a clerk with a small problem.</p>
+      <ol class="rules"><li>Write a telegram with up to 8 words. Each written word costs <b>2 coins</b>.</li><li>The three clerks change it <b>from left to right</b>, one after the other. Read what they do.</li><li>Each different word that arrives earns its number. <b>STOP</b> earns nothing, but takes up a place.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Open the office</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="stage"></span><div class="money">Coins<b id="cash">0</b></div><b id="time">0:58</b></header>
+    <div class="head"><h2 id="name"></h2><p>cost <b id="cost">0</b></p></div>
+    <div id="desks"></div>
+    <div id="form" role="group" aria-label="Your telegram"></div>
+    <div id="bank" role="group" aria-label="Words"></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Send</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Every desk takes a little</h2><p id="byline"></p>
+    <div id="both"></div>
+    <div class="slab"><h3>You were fighting information loss</h3><p>At every <b>handover</b> something gets lost: designer to site engineer, engineer to foreman, foreman to crew. Nobody lies, and everybody drops only one word. After three desks it is another message. This is <b>information loss</b>.</p><p>You used the three classic answers. <b>Protect</b> the important words by their place. <b>Repeat</b> them when you do not know who will drop what, which is called redundancy. And the best one was not for sale here: <b>fewer desks</b>, or an echo, where the last person tells the first one what arrived.</p></div>
+    <div class="pair"><div><h3>Why the perfect form stopped being perfect</h3><p>In the first shift you knew every clerk, so each STOP could stand exactly where the scissors came down. Then one desk had two possible clerks. A form that is perfect for one of them can lose the elephant with the other. Repeating the dear words costs coins and saves the elephant on both days.</p></div><div><h3>On a real site</h3><p>A designer writes: do not cut the beam at the support. The site engineer reports: careful with cutting the beam. The foreman says: the beam, cut it carefully. The crew works very carefully indeed. Since then the last person in the chain repeats the message to the first one before anybody takes a saw.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which words did you repeat, and which did you give up?</li><li>How many desks does a change on your site go through?</li><li>Where do you ask for the echo: tell me what you will do now?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

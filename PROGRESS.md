@@ -78,7 +78,7 @@ Choices in this batch:
 - [x] 37 Near Miss, as "Nearly" (pulp mystery cover)
 - [x] 42 Build It Backwards (video tape)
 - [x] 43 Wrong Version (sheet music)
-- [ ] 44 Whisper Model, as "Pass It On" (telegram forms)
+- [x] 44 Whisper Model, as "Pass It On" (telegram forms)
 - [ ] 46 Spot the Lag, as "Almost Ready" (rangoli in a courtyard)
 - [ ] 47 Secret Agendas (1960s spy film titles)
 - [ ] 48 Crew Chemistry (school science chart)

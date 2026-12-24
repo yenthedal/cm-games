@@ -17,8 +17,10 @@ const memo = new WeakMap();
 // All patterns: letters 0,1,2.. in order of first use, STOP anywhere. The letter that arrives most often gets the dearest word
 export function best(w) {
   if (memo.has(w)) return memo.get(w); const t = teams(w), rank = w.worth.map((v, i) => i).sort((a, b) => w.worth[b] - w.worth[a]), l = []; let v = 0, b = [];
-  const go = used => { if (l.length) { const hit = Array(used).fill(0); for (const c of t) for (const x of new Set(pass(l, c))) if (x !== STOP) hit[x]++; const o = hit.map((_, i) => i).sort((x, y) => hit[y] - hit[x]); let s = -l.length * WORD; o.forEach((x, i) => { s += hit[x] / t.length * w.worth[rank[i]]; }); if (s > v + 1e-9) { v = s; const m = []; o.forEach((x, i) => { m[x] = rank[i]; }); b = l.map(x => x === STOP ? STOP : m[x]); } } if (l.length === SLOTS) return; for (let x = -1; x <= Math.min(used, w.worth.length - 1); x++) { l.push(x); go(Math.max(used, x + 1)); l.pop(); } };
-  go(0); const r = { v, l: b }; memo.set(w, r); return r;
+  const total = w.worth.reduce((a, x) => a + x, 0), check = used => { const hit = Array(used).fill(0); for (const c of t) { let m = 0; for (const x of pass(l, c)) if (x !== STOP && !(m >> x & 1)) { m |= 1 << x; hit[x]++; } } const o = hit.map((_, i) => i).sort((x, y) => hit[y] - hit[x]); let s = -l.length * WORD; o.forEach((x, i) => { s += hit[x] / t.length * w.worth[rank[i]]; }); if (s > v + 1e-9) { v = s; const m = []; o.forEach((x, i) => { m[x] = rank[i]; }); b = l.map(x => x === STOP ? STOP : m[x]); } };
+  const go = (used, n) => { if (l.length === n) return check(used); for (let x = -1; x <= Math.min(used, w.worth.length - 1); x++) { l.push(x); go(Math.max(used, x + 1), n); l.pop(); } };
+  for (let n = 1; n <= SLOTS && total - n * WORD > v; n++) go(0, n);
+  const r = { v, l: b }; memo.set(w, r); return r;
 }
 export const loss = (w, l) => best(w).v - mean(w, l);
 const five = [0, 1, 2, 3, 4];
