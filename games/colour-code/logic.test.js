@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { under, fresh, dig, worth, most, painter, makeGame, stars } from './logic.js';
+const all = Array.from({ length: 30 }, (_, i) => makeGame(i + 1)), mean = (r, f) => { const l = all.flatMap(g => g[r]); return l.reduce((a, s) => a + f(s), 0) / l.length; };
+const s = { round: 1, lines: [{ kind: 0 }, { kind: 2 }] }, hole = { lines: [{ line: 0, dots: [0, 1] }, { line: 1, dots: [2, 3] }] }, P = (kind, t) => ({ kind, t });
+test('right colour on all dots: ten coins for each line', () => assert.equal(worth(dig(s, hole, { 0: P(0, 5), 1: P(0, 5), 2: P(2, 6), 3: P(2, 6) }, 8)), 20));
+test('one missing dot, or the wrong colour: a hit', () => { assert.equal(worth(dig(s, hole, { 0: P(0, 5), 2: P(2, 6), 3: P(2, 6) }, 8)), 10 - 40); assert.equal(worth(dig(s, hole, { 0: P(0, 5), 1: P(0, 5), 2: P(1, 6), 3: P(1, 6) }, 8)), 10 - 20); });
+test('in the rain paint lasts seven seconds, before that it stays', () => { assert.equal(fresh({ 0: P(0, 1) }, 0, 0, 8, 1), true); assert.equal(fresh({ 0: P(0, 1) }, 0, 0, 8.1, 1), false); assert.equal(fresh({ 0: P(0, 1) }, 0, 0, 60, 0), true); });
+test('each street: five kinds, nine holes with one to three lines', () => { for (const t of all.flat(2)) { assert.deepEqual(t.lines.map(l => l.kind).sort(), [0, 1, 2, 3, 4]); assert.equal(t.holes.length, 9); for (const h of t.holes) assert.ok(h.lines.length >= 1 && h.lines.length <= 3 && h.lines.every(l => l.dots.length >= 2) && h.from < h.due - 8); assert.ok(t.end < 66); } });
+test('a calm painter (2.8 seconds for each line) gets more than 85 percent', () => { for (const r of [0, 1]) assert.ok(mean(r, t => painter(t, 2.8, 'due', true)) > 0.85 * mean(r, most)); });
+test('painting whole streets loses most of the coins', () => { assert.ok(mean(0, t => painter(t, 2.2, 'street')) < 0.6 * mean(0, most)); assert.ok(mean(1, t => painter(t, 2.2, 'street')) < 0); });
+test('in the rain, painting as soon as frames appear fails', () => assert.ok(mean(1, t => painter(t, 2.2, 'seen')) < 0.2 * mean(1, most)));
+test('where lines cross, a can paints only its own line', () => { const c = { dots: [[10, 10], [12, 10], [50, 50]], lines: [{ kind: 0, dots: [0] }, { kind: 2, dots: [1, 2] }] }; assert.deepEqual([under(c, [11, 10], 0), under(c, [11, 10], 2), under(c, [11, 10], 4), under(c, [30, 30], 0)], [[0], [1], [0, 1], []]); });
+test('same code, same streets', () => assert.deepEqual(makeGame(5), makeGame(5)));
+test('stars', () => assert.deepEqual([stars(330, 460), stars(200, 460), stars(100, 460)], [3, 2, 1]));

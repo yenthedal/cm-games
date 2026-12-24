@@ -8,11 +8,14 @@ const inside = (hole, [x, y]) => Math.abs(x - hole.x) <= HOLE / 2 && Math.abs(y 
 export const fresh = (paint, i, kind, now, round) => { const p = paint[i]; return !!p && p.kind === kind && now - p.t <= FADE[round]; };
 // Which lines of a hole can the digger see?
 export const dig = (street, hole, paint, now) => hole.lines.map(l => ({ line: l.line, kind: street.lines[l.line].kind, ok: l.dots.every(i => fresh(paint, i, street.lines[l.line].kind, now, street.round)) }));
+// Dots under the finger. Where lines cross, the can only paints its own line, so a second swipe never spoils the first one.
+export const under = (street, p, can) => { const near = street.dots.flatMap((d, i) => Math.hypot(d[0] - p[0], d[1] - p[1]) <= 5.5 ? [i] : []), own = near.filter(i => street.lines.some(l => l.kind === can && l.dots.includes(i))); return own.length ? own : near; };
 export const worth = list => list.reduce((a, l) => a + (l.ok ? GOOD : -KINDS[l.kind].hit), 0);
 export const most = street => street.holes.reduce((a, h) => a + h.lines.length * GOOD, 0);
 export function makeStreet(r, round) {
   for (;;) {
     const kinds = r.shuffle([0, 1, 2, 3, 4]), across = r.shuffle([20, 45, 70, 92]).slice(0, 3), down = r.shuffle([20, 50, 80]).slice(0, 2), dots = [], lines = kinds.map((kind, i) => { const j = r.int(-1, 1) * 9, at = r.int(3, 6) * 10; const c = i < 3 ? across[i] + r.int(-3, 3) : down[i - 3] + r.int(-4, 4), pts = i < 3 ? [[7, c], [at, c], [at, c + j], [93, c + j]] : [[c, 7], [c, at], [c + j, at], [c + j, 101]], use = j ? pts : [pts[0], pts[3]], d = walk(use), from = dots.length; dots.push(...d.map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10])); return { kind, pts: use, dots: d.map((_, q) => from + q) }; });
+    const ends = lines.flatMap(l => [l.pts[0], l.pts[l.pts.length - 1]]); if (ends.some((a, i) => ends.some((b, q) => q < i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 13))) continue;
     const holes = []; let guard = 0; while (holes.length < DIGS && guard++ < 400) { const h = { x: r.int(18, 82), y: r.int(18, 90) }; h.lines = lines.flatMap((l, line) => { const d = l.dots.filter(i => inside(h, dots[i])); return d.length ? [{ line, dots: d }] : []; }); if (!h.lines.length || h.lines.length > (holes.length < 1 ? 1 : 3) || h.lines.some(l => l.dots.length < 2) || holes.slice(-3).some(o => Math.abs(o.x - h.x) < HOLE + 3 && Math.abs(o.y - h.y) < HOLE + 3)) continue; const n = holes.length; h.due = Math.round((FIRST + n * EVERY[round] + (n ? r.int(-10, 10) / 10 : 0) + LEAD[round] - LEAD[0]) * 10) / 10; h.from = Math.max(0.5, h.due - LEAD[round] + (round ? r.int(-3, 3) : 0)); holes.push(h); }
     const count = holes.reduce((a, h) => a + h.lines.length, 0); if (holes.length < DIGS || count < 15 || count > 19) continue; return { round, lines, dots, holes, end: holes[DIGS - 1].due + 1.5 };
   }

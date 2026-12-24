@@ -43,7 +43,7 @@ My choice, to cover ideas the first 23 do not. Same branch, same steps.
 - [x] 29 Crane Master
 - [x] 38 Pass or Break
 - [x] 52 Tool Shop
-- [ ] 56 Colour Code
+- [x] 56 Colour Code
 
 ## Steps for each game
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot

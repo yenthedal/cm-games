@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colour Code</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%234b4d4c' d='M0 0h20v20H0z'/><path stroke='%23ffd91a' stroke-width='3' d='M1 5h18'/><path stroke='%23ff3b30' stroke-width='3' d='M1 10h18'/><path stroke='%232f8dff' stroke-width='3' d='M1 15h18'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Colour Code</h1>
+      <p class="story">The digger only looks at paint. No paint, no mercy.</p>
+      <ol class="rules"><li>Orange frames show <b>where the digger comes next</b>, and in how many seconds.</li><li>Pick the can with the sign you see on the metal covers. <b>Swipe along the chalk dots inside the frame.</b></li><li>A line the digger can see: +10. A line it cannot see: a hole in a pipe, and up to <b>40 coins less</b>.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Shake the can</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Coins<b id="cash">0</b></div><b id="time">0:52</b></header>
+    <div class="view"><svg id="road" viewBox="0 0 100 108"></svg><div id="rain" hidden></div></div>
+    <div class="panel"><p id="say" role="status"></p><div id="cans" role="group" aria-label="Cans"></div><button type="button" class="go" id="go" hidden>Next street</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The digger can read</h2><p id="byline"></p>
+    <div class="duo"><ul id="table"></ul><figure id="best"></figure></div>
+    <div class="slab"><h3>You were marking utilities</h3><p><b>Utility marking</b>: before digging, every known pipe and cable is painted on the ground in a fixed colour. Yellow is gas, red is power, blue is water, orange is telecom, and green is sewer. Many countries use these colours. <b>Check the code of your own country and client.</b></p><p>Paint has an <b>expiry date</b>. Traffic and rain take it away. If the work comes later than the marks, the marks must be made again.</p></div>
+    <div class="pair"><div><h3>Why painting everything first failed</h3><p>Most of that paint was never read by anybody. In the rain it was gone before the digger came. The right question is simple: where do we dig next, and will the paint still be there?</p></div><div><h3>On a real site</h3><p>A street is marked on Monday. The digger arrives eleven days and two storms later. The operator sees no yellow, and digs. The survey was perfect. The marks were not there any more, and nobody had the job of looking.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>When did you know the colours without looking at the signs?</li><li>What did you change when the rain began?</li><li>Who checks on your site that the marks are still there, on the morning of the dig?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

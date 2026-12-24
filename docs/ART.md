@@ -74,6 +74,7 @@ Photos must not show recognisable faces, company names or confidential sites wit
 | 29 | Crane Master | Folded paper on a brown cutting table | Facets in white, vermilion, sage, mustard and slate, printed grid of the cutting mat, heavy geometric letters | A paper bird turns with a long arm, parcels swing on its tip and snap into place. Paper folds, wood blocks and thumb piano |
 | 38 | Pass or Break | A pottery yard in Jaipur | Chalk white tiles, one cobalt brush, turquoise borders and a little yellow. Round brush letters | A pot grows from clay to blue glaze, shakes when it is broken, and joins the shelf. Knocks on pots, a kiln and a santoor |
 | 52 | Tool Shop | A page from an old mail-order catalogue | Black engravings with hatched shadows on cream paper, double rules, fat display letters, one red ink | Stamps land on each job, the page turns, coins ring. A brass till, a rubber stamp and a barrel organ |
+| 56 | Colour Code | A street from above | Dark asphalt, worn road paint, five very bright spray colours with signs, stencil capitals | Paint follows the finger, a digger jumps in and bites, rain washes marks away. Rattling cans, diesel and a clay-pot beat |
 
 For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
 
