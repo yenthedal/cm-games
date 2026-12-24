@@ -45,11 +45,24 @@ My choice, to cover ideas the first 23 do not. Same branch, same steps.
 - [x] 52 Tool Shop
 - [x] 56 Colour Code
 
+## Fourth batch (10 games, asked for on 24 December)
+My choice again. Game 60 waits, because it needs the owner's own framework (8 events, 5 tiers).
+- [x] 8 Monsoon Race (Warli wall painting)
+- [ ] 9 Guess the Price (fairground bulbs)
+- [ ] 19 Fine Print (a genie's contract, miniature painting)
+- [ ] 33 Promise Keeper (fridge door with magnets)
+- [ ] 36 Stop the Fall (silent film)
+- [ ] 40 Permit Please (knitted visitors)
+- [ ] 41 Clash Hunt, to be renamed (neon tubes)
+- [ ] 50 Build to Last, to be renamed (1950s house brochure)
+- [ ] 54 How Sure Are You? (playing cards on green cloth)
+- [ ] 58 Thread the Pipe (old phone screen)
+
 ## Steps for each game
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-33 games (8 + 15 + 10) are built as drafts. Next: play them with real people, starting with "Check first" in MORNING.md.
+33 games (8 + 15 + 10) are built as drafts. Building the fourth batch, one game at a time.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 

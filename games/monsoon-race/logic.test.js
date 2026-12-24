@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { WEEKS } from './data.js';
+import { week, solve, choices, run, planner, oneByOne, richest, turns, makeGame, stars, START } from './logic.js';
+const H = (steps, pay = 80) => ({ steps, pay }), v = { houses: [H(['wall', 'roof', 'inside']), H(['wall', 'wall', 'roof', 'inside'])  , H(['wall', 'roof', 'inside'])], sky: Array(WEEKS).fill(0) }, all = Array.from({ length: 25 }, (_, i) => makeGame(i + 1));
+test('a dry week: one step', () => assert.deepEqual(week(v, [0, 0, 0], 0, 1, false, false), { s: [0, 1, 0], pay: 0, note: 'wall', melt: [] }));
+test('rain: no work outside, and open walls melt', () => assert.deepEqual(week(v, [1, 2, 2], 3, 0, true, false), { s: [0, 1, 2], pay: 0, note: 'wet', melt: [0, 1] }));
+test('rain: work inside goes on, and pays with the weeks left', () => assert.deepEqual(week(v, [2, 0, 0], 9, 0, true, false), { s: [3, 0, 0], pay: 80 + 6 * 4, note: 'done', melt: [] }));
+test('the big cloth keeps one house dry for 20 coins', () => assert.deepEqual(week(v, [1, 1, 0], 3, 0, true, true), { s: [2, 0, 0], pay: -20, note: 'roof', melt: [1] }));
+test('a finished house needs nobody', () => assert.equal(week(v, [3, 0, 0], 3, 0, false, false).note, 'late'));
+test('the best plan loses nothing, and no single choice is worth more than its value', () => { for (const g of all.flat(2).slice(0, 40)) { const s = solve(g); assert.ok(Math.abs(run(g, planner, s).lost) < 1e-6); for (const c of choices(g, START, 0)) assert.ok(s.worth(START, 0, c) <= s.value(START, 0) + 1e-9); } });
+test('simple habits lose at least 25 coins in every village', () => { for (const g of all.flat(2)) for (const f of [oneByOne, richest, turns]) assert.ok(run(g, f, g.sol).lost >= 25); });
+test('rain comes earlier in round 2, with a dry break', () => { for (const [a, b] of all) { for (const g of a) assert.ok(g.sky.indexOf(1) >= 8); for (const g of b) { const i = g.sky.indexOf(1); assert.ok(i <= 6 && g.sky.slice(i).includes(0)); } } });
+test('unsure weeks can go both ways', () => { const u = all.flat(2).flatMap(g => g.sky.map((p, i) => p === 0.5 ? g.rain[i] : null)).filter(q => q !== null); assert.ok(u.includes(true) && u.includes(false)); });
+test('same code, same villages', () => assert.deepEqual(makeGame(5)[1][1].houses, makeGame(5)[1][1].houses));
+test('stars', () => assert.deepEqual([stars(20), stars(80), stars(200)], [3, 2, 1]));

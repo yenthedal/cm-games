@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monsoon Race</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%238a3a1e' d='M0 0h20v20H0z'/><path fill='%23f6ecd9' d='M2 9l8 -7l8 7zM4 10h12v8H4z'/><path fill='%238a3a1e' d='M8 12h4v6H8z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Monsoon Race</h1>
+      <p class="story">Three families need a home. The clouds need no invitation.</p>
+      <ol class="rules"><li>Tap a house to work there for one week: walls first, then the roof, then the inside.</li><li>In a rainy week nobody can build outside, and <b>walls without a roof melt</b>. Inside a roof, work goes on.</li><li>A finished house pays its coins, and <b>6 more for each week left</b>. A big cloth for 20 coins keeps one house dry for a week.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Wake the crew</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Week<b id="week">1</b></div><div class="money">Coins<b id="cash">0</b></div><b id="time">2:20</b></header>
+    <svg id="view" viewBox="0 0 360 440" role="group" aria-label="The village and the sky"></svg>
+    <div class="panel"><p id="say" role="status"></p><div id="acts"><button type="button" id="cloth" aria-pressed="false">Big cloth: 20</button><button type="button" id="rest">Rest a week</button></div><button type="button" class="go" id="go" hidden></button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Roofs first, comfort later</h2><p id="byline"></p>
+    <svg id="chart" viewBox="0 0 360 190" role="img" aria-label="Your weeks beside the best weeks"></svg><p id="key"></p>
+    <div class="slab"><h3>You were planning around the season</h3><p><b>Seasonal planning</b>: work that hates rain goes into the dry weeks, and work under a roof waits for the wet ones. Builders say the building must be <b>watertight before the monsoon</b>.</p><p>So the order of work does not only follow the logic of the building. It also follows the calendar. In a schedule, this is done with <b>weather calendars</b> and a clear “closed before the rain” milestone.</p></div>
+    <div class="pair"><div><h3>Why finishing one house first failed</h3><p>It looked tidy, and the first family was happy. But the dry weeks were spent on inside work, which could have waited for the rain. When the rain came, the other houses had no roof, and the crew drank tea.</p></div><div><h3>On a real site</h3><p>A school building is planned to start in March. The contractor plasters two finished classrooms in May, to show the client something nice. In June the rain arrives. The other six rooms have no roof slab, the foundation pits are ponds, and forty people wait for August.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which week did you waste on work that could wait?</li><li>When was the big cloth worth its 20 coins?</li><li>Which jobs on your site must be finished before the monsoon, and who has that date on the wall?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
