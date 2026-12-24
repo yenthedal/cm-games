@@ -46,7 +46,7 @@ First batch, one game per engine: **4, 2, 11, 27, 30, 35, 51, 59**. Test these i
 |---|---|---|---|---|---|
 | 17 | Hot Potato | Pass the risk on | Contract types | Cards | T |
 | 18 | Claim Court | Argue with evidence | EOT, delay claims | Roles | T |
-| 19 | Fine Print | Spot the trap clause | Contract reading | Detective | S |
+| 19 | Three Wishes | Spot the trap clause | Contract reading | Detective | S |
 | 20 | Pick Your Partner | Choose cheapest or best | Contractor selection | Cards | T |
 | 21 | Just One More Thing | Handle a client who keeps asking | Scope creep, variations | Roles | T |
 | 22 | Long Way Home | Order before you need it | Long-lead procurement | Tycoon | S/T |
@@ -81,12 +81,12 @@ Game 27 adapts a well-known lean teaching exercise. Credit the original source i
 | 37 | Near Miss | Find what really caused it | Root cause analysis | Detective | T |
 | 38 | Pass or Break | Check, or carry on | Inspection, rework cost | Tycoon | S |
 | 39 | Cube Lottery | Judge a batch from samples | Sampling, acceptance | Cards | S/T |
-| 40 | Permit Please | Approve or reject | Work permits | Arcade | S |
+| 40 | Grandma Says No | Approve or reject | Work permits | Arcade | S |
 
 ## BIM and digital
 | # | Game | What players do | Hidden concept | Engine | Mode |
 |---|---|---|---|---|---|
-| 41 | Clash Hunt | Find it and decide who moves | Clash coordination | Detective, 3D | S/T |
+| 41 | Elbow Room | Find it and decide who moves | Clash coordination | Detective, 3D | S/T |
 | 42 | Build It Backwards | Replay the building | 4D sequencing | Puzzle, 3D | S |
 | 43 | Wrong Version | Work when everyone has a different drawing | CDE, ISO 19650 | Roles | T |
 | 44 | Whisper Model | Pass information down the chain | Information loss | Roles | T |
@@ -99,7 +99,7 @@ Game 27 adapts a well-known lean teaching exercise. Credit the original source i
 | 47 | Secret Agendas | Agree when everyone wants something else | Stakeholders | Roles | T |
 | 48 | Crew Chemistry | Build the right team | Teams, productivity | Cards | S/T |
 | 49 | Carbon Diet | Make the same building with less carbon | Embodied carbon | Puzzle | S |
-| 50 | Build to Last | Choose cheap now or cheap later | Life-cycle cost | Tycoon | S/T |
+| 50 | Cheap Today | Choose cheap now or cheap later | Life-cycle cost | Tycoon | S/T |
 
 ## SUE set
 | # | Game | What players do | Hidden concept | Engine | Mode |

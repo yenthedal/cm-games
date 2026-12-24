@@ -52,17 +52,24 @@ My choice again. Game 60 waits, because it needs the owner's own framework (8 ev
 - [x] 19 Fine Print, now "Three Wishes" (a genie's contract, miniature painting)
 - [x] 33 Promise Keeper (fridge door with magnets)
 - [x] 36 Stop the Fall (silent film)
-- [x] 40 Permit Please (knitted visitors)
-- [x] 41 Clash Hunt, to be renamed (neon tubes)
-- [x] 50 Build to Last, to be renamed (1950s house brochure)
+- [x] 40 Permit Please, now "Grandma Says No" (knitted visitors)
+- [x] 41 Clash Hunt, now "Elbow Room" (neon tubes)
+- [x] 50 Build to Last, now "Cheap Today" (1950s house brochure)
 - [x] 54 How Sure Are You? (playing cards on green cloth)
 - [x] 58 Thread the Pipe (old phone screen)
+
+Choices in this batch:
+- Four titles gave the concept away, so they were changed (see the list).
+- Monsoon Race borrows the look of Warli wall painting. Its notes name the source.
+- Stop the Fall counts falls in coins. The reveal says clearly that a real life has no price.
+- How Sure Are You? gives stars for good decisions, not for lucky cards.
+- Cheap Today leaves out discounting. The reveal says so.
 
 ## Steps for each game
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-33 games (8 + 15 + 10) are built as drafts. Building the fourth batch, one game at a time.
+43 games (8 + 15 + 10 + 10) are built as drafts. Nothing is half done. Next: people play them, or the owner chooses more games.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 
