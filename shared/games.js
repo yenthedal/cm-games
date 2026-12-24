@@ -58,5 +58,6 @@ export const GAMES = [
   { id: 46, slug: 'almost-ready', name: 'Almost Ready', line: 'It has been almost ready since Tuesday.', mode: 'Solo or team', team: true, solo: true, topic: 'Time', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 47, slug: 'secret-agendas', name: 'Secret Agendas', line: 'They all smile. That is the bad sign.', mode: 'Team, or solo', team: true, solo: true, topic: 'People', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 48, slug: 'crew-chemistry', name: 'Crew Chemistry', line: 'Nine good people. Three bad smells.', mode: 'Solo or team', team: true, solo: true, topic: 'People', minutes: 13, better: 'high', show: s => `${s} coins` },
+  { id: 55, slug: 'old-map-new-city', name: 'Old Map, New City', line: 'X marks the spot. So do three other X.', mode: 'Solo or team', team: true, solo: true, topic: 'Underground', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

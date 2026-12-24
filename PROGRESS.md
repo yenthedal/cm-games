@@ -82,7 +82,7 @@ Choices in this batch:
 - [x] 46 Spot the Lag, as "Almost Ready" (rangoli in a courtyard)
 - [x] 47 Secret Agendas (1960s spy film titles)
 - [x] 48 Crew Chemistry (school science chart)
-- [ ] 55 Old Map, New City (tracing paper and coloured pencil)
+- [x] 55 Old Map, New City (tracing paper and coloured pencil)
 
 ## Steps for each game
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
