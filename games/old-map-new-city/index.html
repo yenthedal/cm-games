@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Old Map, New City</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23fbf8ef' d='M0 0h20v20H0z'/><path fill='none' stroke='%238a5a2b' stroke-width='2' d='M4 2v16'/><path fill='none' stroke='%233d8a58' stroke-width='2' stroke-dasharray='3 2' d='M10 2v16'/><path fill='none' stroke='%23c8452f' stroke-width='2.500' d='M12.500 8l5 6M17.500 8l-5 6'/></svg>">
-<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../../shared/learn.css">
 </head>
 <body data-on="start">
 <button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
@@ -33,7 +33,7 @@
   </section>
   <section data-screen="reveal" class="reveal" hidden>
     <h2 data-focus>Not every line was drawn by somebody who looked</h2><p id="byline"></p>
-    <table id="list"></table>
+    <p id="worst"></p><table id="list"></table>
     <div class="slab"><h3>You were judging the reliability of records</h3><p>Under a city lie pipes and cables that were drawn once, moved twice and forgotten. In <b>subsurface utility engineering</b> (SUE) every line on the plan gets a <b>quality level</b>: D for old records, C when it fits to manhole covers, B when it was measured from above, and A when somebody has really seen it.</p><p>You built such levels yourself. Every opened street told you which paper deserves trust, and you <b>weighed</b> the papers instead of counting them. A single good record beats three bad ones that agree.</p></div>
     <div class="pair"><div><h3>Why the majority was wrong across the river</h3><p>In the second round one paper was only a copy. When the original was wrong, both were wrong at the same place, and it looked like proof. Two records are two witnesses only if they looked <b>separately</b>. On a real plan, ask where the line comes from before you count it twice.</p></div><div><h3>On a real site</h3><p>Three plans show the water main on the left side of the road. The contractor digs on the right and hits it. Later it turns out that all three plans were drawn from the same sheet of 1964, and in 1971 the main was moved for a tram that never came. The tea seller at the corner knew. Nobody had asked.</p></div></div>
     <h3>Talk about it</h3><ol class="talk"><li>After how many streets did you trust a paper, and was that enough?</li><li>How did you notice the copy?</li><li>Which drawing on your site was never checked against the ground?</li></ol>
@@ -41,5 +41,6 @@
     <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
   </section>
 </main>
+<script type="module" src="../../shared/learn.js"></script>
 <script type="module" src="main.js"></script>
 </body></html>

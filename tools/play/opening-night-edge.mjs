@@ -6,5 +6,5 @@ export default async ({ page, base, shot, size }) => {
   await page.clock.runFor(301000); await page.clock.runFor(6000);
   console.log(size, 'after timeout, time left', await page.textContent('#time'), 'button', await page.textContent('#go'));
   await page.clock.runFor(60000); await page.clock.runFor(8000); console.log(size, 'screen', await page.evaluate(() => document.body.dataset.on), await page.textContent('#rtotal')); await shot('weak');
-  await page.click('#host'); await page.click('#host'); await page.clock.runFor(500); console.log(size, await page.textContent('.code'), await page.textContent('.why >> nth=1'));
+  await page.click('#help'); await page.click('#host'); await page.click('#host'); await page.clock.runFor(500); console.log(size, await page.textContent('.code'), await page.textContent('.why >> nth=1'));
 };

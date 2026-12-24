@@ -19,6 +19,8 @@
 
 The others are ticked in PROGRESS.md, and each game's NOTES.md names its concept. **Game 60 waits for you**: it needs your own framework of 8 events and 5 tiers.
 
+**New:** a guided start, a Help button, and an ending in 6 pages with 3 decisions that must be answered. Words are in each game's `learn.js`.
+
 ## What was checked
 A script played every game to the end in Chromium at phone, laptop and projector size, with no page errors. Rules and best paths have tests.
 

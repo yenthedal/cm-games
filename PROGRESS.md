@@ -120,3 +120,12 @@ None yet.
 - Later batches, renamed because the old name gave the concept away: Clash Hunt (Elbow Room), Build to Last (Cheap Today), Rent or Own (Rent an Elephant), Claim Court (Not My Fault), Risk Auction (Here Be Monsters), Pull or Push (Ant Traffic), Lego Tower (Some Assembly Required, also a brand name), Near Miss (Nearly), Whisper Model (Pass It On), Spot the Lag (Almost Ready).
 - Games marked "T" in GAMES.md can also be played alone. The game plays the missing people.
 - Crew Chemistry and Old Map, New City judge a choice by what it earns on average, so luck does not cost stars.
+
+## Guidance and learning (added after the first play-test)
+- `shared/learn.js` and `shared/learn.css` work in every game. Words are in `games/<name>/learn.js`: goal, pointers for the guided start, 3 decisions, one rule for the site. In the file the first answer is always the right one; the screen mixes them.
+- **Guided start:** when round 1 opens, the game points at its own parts, one by one. The clock is stopped. It can be skipped.
+- **Help button:** always visible. It stops the clock, repeats the rules, and can show the guided start again. "Host: skip" is now inside Help.
+- **Ending in 6 pages:** how you did and where it cost most, what it is called and why, three decisions, then the real site, one rule and the score code. Next stays closed until the right answer is found. A host can open all pages at once in Help.
+- The decisions do not change the score or the code.
+- A new game needs its own `learn.js`; `shared/learn.test.js` checks it. Browser check: `node tools/tour.mjs <outdir> <game>`.
+

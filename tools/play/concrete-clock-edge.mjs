@@ -5,5 +5,5 @@ export default async ({ page, base, shot, size }) => {
   for (let i = 0; i < 60; i++) { await page.click('#call'); await page.clock.runFor(1000); if (i === 5) { await page.locator('#bays button').nth(9).click(); await page.locator('#bays button').nth(9).click(); await page.locator('#bays button').nth(9).click(); } }
   await shot('waste'); console.log(size, await page.evaluate(() => { const s = concreteClock(); return `wasted ${s.wasted}, filled ${s.bays.filter(Boolean).length}`; }));
   for (let i = 0; i < 65; i++) await page.clock.runFor(4000);
-  await shot('sad'); console.log(size, await page.textContent('#rtitle')); await page.click('#on'); await page.clock.runFor(200); await page.click('#host'); await page.click('#host'); await page.clock.runFor(200); console.log(size, await page.textContent('#byline'));
+  await shot('sad'); console.log(size, await page.textContent('#rtitle')); await page.click('#on'); await page.clock.runFor(200); await page.click('#help'); await page.click('#host'); await page.click('#host'); await page.clock.runFor(200); console.log(size, await page.textContent('#byline'));
 };
