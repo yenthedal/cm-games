@@ -42,7 +42,7 @@ My choice, to cover ideas the first 23 do not. Same branch, same steps.
 - [x] 26 Butterfly
 - [x] 29 Crane Master
 - [x] 38 Pass or Break
-- [ ] 52 Tool Shop
+- [x] 52 Tool Shop
 - [ ] 56 Colour Code
 
 ## Steps for each game

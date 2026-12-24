@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { TOOLS, THINGS } from './data.js';
+import { tool, why, finder, gain, price, best, dearest, everything, one, makeGame, stars } from './logic.js';
+const J = (thing, depth, soil, end = false, pay = 50) => ({ thing, depth, soil, end, pay }), all = Array.from({ length: 40 }, (_, i) => makeGame(i + 1)), flat = all.flat(2);
+test('the cart is blind in wet mud and clay, and below 1.5 m', () => assert.deepEqual([J('gas', 1, 'sand'), J('gas', 1, 'wet'), J('gas', 1, 'clay'), J('gas', 2.5, 'sand')].map(j => why(tool('cart'), j)), ['', 'soil', 'soil', 'deep']));
+test('the clip needs an open end, the hat needs iron, the wand needs power', () => { assert.equal(why(tool('clip'), J('dead', 1, 'wet')), 'end'); assert.equal(why(tool('clip'), J('dead', 1, 'wet', true)), ''); assert.equal(why(tool('hat'), J('cable', 1, 'wet')), 'kind'); assert.equal(why(tool('wand'), J('dead', 1, 'wet')), 'kind'); });
+test('the twigs find nothing', () => { for (const thing of Object.keys(THINGS)) assert.equal(why(tool('twig'), J(thing, 0.4, 'sand', true)), 'kind'); });
+test('the crew uses the tool that costs nothing extra', () => { assert.equal(finder(['vacuum', 'horn'], J('plastic', 1, 'wet')), 'horn'); assert.equal(finder(['vacuum'], J('plastic', 1, 'wet')), 'vacuum'); });
+test('gain: pay, less the price, less every use', () => assert.equal(gain({ jobs: [J('gas', 1, 'wet'), J('plastic', 1, 'wet')] }, ['vacuum', 'horn']), 30 + 50 - 50));
+test('the best bag fits the purse, and simple habits are clearly worse', () => { for (const t of flat) { assert.equal(best(t).v, t.top.v); assert.ok(price(t.top.ids) <= 150); for (const f of [dearest, everything, one]) assert.ok(gain(t, f(t)) <= t.top.v - 15); } });
+test('the famous cart is never needed on the first two rainy pages', () => { for (const g of all) { assert.ok(g[0][0].top.ids.includes('cart') && !g[1][0].top.ids.includes('cart') && !g[1][1].top.ids.includes('cart')); } });
+test('every tool except the twigs is part of a best bag somewhere', () => { for (const t of TOOLS) assert.equal(flat.some(p => p.top.ids.includes(t.id)), t.id !== 'twig', t.id); });
+test('same code, same pages', () => assert.deepEqual(makeGame(5), makeGame(5)));
+test('stars', () => assert.deepEqual([stars(20), stars(60), stars(200)], [3, 2, 1]));

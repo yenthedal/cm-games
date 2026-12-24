@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tool Shop</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23f3ead3' d='M0 0h20v20H0z'/><path fill='none' stroke='%231d1a17' stroke-width='2' d='M2 2h16v16H2z'/><path fill='%23c3301c' d='M10 4l2 4h4l-3 3l1 5l-4 -3l-4 3l1 -5l-3 -3h4z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Tool Shop</h1>
+      <p class="story">Things are hidden in the ground. The catalogue has a wonderful tool for all of them. It says so itself.</p>
+      <ol class="rules"><li>Five hidden things must be found. Buy tools from the page, with <b>150 coins</b> at most.</li><li>The red words are advertising. <b>The small print is true.</b></li><li>Each thing found pays its coins. What you spend on tools is gone.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Open the catalogue</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Purse<b id="purse">150</b></div><div class="money">Earned<b id="cash">0</b></div><b id="time">1:20</b></header>
+    <ul id="jobs"></ul>
+    <div id="shelf" role="group" aria-label="Tools"></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Send the crew</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>No tool sees everything</h2><p id="byline"></p>
+    <p id="case"></p><table id="list"></table>
+    <div class="slab"><h3>You were choosing detection methods</h3><p><b>Detection limits</b>: every way to look into the ground sees some materials, to some depth, in some soils. Radar loses its eyes in wet clay. Locators need metal. Magnets need iron.</p><p>So a good survey combines methods that <b>fail in different ways</b>, and picks them for this soil and these pipes. Where a mistake would be dangerous, a small careful hole shows the truth. Engineers call that <b>potholing</b>.</p></div>
+    <div class="pair"><div><h3>Why the best tool was not the best buy</h3><p>The Echo Cart was excellent, in dry ground and not too deep. After the rain it was an expensive trolley. The cheap tools did one thing each, and did it in any soil. And the vacuum was honest: it charged for every look.</p></div><div><h3>On a real site</h3><p>A road crew orders “one radar survey” for a whole street. The soil is wet clay. The report shows no pipes, and everybody is happy. A plastic gas pipe lies at one metre. The radar did not say “there is nothing”. It said “I cannot see here”, on page nine.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which advert did you believe first?</li><li>What did you buy differently after the rain?</li><li>When a survey finds nothing: what are the two possible reasons?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

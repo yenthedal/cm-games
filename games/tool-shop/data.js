@@ -18,5 +18,5 @@ export const TOOLS = [
   { id: 'twig', name: 'Grandpa’s Twigs', boast: 'Trusted for 4000 YEARS!', small: 'For decoration. Finds nothing. No refunds.', price: 15, sees: [], deep: 0 },
   { id: 'worm', name: 'The Brave Worm', boast: 'Goes where no man fits!', small: 'Crawls through empty pipes. Any depth, any soil.', price: 40, sees: ['hollow'], deep: 9 },
 ];
-export const SAY = { ask: 'Tap the tools you want. They must do the five jobs below.', rain: 'The monsoon is here. Sand and stones are wet mud now.', left: '{n} coins left. Unspent coins stay yours.', poor: 'Not enough coins for that.', send: 'The crew goes out.', idle: 'You bought nothing. The crew played cards.', end: '{n} of {t} things found. {c} coins.', lost: 'Nobody could find it' };
+export const SAY = { ask: 'Tap the tools you want. They must do the five jobs below.', rain: 'The monsoon is here. Most ground is wet mud now.', left: '{n} coins left in the purse.', poor: 'Not enough coins for that.', send: 'The crew goes out.', idle: 'You bought nothing. The crew played cards.', end: '{n} of {t} things found. {c} coins.', lost: 'Nobody could find it' };
 export const ENDS = { 3: ['Reader of small print', 'No advert will ever be safe from you.'], 2: ['A good customer', 'The shop liked you a little too much.'], 1: ['Salesman of the month', 'He bought a boat. Try again.'] };
