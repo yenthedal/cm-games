@@ -1,7 +1,6 @@
-// Numbers and words. Change these to rebalance the game.
-export const GAME_ID = 26, WINDOWS = 3, TIME = [75, 62]; // windows in each round, seconds for each
-export const LEADS = 3; // pieces of lead for each window. Lead makes a pane hold one more broken neighbour
-export const PANES = [19, 24], VALUE = 4; // panes in a window, and coins for each pane that survives because of you
+// Numbers and words. Change these to rebalance the game. The panes are in layouts.js
+export const GAME_ID = 26, WINDOWS = 3, LEADS = 3, VALUE = 4; // windows in each round; pieces of lead for each window; coins for each pane saved
+export const TIME = [[52, 34], [46, 30]]; // seconds for the first and the second try, in each round
 export const NAMES = ['The old chapel', 'The railway station', 'The palace stairs', 'The judge’s hall', 'The tea planter’s club', 'The night market gate'];
-export const SAY = { ask: 'Tap a pane to give it lead. Then let the wind in.', two: 'Two panes are cracked today. The lead is still three.', left: '{n} lead left.', none: 'No lead left. Tap a pane to take it back.', go: 'One pane breaks. Then its neighbours wait.', end: '{b} of {n} panes broke. Without you, it is {w}.', late: 'The wind did not wait.' };
+export const SAY = { ask: 'The butterfly sits on the pane that breaks first. Place three pieces of lead.', two: 'Two butterflies now. The lead is still three.', left: ['No lead left. Tap a leaded pane to take it back.', 'One piece left.', 'Two pieces left.', 'Three pieces left.'], broke: 'You cannot save this one.', end: '{b} of {n} panes broke. Without you, {w}.', again: 'The glazier mends it. You may try once more, and the better try counts.', same: 'That is as good as it gets.', better: 'The first try was better, so it counts.' };
 export const ENDS = { 3: ['Hardly a draught', 'You put the lead where the crack had to pass.'], 2: ['Some fresh air', 'One small pane opened a big door.'], 1: ['An open window', 'The view is better now. Try again.'] };

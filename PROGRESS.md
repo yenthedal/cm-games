@@ -39,7 +39,7 @@ My choice, to cover ideas the first 23 do not. Same branch, same steps.
 - [x] 7 Lucky Dates
 - [x] 15 Time Machine Money
 - [x] 16 Rescue the Project
-- [ ] 26 Butterfly
+- [x] 26 Butterfly
 - [ ] 29 Crane Master
 - [ ] 38 Pass or Break
 - [ ] 52 Tool Shop

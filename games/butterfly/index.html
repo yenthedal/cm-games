@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Butterfly</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23211c19' d='M0 0h20v20H0z'/><path fill='%23f6b93b' d='M10 9Q7 1 1 3Q0 9 7 11Q1 13 4 18Q8 19 10 13Q12 19 16 18Q19 13 13 11Q20 9 19 3Q13 1 10 9z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Butterfly</h1>
+      <p class="story">A butterfly lands on an old window. That is all it takes.</p>
+      <ol class="rules"><li>The pane with the butterfly breaks. Any other pane breaks when <b>as many neighbours are gone as its number says</b>.</li><li>You have three pieces of <b>lead</b>. A pane with lead holds one neighbour more.</li><li>You see everything before it happens. Save as many panes as you can. You get <b>two tries</b>.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Open the shutters</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><div id="stage"></div><div class="money">Coins<b id="cash">0</b></div><b id="time">0:52</b></header>
+    <div class="view"><svg id="window" viewBox="-7 -7 114 134"></svg></div>
+    <div class="panel"><p id="say" role="status"></p><div id="bars" role="img" aria-label="Pieces of lead left"></div><button type="button" class="go" id="go">Let it land</button><button type="button" id="go2" hidden>Keep this</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The butterfly was never the problem</h2><p id="byline"></p>
+    <p>This is the window where you lost the most.</p><div id="pair" style="margin-top:8px"></div>
+    <div class="slab"><h3>You were stopping a cascade</h3><p><b>Cascading risk</b>: one small failure loads its neighbours, they fail too, and soon nobody remembers how it began. The damage depends on the <b>links</b>, not on the size of the first event.</p><p>So you do not strengthen everything, and not simply the weakest part. You look for the few places that every path must pass, and hold those. Engineers call this making a system <b>robust</b>.</p></div>
+    <div class="pair"><div><h3>Why lead beside the crack rarely helped</h3><p>The crack had other ways around. A pane beside it held for a moment, then lost one more neighbour and fell. The best places were often two or three steps away, where many paths come together.</p></div><div><h3>On a real site</h3><p>A steel drawing arrives four days late. The welder is sent to another job, the crane booking passes, the next crane is free in three weeks, and by then the rains begin. The report says: delay caused by weather. It was one drawing, and no spare crane date.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Where did you put your lead in the first try, and where in the second?</li><li>Which pane looked harmless and was not?</li><li>Where in your project do many paths pass through one person or one machine?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

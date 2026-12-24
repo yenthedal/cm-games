@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { crash, broken, best, beside, weakest, links, shapes, touching, makeGame, stars } from './logic.js';
+import { LAYOUTS } from './layouts.js';
+const row = { pts: [0, 1, 2, 3, 4], near: [[1], [0, 2], [1, 3], [2, 4], [3]], hold: [0, 1, 1, 1, 1], first: [0] }, all = Array.from({ length: 14 }, (_, i) => makeGame(i + 1)).flat(2);
+test('a row of five falls one after the other', () => assert.deepEqual(crash(row, []), [[0], [1], [2], [3], [4]]));
+test('lead on pane 1 stops the row', () => assert.equal(broken(row, [1]), 1));
+test('a pane with number 2 waits for two broken neighbours', () => { const w = { pts: [0, 1, 2], near: [[1], [0, 2], [1]], hold: [0, 2, 1], first: [0] }; assert.equal(broken(w, []), 1); assert.equal(broken({ ...w, first: [0, 2] }, []), 3); });
+test('the fast search and the plain rules agree', () => { for (const g of all.slice(0, 6)) { const b = best(g); assert.equal(broken(g, b.lead), b.n); let low = 99; const f = g.pts.map((_, i) => i).filter(i => !g.first.includes(i)); for (const a of f) for (const c of f) for (const d of f) if (a < c && c < d) low = Math.min(low, broken(g, [a, c, d])); assert.equal(low, b.n); } });
+test('panes share a clear edge or nothing', () => { for (const p of LAYOUTS.flat()) { const e = touching(p, shapes(p)).flat().filter(v => v > 0); assert.ok(Math.min(...e) >= 5.5); const n = links(p); n.forEach((l, i) => l.forEach(j => assert.ok(n[j].includes(i)))); } });
+test('three pieces of lead save at least half, simple habits much less', () => { for (const g of all) { assert.ok(g.all >= g.pts.length * 0.7); assert.ok(g.top.n <= g.pts.length * 0.45); assert.ok(broken(g, beside(g)) >= g.top.n + 3 && broken(g, weakest(g)) >= g.top.n + 3); } });
+test('two butterflies never sit on neighbours', () => { for (const g of all) if (g.first.length === 2) assert.ok(!g.near[g.first[0]].includes(g.first[1])); });
+test('same code, same windows', () => assert.deepEqual(makeGame(5), makeGame(5)));
+test('stars', () => assert.deepEqual([stars(3), stars(12), stars(30)], [3, 2, 1]));

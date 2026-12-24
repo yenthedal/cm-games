@@ -70,6 +70,7 @@ Photos must not show recognisable faces, company names or confidential sites wit
 | 7 | Lucky Dates | A parrot fortune-teller on the pavement | Green printed cloth, glass marbles, a tear-off calendar with fat black numbers and red Sundays | A parrot swings, marbles hop out of rows, calendar days are crossed out. Plucked strings, glass and squawks |
 | 15 | Time Machine Money | An old space comic | Newsprint with printed dots in red, teal and yellow, thick ink panels, loud capitals | Coins slide back along the years and shrink, bursts pop with words. Wobbling saw, ray guns and a cheap organ |
 | 16 | Rescue the Project | A river steamer yard, printed in two inks | Teal and orange on rough paper, overprint nearly black, slightly off register. Crate stencil letters | Boats crawl along a river strip, bars fill, smoke puffs. Pistons, telegraph bell, horn and accordion |
+| 26 | Butterfly | A dark stone hall with a stained-glass window | Ruby, deep blue, green, amber and brown glass with thick black lead, each colour with its own grain. Round old letters | Panes shatter in waves, the evening shines through, a butterfly folds its wings. Ringing glass, a lead hammer and a small organ |
 
 For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
 
