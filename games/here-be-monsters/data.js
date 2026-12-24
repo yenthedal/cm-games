@@ -1,0 +1,10 @@
+// Numbers and words. Change these to rebalance the game.
+export const GAME_ID = 23, TRIPS = 3, DANGERS = 5, TIME = [90, 85], PURSE = [120, 45], REST = 3, HARBOUR = 60; // voyages in a round, dangers, seconds, purse, what you still lose when insured, pay on arrival
+// id: name, one line, words for going around, words for a guard
+export const BEASTS = {
+  kraken: ['The Kraken', 'Eight arms, no manners.', 'Row around him', 'Feed him first'], siren: ['Sirens', 'They sing. All in different keys.', 'Sail around', 'Wax in all ears'], snake: ['The Long Snake', 'It takes a week to pass.', 'Go the other way', 'Tickle its middle'], pirates: ['Pirates', 'They have a union and a lunch break.', 'Take the long way', 'Come at lunch'], fog: ['The Grey Soup', 'You can stand a spoon in it.', 'Wait outside', 'Ring all bells'], whirl: ['The Big Drain', 'Somebody pulled the plug.', 'Hug the coast', 'Row backwards'], turtle: ['Island That Swims', 'It is on the map. Sometimes.', 'Do not land', 'Knock first'], customs: ['Customs Officer', 'He has a form for each onion.', 'Land at night', 'Bring sweets'], reef: ['The Teeth', 'Rocks. They have been waiting.', 'Go far around', 'Man with a stick'], gull: ['Ten Thousand Gulls', 'They only want your lunch.', 'Turn away', 'Hats for all'],
+};
+export const HOW = { avoid: 'Go around', insure: 'Insurance', guard: 'Guard', hope: 'Hope' };
+export const SEAS = ['The Sea of Perhaps', 'Gulf of Regret', 'The Wrong Ocean', 'Bay of Small Print', 'The Damp', 'Uncle’s Lake'];
+export const SAY = { ask: 'Tap a monster on the map. What will you do about it?', ask2: 'New: your purse is small. If it is empty, the ship is gone.', ready: 'All five have a plan. Lift the anchor?', out: '{n} asleep.', met: '{n}: −{c}.', safe: '{n}: nothing to pay.', home: 'Harbour! You bring home {c}.', lost: 'The purse is empty. The ship now belongs to the fish.', idle: 'Nobody made a plan. The crew hopes very hard.' };
+export const ENDS = { 3: ['They name a gull after you', 'A very careful gull.'], 2: ['Home, slightly wet', 'The map has a new stain.'], 1: ['The fish say thank you', 'Good ship. They kept the curtains.'] };

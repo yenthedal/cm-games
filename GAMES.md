@@ -54,7 +54,7 @@ First batch, one game per engine: **4, 2, 11, 27, 30, 35, 51, 59**. Test these i
 ## Risk
 | # | Game | What players do | Hidden concept | Engine | Mode |
 |---|---|---|---|---|---|
-| 23 | Risk Auction | Buy protection, then face events | Risk response | Auction | T |
+| 23 | Here Be Monsters | Buy protection, then face events | Risk response | Auction | T |
 | 24 | Storm Shield | Place limited shields | Probability x impact | Map | S |
 | 25 | Rainy Day Jar | Spend or save | Contingency | Tycoon | S/T |
 | 26 | Butterfly | Trace one small failure | Cascading risk | Puzzle | S |

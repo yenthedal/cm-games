@@ -88,6 +88,7 @@ Photos must not show recognisable faces, company names or confidential sites wit
 | 13 | Rent an Elephant | Block print on cotton | Madder red, black and ochre stamps on unbleached cloth, patterns cut out of each figure, a border of leaves | Stamps thump down, squares fill, a band of ochre walks through the weeks, flowers fall at the end. Dhol, brass and elephant bells |
 | 18 | Not My Fault | A small-town newspaper | Black ink on grey paper, halftone pictures, a blackletter masthead and very serious headlines. One red stamp | Days are marked with a pen, the hammer falls, the judge changes his face, newspapers fly at the end. Typewriter, press and a goat |
 | 20 | Pick Your Partner | A constructivist circus poster | Red, black and cream only, heavy capitals, diagonals, heads made of circles and wedges, half in shadow | Two trapezes swing, the acrobat turns in the air and is caught or bounces in the net, paper shapes shoot from both sides. Circus organ, snare roll, telephone |
+| 21 | Just One More Thing | Wax crayon on sugar paper | Dark grey-green paper, zigzag wax fills that miss the line, a king and a castle as a six-year-old sees them | New things grow out of the ground with a bounce until the castle is crowded, the king changes his face, scribbles fall at the end. Recorder, toy drum and a kazoo king |
 
 For each later game, add a row before building. It must differ from every existing row in at least 4 of these: material, colours, lettering, camera view, movement, sound.
 

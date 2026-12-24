@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Just One More Thing</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%2346534b' d='M0 0h20v20H0z'/><path fill='%23f4c63d' stroke='%23f3efe2' d='M3 16L2 5l5 4l3-6l3 6l5-4l-1 11z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Just One More Thing</h1>
+      <p class="story">You are building a castle. The king is very happy with it. He has only one small wish. Nine times.</p>
+      <ol class="rules"><li>A wish that is <b>in the drawing</b> is already paid. Just give it. A price or a no makes him furious: <b>−2 hearts</b>.</li><li>If it is <b>not</b>, choose: a gift, a price, or no.</li><li>No hearts: thrown out, −40. No spare days left: 8 for each late day. Each heart at the end pays 6.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Bow</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="stage"></span><div class="money">Coins<b id="cash">0</b></div><b id="time">0:28</b></header>
+    <div class="view"><svg id="scene" viewBox="0 0 360 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+    <div class="sheet"><h3>The drawing you both signed</h3><ul id="plan"></ul></div>
+    <div class="throne"><div id="king" aria-hidden="true"></div><div id="bubble" role="status"><p id="what"></p><div id="pic"></div><p id="size"></p></div></div>
+    <div class="facts"><span id="mood" role="img"></span><span>spare time: <b id="spare"></b></span></div>
+    <div class="panel"><p id="say" role="status"></p><div class="ans"><button type="button" id="gift">Give it<small></small></button><button type="button" id="price">For a price<small></small></button><button type="button" id="no">No<small></small></button></div><button type="button" class="go" id="next" hidden></button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>A small wish has many cousins</h2><p id="byline"></p>
+    <table id="list"></table>
+    <div class="slab"><h3>You were controlling the scope</h3><p><b>Scope</b> is everything that was agreed, and nothing else. When it grows bit by bit, without a new price and a new date, it is called <b>scope creep</b>. No single wish is a problem. The sum of them is.</p><p>A change outside the scope is a <b>variation</b>. It can be a gift, paid work, or a polite no. All three are fine if somebody <b>decided</b> it. First look into the contract drawing, then price the money <b>and</b> the days, then write it down before the work starts.</p></div>
+    <div class="pair"><div><h3>Why gifts became expensive</h3><p>The first time, a small gift was a cheap way to buy a good mood. The second time the king talked about it, and everything afterwards grew. A gift is also a price list for the next wish. Early gifts cost most, because more wishes come after them.</p></div><div><h3>On a real site</h3><p>A client asks for one more socket in each room. It is only a socket, so nobody writes anything. Then the sockets need another cable route, the walls are opened, the plaster is late, and the painter comes twice. In the last meeting the client asks, honestly surprised, why the job is four weeks late.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which wish did you pay for, although it was not yours to pay?</li><li>When is a gift to the client good business?</li><li>What was the last small extra on your site, and where is it written down?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

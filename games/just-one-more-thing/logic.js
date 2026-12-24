@@ -2,7 +2,7 @@
 import { rng } from '../../shared/random.js';
 import { WISHES, MOOD, MAX, SPARE, LATE, TIP, OUT, GROW, BASE, INSIDE, PLAN, EXTRA } from './data.js';
 export const DO = ['gift', 'price', 'no'];
-export const profit = c => Math.ceil(c / 3);
+export const profit = c => Math.ceil(c / 2);
 export const start = () => ({ mood: MOOD, days: SPARE, gifts: 0 });
 export const cost = (w, s, round) => w.cost + (round ? GROW * s.gifts : 0);
 // One answer: coins now and the new state. mood 0 ends the round
@@ -33,4 +33,4 @@ export function makeRound(r, round) {
   }
 }
 export const makeGame = seed => { const r = rng(seed * 4943 + 21); return [0, 1].map(k => makeRound(r, k)); };
-export const stars = lost => lost <= 12 ? 3 : lost <= 40 ? 2 : 1;
+export const stars = lost => lost <= 10 ? 3 : lost <= 35 ? 2 : 1;
