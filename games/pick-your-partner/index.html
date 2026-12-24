@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pick Your Partner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23efe4c8' d='M0 0h20v20H0z'/><path fill='%23cf2a1e' d='M0 14L20 6v14H0z'/><path fill='%23191716' d='M5 0h3l8 20h-5z'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Pick Your Partner</h1>
+      <p class="story">You jump. Somebody has to catch you. Four people are interested, and one of them is awake.</p>
+      <ol class="rules"><li>Pick a catcher for each show. You keep the pay, <b>minus the fee</b>.</li><li>Every mark that is <b>needed but missing</b> is 1 chance in 10 to fall.</li><li>A fall costs 100. The net is included.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Climb up</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="stage"></span><div class="money">Coins<b id="cash">0</b></div><b id="time">0:45</b></header>
+    <div class="show"><svg id="scene" viewBox="0 0 360 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><h2 id="act"></h2></div>
+    <div class="facts"><span id="need"></span><span>pay <b id="pay"></b></span></div>
+    <ul id="men" aria-label="Catchers"></ul>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Jump</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The cheapest hand may let go</h2><p id="byline"></p>
+    <table id="list"></table>
+    <div class="slab"><h3>You were selecting a contractor</h3><p>In <b>contractor selection</b>, the lowest price is not the lowest cost. A low bid with weak experience, few people or bad timing comes back as delay, repair and disputes. <b>Best value</b> adds the likely cost of trouble to the price, and compares the totals.</p><p>Skill beyond what the job needs is not worth extra money either. And what a bidder writes about himself is advertising. <b>Prequalification</b> and <b>reference checks</b> cost a little time, and are most useful for the two or three bidders who could really win.</p></div>
+    <div class="pair"><div><h3>Why the poster was not enough</h3><p>On the first tour every mark was true, and simple adding was enough: fee plus 10 for each missing mark. On the second tour one weak spot could be hidden behind a boast. Calling everybody was too expensive. Calling nobody was a jump in the dark. Calling the one you were about to pick was usually right.</p></div><div><h3>On a real site</h3><p>A town takes the lowest bid for a sewer, 22% below the second. The photos in the offer show a beautiful tunnel, built by another company. After four months half of the crew is gone. The second bidder finishes the work, for more than his first price. One phone call to the last client would have taken ten minutes.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Did you ever pay for skill that the show did not need?</li><li>Whom did you call first, and why?</li><li>What would you ask the last client of a contractor, if you had only one question?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

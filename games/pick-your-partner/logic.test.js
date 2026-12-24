@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { NAMES, CALL } from './data.js';
+import { missing, risk, LIES, truth, known, spread, guess, pick, plan, callLoss, pickLoss, falls, coins, cheap, star, poster, best, callAll, blind, makeGame, stars } from './logic.js';
+const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ${b}`), G = Array.from({ length: 40 }, (_, i) => makeGame(i + 1)), avg = (r, f) => G.reduce((a, g) => a + g[r].reduce((b, s) => b + f(s).loss, 0), 0) / G.length;
+const man = (fee, marks, lie = []) => ({ name: 'X', fee, marks, lie }), S = (men, round = 0, need = [3, 3, 3]) => ({ round, need, men, pay: 100, roll: 0.15 });
+test('only marks below the need count', () => { assert.equal(missing([5, 2, 1], [3, 3, 3]), 3); near(risk(3), 0.3); near(risk(12), 0.9); });
+test('fee + 10 for each missing mark', () => near(known(S([]), man(40, [5, 2, 1])), 70));
+test('a boast is 3 marks too high', () => { assert.deepEqual(truth(man(1, [5, 4, 2], [0, 2])), [2, 4, 0]); near(LIES.reduce((a, [, p]) => a + p, 0), 1); });
+test('a mark far above the need is safe for small needs', () => { const s = S([], 1, [2, 2, 2]); assert.ok(spread(s, man(30, [5, 5, 5])).every(([v]) => v === 30)); });
+test('round 1: pick the smallest sum', () => { const s = S([man(20, [1, 1, 3]), man(45, [3, 3, 3]), man(80, [5, 5, 5])]); assert.equal(pick(s), 1); assert.equal(cheap(s), 0); near(pickLoss(s, [], 0), 15); near(pickLoss(s, [], 1), 0); });
+test('a call is worth it only if the answer can change the choice', () => { const s = S([man(30, [3, 3, 3]), man(200, [3, 3, 3])], 1); assert.equal(plan(s, [false, false]).act, -1); near(callLoss(s, [false, false], 1), CALL); });
+test('a call pays when the runner-up is close', () => { const s = S([man(30, [3, 3, 3]), man(35, [3, 3, 3])], 1); assert.ok(plan(s, [false, false]).act >= 0); near(callLoss(s, [false, false], plan(s, [false, false]).act), 0); });
+test('knowing the truth replaces the guess', () => { const s = S([man(30, [3, 3, 3], [0]), man(35, [3, 3, 3])], 1); assert.ok(guess(s, [false, false], 0) > 30); near(guess(s, [true, false], 0), 60); });
+test('the best plan loses nothing, all habits lose', () => { for (const r of [0, 1]) { near(avg(r, best), 0); assert.ok(avg(r, s => blind(s, cheap)) > 40); assert.ok(avg(r, s => blind(s, star)) > 15); } near(avg(0, s => blind(s, poster)), 0); assert.ok(avg(1, s => blind(s, poster)) > 25); assert.ok(avg(1, s => blind(s, pick)) > 20); assert.ok(avg(1, callAll) > 15); });
+test('falling costs 100 and calls cost 3, same code same circus, stars', () => { const s = S([man(40, [3, 3, 1]), man(40, [3, 3, 3])]); assert.ok(falls(s, 0)); assert.equal(coins(s, 0, 1), -43); assert.equal(coins(s, 1, 0), 60); assert.equal(new Set(NAMES).size, 20); assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(5), stars(30), stars(80)], [3, 2, 1]); });

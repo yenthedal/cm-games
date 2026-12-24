@@ -13,7 +13,7 @@ export const spread = (s, c) => LIES.map(([l, p]) => [price(c.fee, missing(less(
 const avg = l => l.reduce((a, [v, p]) => a + v * p, 0);
 // What you expect to pay for a catcher with what you know now. called: list of true/false
 export const guess = (s, called, i) => s.round && !called[i] ? avg(spread(s, s.men[i])) : known(s, s.men[i]);
-export const pick = (s, called) => { const v = s.men.map((_, i) => guess(s, called, i)); return v.indexOf(Math.min(...v)); };
+export const pick = (s, called = []) => { const v = s.men.map((_, i) => guess(s, called, i)); return v.indexOf(Math.min(...v)); };
 // Smallest average cost from here on, when every next step is right. Only the best known price and the set of uncalled men matter
 export function plan(s, called) {
   const open = s.round ? s.men.map((_, i) => i).filter(i => !called[i]) : [], sp = s.men.map(c => spread(s, c)), ev = sp.map(avg), memo = new Map(), best0 = Math.min(1e9, ...s.men.map((_, i) => !s.round || called[i] ? known(s, s.men[i]) : 1e9));
@@ -37,7 +37,7 @@ export function makeShow(r, round, act, names) {
     const need = [0, 0, 0].map(() => r.int(2, 4)), men = Array.from({ length: 4 }, (_, i) => { const marks = [0, 0, 0].map(() => r.int(round ? 2 : 1, MARKS)), k = r.int(0, 2); return { name: names[i], marks, fee: Math.max(8, 5 * Math.round((14 + 3.2 * marks.reduce((a, b) => a + b) + r.int(-14, 14)) / 5)), lie: round ? r.pick(LIES.filter(([l]) => l.length === k))[0] : [] }; }), s = { round, act, need, men, roll: r.next() };
     if (new Set(men.map(c => c.fee)).size < 3) continue; const v = round ? plan(s, [false, false, false, false]).v : known(s, men[pick(s, [])]); if (v > 75) continue;
     if (!round) { const g = men.map(c => known(s, c)).sort((a, b) => a - b); if (g[1] - g[0] < 4) continue; }
-    const c = blind(s, cheap).loss, b = blind(s, star).loss, p = blind(s, poster).loss; if (c < 8 && r.next() < 0.7 || b < 6 && r.next() < 0.6 || (round && p < 4 && r.next() < 0.8)) continue;
+    const c = blind(s, cheap).loss, b = blind(s, star).loss, p = blind(s, poster).loss; if (round && blind(s, x => pick(x, [])).loss < 3 && r.next() < 0.9) continue; if (c < 8 && r.next() < 0.7 || b < 6 && r.next() < 0.6 || (round && p < 4 && r.next() < 0.8)) continue;
     return { ...s, pay: Math.round(v) + 40 };
   }
 }
