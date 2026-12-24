@@ -39,4 +39,4 @@ export function makeLab(r, round, ids) {
     const l = { round, people, bonds, skills: Array.from({ length: DAYS }, () => people.map(p => mood(r, p.base))), cost: 0 }; let s = 0; for (let k = 0; k < 60; k++) s += work(l, k % DAYS, r.shuffle([...Array(9).keys()])); l.cost = Math.round(s / 60); return l; }
 }
 export const makeGame = seed => { const r = rng(seed * 5923 + 48), a = r.shuffle(PEOPLE.map(p => p[0])), b = r.shuffle(PEOPLE.map(p => p[0])); return [makeLab(r, 0, a.slice(0, 9)), makeLab(r, 1, b.slice(0, 9))]; };
-export const stars = lost => lost <= 16 ? 3 : lost <= 50 ? 2 : 1;
+export const stars = lost => lost <= 16 ? 3 : lost <= 60 ? 2 : 1;

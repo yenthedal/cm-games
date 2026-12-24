@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crew Chemistry</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23efe3c4' d='M0 0h20v20H0z'/><path fill='%237a4b26' d='M0 0h20v3H0zM0 17h20v3H0z'/><path stroke='%2322261f' stroke-width='2' d='M6 10h8'/><circle cx='6' cy='10' r='4' fill='%23d9663b' stroke='%2322261f'/><circle cx='14.500' cy='10' r='3.500' fill='%235d9aa5' stroke='%2322261f'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Crew Chemistry</h1>
+      <p class="story">Nine people, three tables. Some mix well, and some should not share a bench.</p>
+      <ol class="rules"><li>Tap two people to <b>swap</b> them. A table is worth its three numbers plus the three lines between its people.</li><li>The lines come from the <b>chart</b>: it shows which signs like each other.</li><li>Table 1 counts <b>three times</b>, table 2 twice, table 3 once. Moods change every day.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Light the burner</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="stage"></span><div class="money">Coins<b id="cash">0</b></div><b id="time">1:08</b></header>
+    <div id="lab"><svg id="bonds" viewBox="0 0 360 300" preserveAspectRatio="none" aria-hidden="true"></svg><div id="sums" aria-hidden="true"></div><div id="people"></div></div>
+    <div class="foot"><table id="chart"></table><p id="sum"></p><p id="say" role="status"></p><button type="button" class="go" id="go">Start work</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>The strongest nine are not the strongest three</h2><p id="byline"></p>
+    <div id="both"></div>
+    <div class="slab"><h3>You were building teams for productivity</h3><p><b>Productivity</b> is what a crew produces in an hour. It is not the sum of its people. Two good workers who wait for each other, or fight, produce less than two average ones who do not need to talk.</p><p><b>Crew composition</b> looks at skills and at bonds together, and puts the best mix where the work counts most. On a schedule that is the <b>critical</b> work. And a crew that knows each other needs fewer words: this is called <b>team stability</b>, and it grows only if you leave it alone.</p></div>
+    <div class="pair"><div><h3>Why the best crew of the day was not the best crew</h3><p>In the first experiment every day started from zero, so each morning you could mix again. In the second one, people who had worked together were worth more. A swap for a slightly better number then broke two lines of trust. Most mornings the right move was to change almost nothing.</p></div><div><h3>On a real site</h3><p>A manager moves the best bar bender to every crew that is late. After a month all crews are late, and the bar bender is tired. Then three fixed crews are made, with one strong hand each and nobody who shouts at the other. In the third week they pass the old number. Nobody got faster. They just stopped explaining.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>Which strong person made a table weaker?</li><li>When did you leave a crew alone although the numbers said swap?</li><li>Which two people on your site should always, or never, share a scaffold?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

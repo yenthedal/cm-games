@@ -81,7 +81,7 @@ Choices in this batch:
 - [x] 44 Whisper Model, as "Pass It On" (telegram forms)
 - [x] 46 Spot the Lag, as "Almost Ready" (rangoli in a courtyard)
 - [x] 47 Secret Agendas (1960s spy film titles)
-- [ ] 48 Crew Chemistry (school science chart)
+- [x] 48 Crew Chemistry (school science chart)
 - [ ] 55 Old Map, New City (tracing paper and coloured pencil)
 
 ## Steps for each game

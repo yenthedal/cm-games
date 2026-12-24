@@ -1,0 +1,7 @@
+// Numbers and words. Change these to rebalance the game.
+export const GAME_ID = 55, STREETS = 8, TIME = [32, 32], SPOTS = 6, DIG = 5, PRIZE = 20; // streets in a round, seconds, places across the street, price of a hole, prize for the pipe
+export const RIGHT = [[0.9, 0.65, 0.4, 0.15], [0.85, 0.6, 0.35]]; // how often the four papers are right (nobody knows which is which); in round 2 the fourth is a copy
+export const PAPERS = [[['map', 'Map of 1911'], ['plan', 'Drawing 1978'], ['uncle', 'Uncle Hari'], ['paint', 'Paint on road']], [['photo', 'Old photo'], ['file', 'File no. 7'], ['shop', 'Shopkeeper'], ['stamp', 'Office map']]];
+export const NAMES = ['Mango Lane', 'Clock Street', 'Fish Bazaar', 'Temple Road', 'Post Office Row', 'Old Tram Way', 'Bell Corner', 'Laundry Lane', 'Station Steps', 'Goat Crossing', 'Lamp Street', 'River Gate', 'Sugar Lane', 'Cinema Road', 'Well Square', 'Umbrella Row'];
+export const SAY = { ask: 'One paper is right 9 times in 10, one almost never. Which?', ask2: 'New: one of these papers was only copied from another.', first: 'Tap the street where you want to dig.', miss: 'Only stones. −5. Again?', found: 'There it is! {a} − {c} = {v}.', leave: 'You leave it. It was at {n}. {v}.', late: 'Too late today. It was at {n}. {v}.' };
+export const ENDS = { 3: ['The city is surprised', 'Somebody knew where it was.'], 2: ['A few extra holes', 'The buses drive around them.'], 1: ['The street has a view now', 'All the way down. Try again.'] };
