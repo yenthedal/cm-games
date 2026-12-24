@@ -54,5 +54,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Not My Fault | Pirata One (Rodrigo Fuenzalida, Nicolas Massi), Newsreader (Production Type) |
 | Pick Your Partner | Big Shoulders (Patric King), Chivo (Omnibus-Type) |
 | Just One More Thing | Gloria Hallelujah (Kimberly Geswein), Itim (Cadson Demak) |
+| Here Be Monsters | Fondamento (Brian J. Bonislawsky), Mate (Eduardo Tunni) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

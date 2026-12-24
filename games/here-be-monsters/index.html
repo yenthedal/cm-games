@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Here Be Monsters</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23dcc592' d='M0 0h20v20H0z'/><path fill='%23b0523a' stroke='%234a2c17' d='M6 14Q4 3 10 3q6 0 4 11zM6 13q-4 0-4-5m12 5q4 0 4-5M7 14q-1 4-4 3m10-3q1 4 4 3'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>Here Be Monsters</h1>
+      <p class="story">You sail tomorrow. The map shows five monsters. Somebody drew them with great love.</p>
+      <ol class="rules"><li>Every monster comes with a <b>chance</b> and a <b>loss</b>. Choose one answer for each: go around, insurance, a guard, or hope.</li><li>Every answer has its price. You pay it before you sail.</li><li>The harbour pays 60, and you keep the rest of the purse. If the purse is empty at sea, <b>ship and money are gone</b>.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Unroll the map</button></form>
+      <p class="small">One device, alone or as a team. Same game code, same surprises. About 13 minutes.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="name"></span><div class="money">Coins<b id="cash">0</b></div><b id="time">1:30</b></header>
+    <div class="facts"><span>harbour pays <b>60</b></span><span>left in the purse <b id="purse"></b></span></div>
+    <div id="map"><svg id="chart" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div id="beasts"></div></div>
+    <div class="log"><div><h2 id="who"></h2><p id="line"></p></div><p id="odds"></p><div id="how" role="group" aria-label="What to do"></div></div>
+    <div class="panel"><p id="say" role="status"></p><button type="button" class="go" id="go">Lift the anchor</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins so far</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>You cannot be afraid of everything</h2><p id="byline"></p>
+    <table id="list"></table>
+    <div id="legend"></div>
+    <div class="slab"><h3>You were choosing risk responses</h3><p>There are four <b>risk responses</b>. <b>Avoid</b>: change the plan so it cannot happen. <b>Transfer</b>: pay somebody else to carry it, for example an insurer. <b>Reduce</b>: make it smaller or less likely. <b>Accept</b>: live with it, and know that you do.</p><p>A first guide is the <b>expected value</b>: chance × loss. If the answer costs more than it saves, accept. But this only works while you can survive the loss. A rare blow that would <b>ruin</b> you is worth insuring, although the insurance costs more than the average.</p></div>
+    <div class="pair"><div><h3>Why insurance suddenly made sense</h3><p>With the big purse every loss was only money, so chance times loss gave the right answer. With the small purse one bad day ended everything, also the pay for the work you had done. The insurer did not get cheaper. Your purse got thinner.</p></div><div><h3>On a real site</h3><p>A small contractor digs beside a gas main. The chance of a hit is small, and so is the insurance bill, about the price of a used scooter. He calculates that on average it is not worth it. He is right, on average. Then there is one hit, and there is no company left to enjoy the average.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>For which monster did you pay too much, because it looked terrible?</li><li>What changed when the purse was small?</li><li>Name one danger on your site that nobody has decided about. Who is accepting it?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

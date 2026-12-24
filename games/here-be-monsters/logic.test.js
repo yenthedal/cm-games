@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { PURSE, HARBOUR, BEASTS } from './data.js';
+import { DO, price, hit, spend, allowed, mean, sail, best, plans, loss, sums, brave, scared, makeGame, stars } from './logic.js';
+const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ${b}`), G = Array.from({ length: 12 }, (_, i) => makeGame(i + 1)), avg = (r, f) => G.reduce((a, g) => a + g[r].reduce((b, t) => b + loss(t, f(t)), 0), 0) / G.length;
+const d = (p, l, avoid = 9, insure = 9, guard = 9, roll = 0) => ({ p, loss: l, avoid, insure, guard, roll }), off = d(0, 10, 9, 9, 9, 0.99), T = (first, purse = 100) => ({ purse, dangers: [first, off, off, off, off] }), H = 'hope', rest = [H, H, H, H];
+test('the four answers: nothing, 3, half, all', () => { const x = d(5, 41); assert.deepEqual(DO.map(a => hit(x, a)), [0, 3, 21, 41]); assert.deepEqual(DO.map(a => price(x, a)), [9, 9, 9, 0]); });
+test('with a big purse the average is pay − price − chance × loss', () => { const t = T(d(3, 40)); near(mean(t, [H, ...rest]), HARBOUR - 12); near(mean(t, ['avoid', ...rest]), HARBOUR - 9); near(mean(t, ['guard', ...rest]), HARBOUR - 9 - 6); });
+test('an empty purse loses everything', () => { const t = T(d(2, 60), 45); near(mean(t, [H, ...rest]), 0.8 * 105 - 45); assert.deepEqual([sail(t, [H, ...rest]).lost, sail(t, [H, ...rest]).coins], [true, -45]); });
+test('small purse: insurance that costs more than the average can still be right', () => { const x = d(1, 60, 99, 8, 20); assert.equal(best(T(x))[0], 'hope'); assert.equal(best(T(x, 45))[0], 'insure'); });
+test('you cannot spend more than the purse', () => { const t = T(d(5, 50, 50, 50, 50), 45); assert.ok(!allowed(t, ['avoid', ...rest])); assert.equal(best(t)[0], 'hope'); assert.equal(spend(t, ['avoid', ...rest]), 50); });
+test('the best plan is best of all 1,024', () => { for (const t of [...G[0].flat(), ...G[1].flat()]) { const v = mean(t, best(t)); for (const p of plans) if (allowed(t, p)) assert.ok(mean(t, p) <= v + 1e-6); } });
+test('alone and average is right with the big purse only', () => { assert.ok(avg(0, sums) < 0.5); assert.ok(avg(1, sums) > 10); });
+test('hoping and being safe everywhere both lose', () => { for (const r of [0, 1]) { assert.ok(avg(r, brave) > 12); assert.ok(avg(r, scared) > 15); } });
+test('each voyage has five different monsters and needs three kinds of answers', () => { for (const t of G.flat(2)) { assert.equal(new Set(t.dangers.map(x => x.id)).size, 5); assert.ok(t.dangers.every(x => BEASTS[x.id])); assert.ok(new Set(best(t)).size >= 3); assert.equal(t.purse, PURSE[t.round]); } });
+test('same code same sea, stars', () => { assert.deepEqual(makeGame(5), makeGame(5)); assert.deepEqual([stars(5), stars(15), stars(40)], [3, 2, 1]); });

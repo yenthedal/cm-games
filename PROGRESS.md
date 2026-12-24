@@ -71,7 +71,7 @@ Choices in this batch:
 - [x] 18 Claim Court, as "Not My Fault" (newspaper front page)
 - [x] 20 Pick Your Partner (trapeze, constructivist circus poster)
 - [x] 21 Just One More Thing (wax crayon on sugar paper)
-- [ ] 23 Risk Auction, as "Here Be Monsters" (old sea chart)
+- [x] 23 Risk Auction, as "Here Be Monsters" (old sea chart)
 - [ ] 25 Rainy Day Jar (watercolour, pickle jars)
 - [ ] 32 Pull or Push, as "Ant Traffic" (ant nest in terracotta soil)
 - [ ] 34 Lego Tower, as "Some Assembly Required" (flat-pack manual; "Lego" is a trade mark)

@@ -47,5 +47,6 @@ export const GAMES = [
   { id: 18, slug: 'not-my-fault', name: 'Not My Fault', line: 'The house is late. Everybody has a good reason.', mode: 'Team, or solo', team: true, solo: true, topic: 'Time and money', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 20, slug: 'pick-your-partner', name: 'Pick Your Partner', line: 'He is cheap. He also drops things.', mode: 'Team, or solo', team: true, solo: true, topic: 'People', minutes: 13, better: 'high', show: s => `${s} coins` },
   { id: 21, slug: 'just-one-more-thing', name: 'Just One More Thing', line: 'The castle is finished. The king had a dream.', mode: 'Team, or solo', team: true, solo: true, topic: 'People', minutes: 13, better: 'high', show: s => `${s} coins` },
+  { id: 23, slug: 'here-be-monsters', name: 'Here Be Monsters', line: 'The map is honest about it.', mode: 'Team, or solo', team: true, solo: true, topic: 'Surprises', minutes: 13, better: 'high', show: s => `${s} coins` },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);

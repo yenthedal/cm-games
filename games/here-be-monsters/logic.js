@@ -14,7 +14,8 @@ export function mean(t, plan) {
 export function sail(t, plan) { let k = t.purse - spend(t, plan); const steps = []; for (let i = 0; i < DANGERS; i++) { const d = t.dangers[i], met = d.roll < d.p / 10, h = met ? hit(d, plan[i]) : 0; k -= h; steps.push({ met, h, purse: Math.max(0, k) }); if (k < 0) return { steps, lost: true, coins: -t.purse }; } return { steps, lost: false, coins: k + HARBOUR - t.purse }; }
 const pow = 4 ** DANGERS; export const plans = Array.from({ length: pow }, (_, m) => Array.from({ length: DANGERS }, (_, i) => DO[Math.floor(m / 4 ** i) % 4]));
 const memo = new WeakMap();
-export function best(t) { if (memo.has(t)) return memo.get(t); let b = null, v = -1e9; for (const p of plans) { if (!allowed(t, p)) continue; const x = mean(t, p); if (x > v + 1e-9) { v = x; b = p; } } memo.set(t, b); return b; }
+export function best(t) { if (memo.has(t)) return memo.get(t); let b = null, v = -1e9; const use = t.dangers.map(d => DO.filter(a => !DO.some(c => c !== a && price(d, c) <= price(d, a) && hit(d, c) <= hit(d, a) && (price(d, c) < price(d, a) || hit(d, c) < hit(d, a))))), some = use.reduce((l, u) => l.flatMap(p => u.map(a => [...p, a])), [[]]);
+  for (const p of some) { if (!allowed(t, p)) continue; const x = mean(t, p); if (x > v + 1e-9) { v = x; b = p; } } memo.set(t, b); return b; }
 export const loss = (t, plan) => mean(t, best(t)) - mean(t, plan);
 // Habits. sums: each danger alone, by average. brave: hopes. scared: always the safest that the purse allows, big losses first
 const cheapest = (d, l) => l.reduce((a, b) => price(d, b) + hit(d, b) * d.p / 10 < price(d, a) + hit(d, a) * d.p / 10 - 1e-9 ? b : a);
@@ -29,7 +30,7 @@ function danger(r, big, small) {
 export function makeTrip(r, round, sea, ids) {
   for (;;) {
     const bigs = round ? r.int(1, 2) : r.int(0, 1), dangers = r.shuffle(Array.from({ length: DANGERS }, (_, i) => danger(r, i < bigs, round))).map((d, i) => ({ ...d, id: ids[i] })), t = { round, sea, purse: PURSE[round], dangers };
-    if (!round && dangers.reduce((a, d) => a + d.loss, 0) > 118) continue; const b = best(t); if (new Set(b).size < 3 || loss(t, brave(t)) < 6 || loss(t, scared(t)) < 5 || (round && loss(t, sums(t)) < 5)) continue; return t;
+    if (!round && dangers.reduce((a, d) => a + d.loss, 0) > 118) continue; const m = mean(t, sums(t)); if (m - mean(t, brave(t)) < 4 && !round) continue; const b = best(t); if (new Set(b).size < 3 || loss(t, brave(t)) < 6 || loss(t, scared(t)) < 5 || (round && loss(t, sums(t)) < 5)) continue; return t;
   }
 }
 export const makeGame = seed => { const r = rng(seed * 5009 + 23), s = r.shuffle(SEAS); return [0, 1].map(k => Array.from({ length: TRIPS }, (_, i) => makeTrip(r, k, s[k * TRIPS + i], r.shuffle(Object.keys(BEASTS))))); };
