@@ -1,6 +1,8 @@
 {
   "name": "cm-games",
   "private": true,
+  "author": "Vignesh",
+  "license": "CC-BY-NC-ND-4.0",
   "type": "module",
   "scripts": { "test": "node --test" }
 }

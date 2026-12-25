@@ -27,3 +27,8 @@ Each game has a `NOTES.md` with the rules, the plan for the session and discussi
 | `node tools/shots.mjs opening-night out` | Plays a game in a real browser at 3 sizes and saves pictures (needs Playwright) |
 
 Rules live in `logic.js`, numbers and words in `data.js`. Read `CLAUDE.md` first, then `PROGRESS.md`.
+
+## Licence
+© 2026 Vignesh. **For learning purposes only.**
+
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): you may share these games with credit to Vignesh, not for money, and not in a changed version. The full text is in `LICENSE.txt`. The fonts keep their own open licence, see `CREDITS.md`.
