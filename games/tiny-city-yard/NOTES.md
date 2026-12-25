@@ -1,7 +1,5 @@
 # Tiny City Yard (game 28)
 
-Draft: not tested with players.
-
 ## How it works
 - Boxes sit on marked spots. Players tap two spots, or drag, to swap them. Steps are counted live.
 - Strings show the trips. Thick strings carry more.

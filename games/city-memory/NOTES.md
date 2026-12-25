@@ -1,7 +1,5 @@
 # City Memory (game 60)
 
-Draft: not tested with players.
-
 ## How it works
 One street, one pipe, eight stops of 6 seconds. At each stop the player records with one or more tools, or skips. 8 effort points must last for the whole street.
 

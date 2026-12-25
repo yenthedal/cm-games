@@ -1,7 +1,5 @@
 # Wedding in 10 Days (game 1)
 
-Draft: not tested with players.
-
 ## How it works
 - Players place eight jobs on eight days with different prices.
 - Each piece of advice shows a tick or a cross for the current plan. The game does not say which ones are real.

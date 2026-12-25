@@ -1,7 +1,5 @@
 # Long Way Home (game 22)
 
-Draft: not tested with players.
-
 ## How it works
 - Eight stamps show the needed things: how they travel, how long it takes, and the week they are needed.
 - Players post one letter a week. The travel time is given as a range, and the real time is hidden.

@@ -1,4 +1,4 @@
-// Bid Battle: all numbers and words. Money is in lakh rupees. Draft: not tested with players.
+// Bid Battle: all numbers and words. Money is in lakh rupees.
 export const GAME_ID = 11;
 export const DAY_SECONDS = [300, 240], POSTER_SECONDS = 27, PURSE = 50, LOOKS = 3, LOOK_COST = 1, SHARPER = 3;
 // how far out the helper's guess can be

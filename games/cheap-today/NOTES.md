@@ -1,7 +1,5 @@
 # Cheap Today (game 50)
 
-Draft: not tested with players.
-
 ## How it works
 - Read first how long they stay. Then see how often each thing would be bought.
 - Total for one thing = price × number of times it is bought + years × cost for each year.

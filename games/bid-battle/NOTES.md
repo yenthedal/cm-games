@@ -1,7 +1,5 @@
 # Bid Battle (game 11)
 
-Draft: not tested with players.
-
 ## How it works
 - 14 jobs over two days (5 and 4 minutes). For each one, Chotu gives a guess of the cost and says how far out he could be.
 - Players stamp a price or let it pass. The lowest price wins, is paid that price, and pays the real cost. Money is in lakh rupees, starting from 50.

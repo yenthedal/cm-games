@@ -1,4 +1,4 @@
-// Concrete Clock: all numbers and words. Draft: not tested with players.
+// Concrete Clock: all numbers and words.
 export const GAME_ID = 30;
 export const ROUNDS = [{ cols: 6, rows: 4, seconds: 300 }, { cols: 5, rows: 4, seconds: 240 }];
 export const DRIVE = 20, WOBBLE = 3, BACK = 12, FILL = 9, LIFE = 45, EDGE = 40, TRUCKS = 8, GAP = 3, FLAGS = 3;

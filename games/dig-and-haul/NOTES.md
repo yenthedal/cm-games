@@ -1,7 +1,5 @@
 # Dig and Haul (game 31)
 
-Draft: not tested with players.
-
 ## How it works
 - Players choose 1 to 9 trucks and one of two diggers, then watch the day. Waiting trucks show a small z.
 - After each day they see the loads, the profit, the minutes trucks stood in line, and the minutes the digger waited.

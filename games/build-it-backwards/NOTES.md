@@ -1,7 +1,5 @@
 # Build It Backwards (game 42)
 
-Draft: not tested with players.
-
 ## How it works
 - Look for a crew with many parts close to the outside, but check what it opens up for the next one.
 - A change is worth it if it frees parts so that a crew comes only once.

@@ -1,7 +1,5 @@
 # Almost Ready (game 46)
 
-Draft: not tested with players.
-
 ## How it works
 - For each floor: open layers minus speed times the turns left. That is what helpers have to add.
 - Send just enough to the next guests, and start early on the big floor behind it.

@@ -1,7 +1,5 @@
 # Colour Code (game 56)
 
-Draft: not tested with players.
-
 ## How it works
 - The signs on the metal covers and on the cans are the same, so nobody has to know the colours before.
 - Follow the chalk line from the frame to a cover to see what it is.

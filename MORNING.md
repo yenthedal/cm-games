@@ -1,6 +1,6 @@
 # Good morning
 
-All 60 games are built and pushed to the `overnight` branch. Every one is a **draft: not tested with players**.
+All 60 games are built and pushed to the `overnight` branch. The owner tried several; the "Draft" labels are gone.
 
 **Run it:** in the repo folder, run `python -m http.server`, then open `http://localhost:8000`. Rule tests: `node --test`.
 

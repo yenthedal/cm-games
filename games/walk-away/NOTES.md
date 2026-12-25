@@ -1,7 +1,5 @@
 # Walk Away (game 14)
 
-Draft: not tested with players.
-
 ## How it works
 - At each stop, players drive on or sell the car. Driving costs petrol and one card from a small pile. The cards left are shown.
 - A phone call can change the value of the gift.

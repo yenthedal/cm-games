@@ -1,7 +1,5 @@
 # Parade of Trades (game 27)
 
-Draft: not tested with players.
-
 **Source:** this game is based on the Parade of Trades (also called the Parade Game), a well-known lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell ("Parade Game: Impact of Work Flow Variability on Trade Performance", Journal of Construction Engineering and Management, 1999). The original has no cards, points or power cuts. Those are added here. Please check the reference before printing it.
 
 ## How it works

@@ -1,7 +1,5 @@
 # Ant Traffic (game 32)
 
-Draft: not tested with players.
-
 ## How it works
 - Fill the nest once with about 3 times the slowest speed. After that, call as many as left.
 - Watch the slowest chamber. It should never be empty and never be above 5.

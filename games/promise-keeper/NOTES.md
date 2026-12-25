@@ -1,7 +1,5 @@
 # Promise Keeper (game 33)
 
-Draft: not tested with players.
-
 ## How it works
 - Tap jobs on the upper door to promise them. Tap a ? or ✗ on the lower door to use a call.
 - **Best path:** first look at next week. Call for the big jobs that need only one or two calls. Then check whether one of them waits for a small job of this week, and promise that one.

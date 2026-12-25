@@ -1,7 +1,5 @@
 # Every Last Corner (game 45)
 
-Draft: not tested with players.
-
 ## How it works
 - Players choose camera places on a fort plan. They do not see the coverage before the photos are developed.
 - After developing, brown marks show missing wall pieces. Players may go back once, for a price.

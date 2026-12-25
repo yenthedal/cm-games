@@ -1,7 +1,5 @@
 # Broke Billionaire (game 12)
 
-Draft: not tested with players.
-
 ## How it works
 - Each month players take any of three offers. Spending leaves the box at once. Income comes 1 to 3 months later.
 - "Rich on paper" counts profit as soon as a job is taken. "In the box" counts real money.

@@ -1,7 +1,5 @@
 # Tool Shop (game 52)
 
-Draft: not tested with players.
-
 ## How it works
 - The page shows adverts in red and the true limits in small print.
 - After buying, every job says which tool found the thing, or why the closest one could not.

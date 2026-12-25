@@ -1,7 +1,5 @@
 # How Sure Are You? (game 54)
 
-Draft: not tested with players.
-
 ## How it works
 - Two people who agree are much stronger than one. Two who disagree are nearly nothing. But only when each has looked alone.
 - **Best path:** cross out the echoes. If the rest agree and are good, use a strong word. If not, the Mirror is often worth its price.

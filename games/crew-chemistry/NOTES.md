@@ -1,7 +1,5 @@
 # Crew Chemistry (game 48)
 
-Draft: not tested with players.
-
 ## How it works
 - Look at the chart first: find the two or three strong pairs of signs and build tables around them.
 - Put the strongest table first. Then try the strong but lonely people at the edges.

@@ -1,7 +1,5 @@
 # Concrete Clock (game 30)
 
-Draft: not tested with players.
-
 ## How it works
 - The floor has 24 squares in round 1 (5 minutes) and 20 in round 2 (4 minutes). A filled square earns 10 points.
 - A truck takes about 20 seconds to arrive, and the crew takes 9 seconds to empty it. A load goes hard 45 seconds after it was called: minus 10.

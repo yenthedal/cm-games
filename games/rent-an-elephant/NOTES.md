@@ -1,7 +1,5 @@
 # Rent an Elephant (game 13)
 
-Draft: not tested with players.
-
 ## How it works
 - Look at one row of squares at a time. The bottom row is the first animal, the next row the second.
 - Buying one is right if rent × busy weeks is more than price + food × 10.

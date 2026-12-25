@@ -1,7 +1,5 @@
 # Less Smoke, Please (game 49)
 
-Draft: not tested with players.
-
 ## How it works
 - Players change the material of each floor. Every floor shows how much it carries and how much it can hold.
 - The smoke of a material is hidden until it is tried once. The footing adds smoke for every unit of weight.

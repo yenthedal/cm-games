@@ -1,7 +1,5 @@
 # Ghost Lines (game 53)
 
-Draft: not tested with players.
-
 ## How it works
 - Players drag an arch over echoes and choose its width. The game shows the depth that follows from both.
 - A cracked pot tells the true depth, which is a free check of the soil.

@@ -1,7 +1,5 @@
 # Wrong Version (game 43)
 
-Draft: not tested with players.
-
 ## How it works
 - Send a page when the chance that it is old times the number is more than about 4, a little earlier if the musician plays often.
 - Look when several pages are doubtful and loud on the same evening.

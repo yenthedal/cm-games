@@ -1,7 +1,5 @@
 # Opening Night (game 4)
 
-Draft: not tested with players.
-
 ## How it works
 - Nine jobs lead to opening day. Each starts when the jobs before it finish. Players pay to save days.
 - Rent is ₹6k a day. After day 12 there is a further ₹6k a day. The total is speed + rent + late charge, and the lowest wins.

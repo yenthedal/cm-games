@@ -1,7 +1,5 @@
 # Rescue the Project (game 16)
 
-Draft: not tested with players.
-
 ## How it works
 - Each boat has three bars: plan, done and coal. The small numbers show the last week only.
 - One captain talks in every week. The words are never a help.

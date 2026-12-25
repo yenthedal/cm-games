@@ -1,7 +1,5 @@
 # Rail Rider (game 6)
 
-Draft: not tested with players.
-
 ## How it works
 - Players slide four lines on a chart of time and stations, and choose three speeds for each train.
 - The track above shows what really happens when the trains are sent.

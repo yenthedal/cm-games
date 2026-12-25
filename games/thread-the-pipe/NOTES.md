@@ -1,7 +1,5 @@
 # Thread the Pipe (game 58)
 
-Draft: not tested with players.
-
 ## How it works
 - Tap a key for one square, or hold it. On a computer the arrow keys work too, and Backspace takes back.
 - **Best path, level 1:** stay in the top rows, make few bends, and come up again after a dive.

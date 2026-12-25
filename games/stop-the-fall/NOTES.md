@@ -1,7 +1,5 @@
 # Stop the Fall (game 36)
 
-Draft: not tested with players.
-
 ## How it works
 - Read two numbers first: how many takes, and what a fall costs. Without help, half of the takes go wrong.
 - **Best path, round 1:** a rule, sometimes with clothes, is often enough for a few takes. When a fall is very dear, use something stronger.

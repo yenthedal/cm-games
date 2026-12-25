@@ -1,7 +1,5 @@
 # Nearly (game 37)
 
-Draft: not tested with players.
-
 ## How it works
 - Ask why for two or three near misses. If they point to the same cause, ask why there.
 - Repair the lowest card where most of the threads meet, if it costs less than what it stops.

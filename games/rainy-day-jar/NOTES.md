@@ -1,7 +1,5 @@
 # Rainy Day Jar (game 25)
 
-Draft: not tested with players.
-
 ## How it works
 - For each pot ask: it earns 1 to 8 coins. If these 10 coins are missing when it rains, that costs 20 extra. How likely is that?
 - Look at the clouds that are still ahead, not at the ones that are over.

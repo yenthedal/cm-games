@@ -1,7 +1,5 @@
 # Elbow Room (game 41)
 
-Draft: not tested with players.
-
 ## How it works
 - From the street you see where tubes cross, but not how deep they are. From the side you see the depth.
 - A tube that runs up is a line in the side drawing. A tube that runs from left to right is a round letter there.

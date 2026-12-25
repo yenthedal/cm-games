@@ -1,7 +1,5 @@
 # Not My Fault (game 18)
 
-Draft: not tested with players.
-
 ## How it works
 - Cross out in this order: your own mistakes, troubles without a letter, spare days. What is left counts, each day once.
 - **Best path, round 2:** go through the side jobs from left to right and use up the shared spare days. Also a side trouble of your own uses them.

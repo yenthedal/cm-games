@@ -1,7 +1,5 @@
 # Pick Your Partner (game 20)
 
-Draft: not tested with players.
-
 ## How it works
 - For each catcher: fee + 10 × missing marks. Take the lowest.
 - **Best path, round 2:** a mark far above the need is safe, also if it is a boast. A mark just at the need is not.

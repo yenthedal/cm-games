@@ -1,7 +1,5 @@
 # One Bad Mango (game 39)
 
-Draft: not tested with players.
-
 ## How it works
 - Players tap mangoes to taste them, then buy the crate or send it back. After the choice, the whole crate opens.
 - The seller’s past is useful: a good seller deserves a second taste after one sour mango.

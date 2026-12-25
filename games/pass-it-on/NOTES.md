@@ -1,7 +1,5 @@
 # Pass It On (game 44)
 
-Draft: not tested with players.
-
 ## How it works
 - Work backwards: which places at the last desk survive, and where do they come from?
 - Fill places that will be lost with STOP or with a cheap word.

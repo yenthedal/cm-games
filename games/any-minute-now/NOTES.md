@@ -1,7 +1,5 @@
 # Any Minute Now (game 35, "Hazard Hunt" in the catalogue)
 
-Draft: not tested with players.
-
 ## How it works
 - One large drawing has 19 places that can be fine or about to go wrong. The game code picks 9 for each round: 3 easy, 3 medium and 3 quiet ones. At least 6 of round 2's places were fine in round 1.
 - A right circle earns 10 points. A wrong one costs 5, and the score never drops below 0. The pen has ink for 15 circles.

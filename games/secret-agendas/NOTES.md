@@ -1,7 +1,5 @@
 # Secret Agendas (game 47)
 
-Draft: not tested with players.
-
 ## How it works
 - Fulfil the open wishes first. If two of them clash, take the stronger agent or the stronger pair.
 - Use the free rows for the meeting: test cards that are new for all three agents at once.

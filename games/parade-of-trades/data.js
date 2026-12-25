@@ -1,4 +1,4 @@
-// Parade of Trades: all numbers and words. Based on the well-known lean construction exercise (credited in NOTES.md). Draft: not tested with players.
+// Parade of Trades: all numbers and words. Based on the well-known lean construction exercise (credited in NOTES.md).
 export const GAME_ID = 27;
 export const ROUNDS = [
   { days: 14, seconds: 300, shops: ['dig', 'wall', 'pipe', 'plaster', 'paint'], outs: [8, 10, 12] },

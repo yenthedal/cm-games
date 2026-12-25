@@ -1,7 +1,5 @@
 # Peek Hole (game 57)
 
-Draft: not tested with players.
-
 ## How it works
 - Players see several possible routes for each old pipe, open up to three small holes, and choose a ditch.
 - Each hole removes the stories that do not fit. The game fades them.

@@ -1,7 +1,5 @@
 # Not Enough Tiles (game 10)
 
-Draft: not tested with players.
-
 ## How it works
 - Each row slides from 0 to 5 hand-widths. The ends are cut at the walls.
 - The tray shows every cut tile. The game pairs left and right pieces from the same tile as well as possible. Striped parts are waste.

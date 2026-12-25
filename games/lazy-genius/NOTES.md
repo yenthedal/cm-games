@@ -1,7 +1,5 @@
 # Lazy Genius (game 3)
 
-Draft: not tested with players.
-
 ## How it works
 - Seven jobs lie on a timeline. Each starts at its earliest hour. Players drag them later, and later jobs are pushed along by their threads.
 - No job can be pushed past the end of the day, so players find the jobs that cannot move by trying.

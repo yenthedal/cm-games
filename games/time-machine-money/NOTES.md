@@ -1,7 +1,5 @@
 # Time Machine Money (game 15)
 
-Draft: not tested with players.
-
 ## How it works
 - Players compare letters with coins in different years. The jar shows what 100 coins of today become.
 - After each choice, all coins travel back to today and shrink.

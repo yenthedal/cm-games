@@ -1,7 +1,5 @@
 # Some Assembly Required (game 34)
 
-Draft: not tested with players.
-
 ## How it works
 - Put high numbers inside a piece and cut along low numbers.
 - Fewer pieces save 4 each. Try to get every piece close to the limit.

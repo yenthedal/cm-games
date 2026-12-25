@@ -1,7 +1,5 @@
 # Domino City (game 2)
 
-Draft: not tested with players.
-
 ## How it works
 - Each toy waits for all rods pointing at it, then runs for the ticks on its badge. When the last toys stop, the bell rings.
 - Each town starts with 50 coins. A guard costs 3. The crow jams the unguarded toy that delays the bell most, for 1 tick in round 1 and 2 ticks in round 2. Each late tick costs 20.

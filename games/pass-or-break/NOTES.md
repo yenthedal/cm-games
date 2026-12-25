@@ -1,7 +1,5 @@
 # Pass or Break (game 38)
 
-Draft: not tested with players.
-
 ## How it works
 - The dark bar shows what a repair would cost at this moment, for a flaw of each worker.
 - Flaws are drawn on the pot when they are found, or when the customer finds them.

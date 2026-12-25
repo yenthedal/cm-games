@@ -1,7 +1,5 @@
 # Grandma Says No (game 40)
 
-Draft: not tested with players.
-
 ## How it works
 - The sign beside the wish shows the kind of activity. The room in question has a red edge.
 - **Best path:** first the hands (bucket or rope), then the room, then the guests in it, then the rooms next door.

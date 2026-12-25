@@ -1,7 +1,5 @@
 # Three Wishes (game 19)
 
-Draft: not tested with players.
-
 ## How it works
 - Tap lines to cross them out, then sign. Every trouble happens at once, with its line in red.
 - **Best path, round 1:** ignore capitals. Look for “without end”, “feels”, “at any time”, “only”.

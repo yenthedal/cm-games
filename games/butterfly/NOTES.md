@@ -1,7 +1,5 @@
 # Butterfly (game 26)
 
-Draft: not tested with players.
-
 ## How it works
 - Players can follow the whole collapse with a finger before it happens.
 - The first try shows the real path. The second try uses it.

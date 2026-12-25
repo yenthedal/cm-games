@@ -2,8 +2,6 @@
 
 Short browser games about running building projects, for students, engineers and event visitors. Each takes 10 to 15 minutes. Players just play, and the idea behind the game is named at the end.
 
-**Status: drafts, not yet tested with players.**
-
 ## Run it
 From this folder:
 

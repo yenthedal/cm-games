@@ -1,7 +1,5 @@
 # Guess the Price (game 9)
 
-Draft: not tested with players.
-
 ## How it works
 - Signs hang at the old prices. Their size and age are written on them.
 - **Best path:** move the old signs to the right for their age, look how the price grows from sign to sign, and note that it grows more slowly each time.

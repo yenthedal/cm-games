@@ -1,7 +1,5 @@
 # Here Be Monsters (game 23)
 
-Draft: not tested with players.
-
 ## How it works
 - Chance × loss gives the average cost of hope. A price below that is good.
 - A guard halves the average. It is worth up to half of chance × loss.

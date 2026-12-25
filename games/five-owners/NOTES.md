@@ -1,7 +1,5 @@
 # Five Owners, One Road (game 59)
 
-Draft: not tested with players.
-
 ## How it works
 - Each player is one owner. The device is passed round, and each owner secretly shows or hides 4 lines. Showing costs 1 coin.
 - The maps go on the table. The group digs once in each of 6 blocks by choosing one of 6 lanes. The game says how many lines are missing, but not whose.

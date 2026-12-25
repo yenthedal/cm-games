@@ -1,7 +1,5 @@
 # Treasure Below (game 51)
 
-Draft: not tested with players.
-
 ## How it works
 - The garden has 56 squares, 6 boxes worth 40 coins each, and buried lines. Players start each round with 80 coins.
 - Listen costs 1, peek 3, dig 4. Digging into a line costs 25 more. The final coins of both rounds are added for the result code.

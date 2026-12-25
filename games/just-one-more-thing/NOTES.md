@@ -1,7 +1,5 @@
 # Just One More Thing (game 21)
 
-Draft: not tested with players.
-
 ## How it works
 - Always look at the drawing first. If he asks for three towers and the drawing has three, it is already paid.
 - Give small things when he has few hearts. Ask a price for big things when he has many.

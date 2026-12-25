@@ -1,7 +1,5 @@
 # Crane Master (game 29)
 
-Draft: not tested with players.
-
 ## How it works
 - Players tap a place and see three rings. Parcels that are too heavy for the distance get a cross.
 - Each tap on a parcel moves the bird. The minute bar shows what it costs.

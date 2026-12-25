@@ -1,7 +1,5 @@
 # Kitchen Rush (game 5)
 
-Draft: not tested with players.
-
 ## How it works
 - Orders slide along a rail. Each bar is as long as its cooking time, with one dot for each cook it needs.
 - Tapping an order starts it if enough cooks are free. Cooks stay with it until it is done.

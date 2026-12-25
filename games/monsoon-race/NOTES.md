@@ -1,7 +1,5 @@
 # Monsoon Race (game 8)
 
-Draft: not tested with players.
-
 ## How it works
 - Tap a house to spend one week there. The strip at the top shows the sky for all 14 weeks.
 - **Best path:** count the dry weeks, give them to walls and roofs, one house after the other, and keep inside work for the rain.

@@ -1,7 +1,5 @@
 # Storm Shield (game 24)
 
-Draft: not tested with players.
-
 ## How it works
 - Every place shows a chance (drops out of 6), a damage (pink number) and the planks needed (yellow marks).
 - Players cover some places and let the storm come. Hits come from the game code.

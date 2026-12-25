@@ -1,7 +1,5 @@
 # Old Map, New City (game 55)
 
-Draft: not tested with players.
-
 ## How it works
 - On the first street go where two papers meet. If all differ, leaving it is not wrong.
 - Then follow the paper with the most ticks. A paper that is almost always wrong still tells you where not to dig.

@@ -1,7 +1,5 @@
 # Hot Potato (game 17)
 
-Draft: not tested with players.
-
 ## How it works
 - Each trouble shows how often it bursts and how much it burns. Players keep it, or pay one of three helpers to hold it.
 - The game does not say who has cool hands. Players work it out from the name of the trouble and the role of the helper.

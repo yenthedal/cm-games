@@ -1,7 +1,5 @@
 # Lucky Dates (game 7)
 
-Draft: not tested with players.
-
 ## How it works
 - Players see all marbles for all steps, and promise a day on a calendar.
 - The parrot pulls one marble from each bag. The calendar pages go one by one.

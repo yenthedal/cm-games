@@ -1,4 +1,4 @@
-// Five Owners, One Road: all numbers and words. Draft: not tested with players.
+// Five Owners, One Road: all numbers and words.
 export const GAME_ID = 59;
 export const LANES = 6, PURSE = 12, SHOW = 1, CHECK = 2, HIT_DIGGER = 4, HIT_OWNER = 4, HIT_ALL = 1, BONUS = 2;
 export const OLD_WRONG = 0.5; // how often a very old drawing is wrong
