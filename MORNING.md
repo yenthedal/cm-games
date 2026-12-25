@@ -1,6 +1,6 @@
 # Good morning
 
-59 of 60 games are built and pushed to the `overnight` branch. Every one is a **draft: not tested with players**.
+All 60 games are built and pushed to the `overnight` branch. Every one is a **draft: not tested with players**.
 
 **Run it:** in the repo folder, run `python -m http.server`, then open `http://localhost:8000`. Rule tests: `node --test`.
 
@@ -17,7 +17,7 @@
 | 32 Ant Traffic | pull, work in progress | 48 Crew Chemistry | teams, productivity |
 | 34 Some Assembly Required | prefabrication | 55 Old Map, New City | reliability of records |
 
-The others are ticked in PROGRESS.md, and each game's NOTES.md names its concept. **Game 60 waits for you**: it needs your own framework of 8 events and 5 tiers.
+The others are ticked in PROGRESS.md, and each game's NOTES.md names its concept. **Game 60** uses your framework: please check the TO CHECK list in `games/city-memory/NOTES.md`.
 
 **New:** a guided start, a Help button, and an ending in 6 pages with 3 decisions that must be answered. Words are in each game's `learn.js`.
 

@@ -88,7 +88,9 @@ Choices in this batch:
 spec, rules and tests, scene, play, sound, reveal, code, notes, hub, 3-size check, screenshot
 
 ## Now
-59 games are built as drafts. Only 60 City Memory is open: it needs the owner's framework (8 events, 5 tiers). Next: fix what play-testing finds.
+- [x] 60 City Memory (a slide show in a dark room). The owner gave the 8 events and 5 tiers. The request said number 49, but 49 is Less Smoke, Please, so it keeps its number 60. One round of about a minute, so `shared/flow.js` got an optional `rounds` (default 2, other games unchanged). Points to check are in its NOTES.md.
+
+All 60 games are built as drafts. Next: fix what play-testing finds.
 
 Browser check for any game: `node tools/shots.mjs <game> <outdir>` runs `tools/play/<game>.mjs` at 3 sizes.
 

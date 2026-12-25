@@ -115,4 +115,4 @@ Game 27 adapts a well-known lean teaching exercise. Credit the original source i
 | 59 | Five Owners, One Road | Share or hide data | Utility coordination | Roles | T |
 | 60 | City Memory | Record now or pay later | Capture at each event | Tycoon | S/T |
 
-Game 60 is planned around the event-based data collection framework (8 events, 5 technology tiers).
+Game 60 uses the event-based data capture framework (8 events, 5 technology tiers). The exact names and the points to check are in `games/city-memory/NOTES.md`.

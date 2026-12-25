@@ -66,5 +66,6 @@ Fonts come from Google Fonts under the SIL Open Font Licence 1.1. They were cut 
 | Secret Agendas | League Gothic (The League of Moveable Type), Questrial (Joe Prince) |
 | Crew Chemistry | Rokkitt (Vernon Adams), Istok Web (Andrey Panov) |
 | Old Map, New City | Architects Daughter (Kimberly Geswein), ABeeZee (Anja Meiners) |
+| City Memory | Righteous (Astigmatic), Mulish (Vernon Adams) |
 
 **Game idea:** Parade of Trades is based on the Parade of Trades (Parade Game), a lean construction exercise described by Iris D. Tommelein, David R. Riley and Greg A. Howell. The board, cards, art and code here are new. Its pictures are made by `tools/art/wood.py`.

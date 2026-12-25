@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>City Memory</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><rect width='20' height='20' rx='2' fill='%23f3e8d0'/><path fill='%239ccdc4' d='M3 4h14v6H3z'/><path fill='%23a8743f' d='M3 10h14v6H3z'/><path stroke='%234a4543' stroke-width='3' d='M3 13h14'/></svg>">
+<link rel="stylesheet" href="../../shared/theme.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../../shared/learn.css">
+</head>
+<body data-on="start">
+<button type="button" id="mute"></button><button type="button" id="host">Host: skip</button>
+<main>
+  <section data-screen="start" class="start">
+    <svg id="hero" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1 data-focus>City Memory</h1>
+      <p class="story">One street, one pipe, forty-three years. You decide what the city writes down.</p>
+      <ol class="rules"><li>At each of 8 stops, <b>tap a tool</b> to write down what you can see, or skip it.</li><li>You have <b>8 effort points</b> for the whole street. What is left counts too.</li><li>What the city forgets is out of focus. That costs coins later.</li></ol>
+      <form id="begin"><label>Team name<input id="team" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CHAI"></label><label>Game code<input id="seed" inputmode="numeric" maxlength="2" value="1"></label><button class="go" type="submit">Start the slides</button></form>
+      <p class="small">One device, alone or as a team. About a minute to play, then five minutes to talk.</p>
+    </div>
+  </section>
+  <section data-screen="play" class="play" hidden>
+    <h2 class="sr-only" data-focus>Play</h2>
+    <header class="top"><span id="stage"></span><div class="effort">Effort<span id="left"></span></div><b id="time">0:06</b></header>
+    <div id="frame"><h3 id="year"></h3><svg id="scene" viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div id="mem-flash"></div></div>
+    <div id="know"></div>
+    <p id="say" role="status"></p>
+    <div id="tools"></div>
+    <div class="foot"><button type="button" class="go" id="go">Skip, we are in a hurry</button></div>
+  </section>
+  <section data-screen="result" class="result" hidden>
+    <div class="party" id="party" aria-hidden="true"></div>
+    <div class="slip"><h2 id="rtitle" data-focus></h2><div id="stars" class="stars"></div><p class="kept"><b id="rsum"></b> coins</p><p id="rline"></p><button type="button" class="go" id="on"></button></div>
+  </section>
+  <section data-screen="reveal" class="reveal" hidden>
+    <h2 data-focus>Every time the ground opens, the city can remember or forget</h2><p id="byline"></p>
+    <p id="diff"></p><table id="list"></table><ul id="tiers" class="plainlist"></ul>
+    <div class="slab"><h3>This is event-based data capture</h3><p><b>Event-based data capture</b> means: do not wait for a survey campaign. Each time something happens to a pipe, that <b>event</b> is a chance to record it. There are eight kinds of events, from a records review to decommissioning. They have no fixed order. They can repeat, be skipped, or come at any time.</p><p>For each event there are <b>technology tiers</b>, from records to direct measurement. They are not a ladder. A survey instrument knows the place and nothing about the material. A photo shows material and condition, but not the exact place. So you choose the tools that fit the event and fill each other’s gaps.</p></div>
+    <div class="pair"><div><h3>Why the closed ground was expensive</h3><p>In an open trench a photo and a survey cost 2 points together. Later, a test pit costs 6 for the same pipe. And the repair changed the pipe, so the good record from the first day was no longer true. That is why both openings had to be written down.</p></div><div><h3>On a real site</h3><p>A water main bursts at night. The crew repairs it with a new piece, a little deeper, and closes the road before the morning traffic. Nobody takes a photo. Years later a drill follows the drawing of the first day and goes straight through the new piece. The photo would have taken one minute.</p></div></div>
+    <h3>Talk about it</h3><ol class="talk"><li>At which stop did you save effort, and what did it cost later?</li><li>Which two tools fill each other’s gaps best, and why?</li><li>When was the ground last open on your project, and who wrote it down?</li></ol>
+    <div id="code" class="codebox"></div>
+    <p class="bye"><button type="button" class="go" id="again">Play again</button><a class="tap" href="../../index.html">Back to the street</a><a class="tap" href="../../leaderboard/index.html">Scoreboard</a></p>
+  </section>
+</main>
+<script type="module" src="../../shared/learn.js"></script>
+<script type="module" src="main.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+// The first trench is skipped, the repair is measured by hand, then the best plan. On the laptop: nothing at all.
+export default async ({ page, base, shot, audit, size }) => {
+  const w = ms => page.waitForTimeout(ms), plan = size === 'laptop' ? [[], [], [], [], [], [], [], []] : size === 'projector' ? [['T2', 'T3'], ['T5'], [], [], [], [], ['T4'], ['T1']] : [[], ['T5'], [], ['T2'], [], [], ['T4'], ['T1']];
+  await page.goto(`${base}/games/city-memory/index.html`); await w(400); await shot('1-start'); await audit('start'); await page.fill('#team', 'Chai'); await page.click('#begin .go');
+  for (let i = 0; i < 8; i++) { await page.waitForFunction(n => document.querySelector('#stage').textContent === `${n}/8` && !document.querySelector('#go').disabled, i + 1); await w(250); for (const k of plan[i]) await page.click(`#tools [data-k="${k}"]`); await w(100); await shot(`2-stop${i + 1}`); await audit(`stop${i + 1}`); await page.click('#go'); await w(300); if (i === 6) { await w(500); await shot('3-drill'); } }
+  await page.waitForFunction(() => /Lift/.test(document.querySelector('#year').textContent)); await w(1750); await shot('4-lift'); await page.waitForSelector('[data-screen=result]:not([hidden])'); await w(1500); await shot('5-result'); await audit('result'); await page.click('#on'); await w(300); await shot('6-reveal'); await audit('reveal'); console.log(size, await page.textContent('#byline'), await page.textContent('#diff'), await page.textContent('.code'));
+};
